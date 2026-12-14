@@ -29,10 +29,22 @@
       "autore_citazione": "Tony Guarino, presidente",
       "titolo_priorita": "Le nostre priorità",
       "priorita": [
-        {"titolo": "Lavoro", "testo": "Rilancio dell'occupazione in Sicilia."},
-        {"titolo": "Ambiente", "testo": "Tutela dell'ambiente e del territorio."},
-        {"titolo": "Statuto", "testo": "Rispetto dello Statuto autonomo siciliano."},
-        {"titolo": "Risorse", "testo": "Valorizzazione delle risorse locali."}
+        {
+          "titolo": "Lavoro",
+          "testo": "Rilancio dell'occupazione in Sicilia."
+        },
+        {
+          "titolo": "Ambiente",
+          "testo": "Tutela dell'ambiente e del territorio."
+        },
+        {
+          "titolo": "Statuto",
+          "testo": "Rispetto dello Statuto autonomo siciliano."
+        },
+        {
+          "titolo": "Risorse",
+          "testo": "Valorizzazione delle risorse locali."
+        }
       ]
     },
     "iniziative": {
@@ -42,7 +54,24 @@
         {
           "titolo": "Visite mediche gratuite",
           "testo": "In collaborazione con altre associazioni del territorio palermitano, grazie all'impegno del presidente Tony Guarino. Secondo il movimento ne hanno già usufruito circa 20 famiglie.",
-          "etichette": ["Cardiologia","Otorinolaringoiatria","Senologia","Pneumologia","Allergologia","Ginecologia","Audiologia","Diabetologia","Ecodoppler arti superiori","Ortopedia","Dermatologia","Ecografia addome","Nefrologia (consulenza)","Ematologia (consulenza)","Chirurgia generale (consulenza)","Ascolto legale"],
+          "etichette": [
+            "Cardiologia",
+            "Otorinolaringoiatria",
+            "Senologia",
+            "Pneumologia",
+            "Allergologia",
+            "Ginecologia",
+            "Audiologia",
+            "Diabetologia",
+            "Ecodoppler arti superiori",
+            "Ortopedia",
+            "Dermatologia",
+            "Ecografia addome",
+            "Nefrologia (consulenza)",
+            "Ematologia (consulenza)",
+            "Chirurgia generale (consulenza)",
+            "Ascolto legale"
+          ],
           "nota": "Sono previste anche visite pediatriche a partire da settembre 2026. Per informazioni: presidente Tony Guarino, 328 129 9572."
         },
         {
@@ -63,13 +92,55 @@
       "visibile": true,
       "titolo": "Notizie e comunicati ufficiali",
       "voci": [
-        {"categoria": "Iniziativa", "data": "Giugno 2026", "titolo": "Tempo d'Estate MPS 2026", "testo": "Iscrizioni in sede al corso di tennis da tavolo, attività settimanale per anziani, doposcuola gratuito e attività sportive gratuite da settembre.", "link": "https://mpsindipendente.blogspot.com/2026/06/tempo-destate-mps-2026.html"},
-        {"categoria": "Comunicato", "data": "Giugno 2026", "titolo": "Un nuovo punto di riferimento legale per i siciliani", "testo": "Nella sede di Palermo un team di avvocati offre assistenza, consulenza e tutela legale. In arrivo i Centri di Ascolto nelle altre province.", "link": "https://mpsindipendente.blogspot.com/2026/06/un-nuovo-punto-di-riferimento-legale.html"},
-        {"categoria": "Iniziativa", "data": "Aprile 2026", "titolo": "MPS per il popolo siciliano", "testo": "Visite mediche gratuite con le associazioni del territorio palermitano. Circa 20 famiglie hanno già usufruito del servizio.", "link": "https://mpsindipendente.blogspot.com/2026/04/mps-per-il-popolo-siciliano.html"},
-        {"categoria": "Programma", "data": "Aprile 2026", "titolo": "Piano di Rinascita", "testo": "Le riforme proposte dal movimento per cambiare il destino della Sicilia in 100 giorni, a partire dall'indipendenza fiscale.", "link": "https://mpsindipendente.blogspot.com/2026/04/piano-di-rinascita.html"},
-        {"categoria": "Memoria", "data": "Aprile 2026", "titolo": "Salvatore Giuliano – Antonio Canepa", "testo": "Una riflessione sulle figure storiche dell'indipendentismo siciliano, con un omaggio ad Antonio Canepa.", "link": "https://mpsindipendente.blogspot.com/2026/04/salvatore-giuliano.html"},
-        {"categoria": "Appello", "data": "Aprile 2026", "titolo": "Sicilia unisciti alla Lotta", "testo": "L'invito ai siciliani a unirsi al movimento.", "link": "https://mpsindipendente.blogspot.com/2026/04/blog-post.html"},
-        {"categoria": "Comunicato", "data": "Presentazione", "titolo": "Nasce il Movimento del Popolo Siciliano", "testo": "Un movimento dal basso, apartitico e indipendente, guidato da Tony Guarino, che invita i cittadini alle assemblee pubbliche e alle iniziative sul territorio.", "link": "https://mpsindipendente.blogspot.com/p/news.html"}
+        {
+          "categoria": "Iniziativa",
+          "data": "Giugno 2026",
+          "titolo": "Tempo d'Estate MPS 2026",
+          "testo": "Iscrizioni in sede al corso di tennis da tavolo, attività settimanale per anziani, doposcuola gratuito e attività sportive gratuite da settembre.",
+          "link": "https://mpsindipendente.blogspot.com/2026/06/tempo-destate-mps-2026.html"
+        },
+        {
+          "categoria": "Comunicato",
+          "data": "Giugno 2026",
+          "titolo": "Un nuovo punto di riferimento legale per i siciliani",
+          "testo": "Nella sede di Palermo un team di avvocati offre assistenza, consulenza e tutela legale. In arrivo i Centri di Ascolto nelle altre province.",
+          "link": "https://mpsindipendente.blogspot.com/2026/06/un-nuovo-punto-di-riferimento-legale.html"
+        },
+        {
+          "categoria": "Iniziativa",
+          "data": "Aprile 2026",
+          "titolo": "MPS per il popolo siciliano",
+          "testo": "Visite mediche gratuite con le associazioni del territorio palermitano. Circa 20 famiglie hanno già usufruito del servizio.",
+          "link": "https://mpsindipendente.blogspot.com/2026/04/mps-per-il-popolo-siciliano.html"
+        },
+        {
+          "categoria": "Programma",
+          "data": "Aprile 2026",
+          "titolo": "Piano di Rinascita",
+          "testo": "Le riforme proposte dal movimento per cambiare il destino della Sicilia in 100 giorni, a partire dall'indipendenza fiscale.",
+          "link": "https://mpsindipendente.blogspot.com/2026/04/piano-di-rinascita.html"
+        },
+        {
+          "categoria": "Memoria",
+          "data": "Aprile 2026",
+          "titolo": "Salvatore Giuliano – Antonio Canepa",
+          "testo": "Una riflessione sulle figure storiche dell'indipendentismo siciliano, con un omaggio ad Antonio Canepa.",
+          "link": "https://mpsindipendente.blogspot.com/2026/04/salvatore-giuliano.html"
+        },
+        {
+          "categoria": "Appello",
+          "data": "Aprile 2026",
+          "titolo": "Sicilia unisciti alla Lotta",
+          "testo": "L'invito ai siciliani a unirsi al movimento.",
+          "link": "https://mpsindipendente.blogspot.com/2026/04/blog-post.html"
+        },
+        {
+          "categoria": "Comunicato",
+          "data": "Presentazione",
+          "titolo": "Nasce il Movimento del Popolo Siciliano",
+          "testo": "Un movimento dal basso, apartitico e indipendente, guidato da Tony Guarino, che invita i cittadini alle assemblee pubbliche e alle iniziative sul territorio.",
+          "link": "https://mpsindipendente.blogspot.com/p/news.html"
+        }
       ]
     },
     "documenti": {
@@ -77,11 +148,31 @@
       "titolo": "Documenti e materiali",
       "testo": "Testi ufficiali e strumenti messi a disposizione dal movimento.",
       "voci": [
-        {"titolo": "Statuto della Regione Siciliana", "testo": "Il testo ufficiale in PDF, pubblicato dalla Regione Siciliana.", "link": "https://www.regione.sicilia.it/sites/default/files/2020-10/Statuto_0.pdf"},
-        {"titolo": "Piano di Rinascita", "testo": "Il documento programmatico del movimento.", "link": "https://mpsindipendente.blogspot.com/2026/04/piano-di-rinascita.html"},
-        {"titolo": "Organigramma", "testo": "La struttura del movimento, sul blog ufficiale.", "link": "https://mpsindipendente.blogspot.com/p/movimento.html"},
-        {"titolo": "Autocertificazione e Curriculum Vitae", "testo": "Strumento per generare e stampare un'autocertificazione con curriculum.", "link": "https://mpsindipendente.blogspot.com/p/documenti.html"},
-        {"titolo": "Modulo di adesione", "testo": "Dichiarazione di adesione e richiesta della tessera.", "link": "https://mpsindipendente.blogspot.com/p/dati.html"}
+        {
+          "titolo": "Statuto della Regione Siciliana",
+          "testo": "Il testo ufficiale in PDF, pubblicato dalla Regione Siciliana.",
+          "link": "https://www.regione.sicilia.it/sites/default/files/2020-10/Statuto_0.pdf"
+        },
+        {
+          "titolo": "Piano di Rinascita",
+          "testo": "Il documento programmatico del movimento.",
+          "link": "https://mpsindipendente.blogspot.com/2026/04/piano-di-rinascita.html"
+        },
+        {
+          "titolo": "Organigramma",
+          "testo": "La struttura del movimento, sul blog ufficiale.",
+          "link": "https://mpsindipendente.blogspot.com/p/movimento.html"
+        },
+        {
+          "titolo": "Autocertificazione e Curriculum Vitae",
+          "testo": "Strumento per generare e stampare un'autocertificazione con curriculum.",
+          "link": "https://mpsindipendente.blogspot.com/p/documenti.html"
+        },
+        {
+          "titolo": "Modulo di adesione",
+          "testo": "Dichiarazione di adesione e richiesta della tessera.",
+          "link": "https://mpsindipendente.blogspot.com/p/dati.html"
+        }
       ]
     }
   },
@@ -95,22 +186,53 @@
       "titolo": "Storia e origini",
       "testo": "Il Movimento del Popolo Siciliano per l'Indipendenza nasce a Palermo per iniziativa di Tony Guarino, attivista civico e fondatore dell'associazione «La Sicilia per i Siciliani». Nasce in risposta alle disuguaglianze sociali, alla disoccupazione e alla perdita di fiducia nelle istituzioni, con l'obiettivo di ridare voce ai cittadini siciliani.\n\nIl movimento si fonda su un ideale politico e sociale: fare della Sicilia uno Stato indipendente.",
       "tappe": [
-        {"titolo": "L'associazione", "testo": "Tony Guarino fonda l'associazione «La Sicilia per i Siciliani» e si impegna per gli ex percettori del Reddito di Cittadinanza e per le periferie di Palermo."},
-        {"titolo": "La nascita del movimento", "testo": "A Palermo nasce il Movimento del Popolo Siciliano per l'Indipendenza: dal basso, apartitico e indipendente."},
-        {"titolo": "Aprile 2026", "testo": "Pubblicazione del Piano di Rinascita e avvio delle visite mediche gratuite."},
-        {"titolo": "Giugno 2026", "testo": "Apertura dello sportello legale nella sede di Palermo e delle attività estive."}
+        {
+          "titolo": "L'associazione",
+          "testo": "Tony Guarino fonda l'associazione «La Sicilia per i Siciliani» e si impegna per gli ex percettori del Reddito di Cittadinanza e per le periferie di Palermo."
+        },
+        {
+          "titolo": "La nascita del movimento",
+          "testo": "A Palermo nasce il Movimento del Popolo Siciliano per l'Indipendenza: dal basso, apartitico e indipendente."
+        },
+        {
+          "titolo": "Aprile 2026",
+          "testo": "Pubblicazione del Piano di Rinascita e avvio delle visite mediche gratuite."
+        },
+        {
+          "titolo": "Giugno 2026",
+          "testo": "Apertura dello sportello legale nella sede di Palermo e delle attività estive."
+        }
       ]
     },
     "organizzazione": {
       "visibile": true,
       "titolo": "Organizzazione e struttura direttiva",
       "persone": [
-        {"ruolo": "Presidente", "nome": "Tony Guarino", "descrizione": "Fondatore dell'associazione «La Sicilia per i Siciliani». Noto per le battaglie in difesa degli ex percettori del Reddito di Cittadinanza e per l'impegno nelle periferie di Palermo."}
+        {
+          "ruolo": "Presidente",
+          "nome": "Tony Guarino",
+          "descrizione": "Fondatore dell'associazione «La Sicilia per i Siciliani». Noto per le battaglie in difesa degli ex percettori del Reddito di Cittadinanza e per l'impegno nelle periferie di Palermo."
+        }
       ],
       "blocchi": [
-        {"titolo": "Organigramma", "testo": "L'organigramma completo del movimento è pubblicato nella pagina «Movimento» del blog ufficiale.", "testo_link": "Consulta l'organigramma", "link": "https://mpsindipendente.blogspot.com/p/movimento.html"},
-        {"titolo": "Proposte di progetto degli iscritti", "testo": "Gli iscritti possono proporre un progetto compilando l'apposito modulo, da consegnare alla segreteria del movimento per l'approvazione.", "testo_link": "", "link": ""},
-        {"titolo": "Sede", "testo": "Via Giuseppe Crispi, 49 · 90100 Palermo", "testo_link": "", "link": ""}
+        {
+          "titolo": "Organigramma",
+          "testo": "L'organigramma completo del movimento è pubblicato nella pagina «Movimento» del blog ufficiale.",
+          "testo_link": "Consulta l'organigramma",
+          "link": "https://mpsindipendente.blogspot.com/p/movimento.html"
+        },
+        {
+          "titolo": "Proposte di progetto degli iscritti",
+          "testo": "Gli iscritti possono proporre un progetto compilando l'apposito modulo, da consegnare alla segreteria del movimento per l'approvazione.",
+          "testo_link": "",
+          "link": ""
+        },
+        {
+          "titolo": "Sede",
+          "testo": "Via Giuseppe Crispi, 49 · 90100 Palermo",
+          "testo_link": "",
+          "link": ""
+        }
       ]
     },
     "principi": {
@@ -118,12 +240,30 @@
       "titolo": "Principi, valori e identità",
       "testo": "La Sicilia non è una regione fallita, ma una terra che chiede rispetto e autodeterminazione. I siciliani sono una risorsa immensa, non un problema.",
       "voci": [
-        {"titolo": "Libertà", "testo": "Sostenere la libertà del popolo siciliano."},
-        {"titolo": "Autodeterminazione", "testo": "È il popolo che ha il diritto di decidere del proprio futuro."},
-        {"titolo": "Dignità", "testo": "Restituire dignità ai siciliani, perché non siano più costretti a emigrare."},
-        {"titolo": "Onore, lealtà, responsabilità", "testo": "Il modo in cui ogni aderente si impegna ad agire."},
-        {"titolo": "Amore per la terra", "testo": "Onorare la Terra Siciliana e il suo popolo in ogni circostanza."},
-        {"titolo": "Risveglio civile", "testo": "Un movimento che nasce dai cittadini, non un partito che chiede voti."}
+        {
+          "titolo": "Libertà",
+          "testo": "Sostenere la libertà del popolo siciliano."
+        },
+        {
+          "titolo": "Autodeterminazione",
+          "testo": "È il popolo che ha il diritto di decidere del proprio futuro."
+        },
+        {
+          "titolo": "Dignità",
+          "testo": "Restituire dignità ai siciliani, perché non siano più costretti a emigrare."
+        },
+        {
+          "titolo": "Onore, lealtà, responsabilità",
+          "testo": "Il modo in cui ogni aderente si impegna ad agire."
+        },
+        {
+          "titolo": "Amore per la terra",
+          "testo": "Onorare la Terra Siciliana e il suo popolo in ogni circostanza."
+        },
+        {
+          "titolo": "Risveglio civile",
+          "testo": "Un movimento che nasce dai cittadini, non un partito che chiede voti."
+        }
       ]
     },
     "programma": {
@@ -131,13 +271,34 @@
       "titolo": "Programma: il Piano di Rinascita",
       "testo": "Scritto «non per rabbia, ma per un amore che fa male», il Piano raccoglie le riforme che il movimento propone per cambiare il destino dell'isola in 100 giorni. Cifre e stime sono quelle indicate dal movimento.",
       "voci": [
-        {"titolo": "Indipendenza fiscale immediata", "testo": "In applicazione degli articoli 36 e 37 dello Statuto, le tasse prodotte in Sicilia (IVA, IRPEF, accise) restano nell'isola: secondo il movimento, 15–20 miliardi l'anno."},
-        {"titolo": "Il «Km 0» energetico", "testo": "L'energia prodotta in Sicilia serve prima i siciliani, a prezzo di costo; l'eccedenza si vende fuori. Il movimento stima bollette fino al 70% più basse per famiglie e imprese."},
-        {"titolo": "Zona Economica Speciale", "testo": "Tasse al 5% per chi investe in tecnologia e agricoltura, con l'obbligo di assumere residenti."},
-        {"titolo": "Corpo Nazionale di Difesa del Suolo", "testo": "Un corpo tecnico-operativo per dighe, ferrovie, infrastrutture e messa in sicurezza del territorio: lavoro vero al posto dei sussidi."},
-        {"titolo": "Riprendersi le chiavi di casa", "testo": "I siciliani sono una risorsa immensa, non un problema: un appello alla dignità."},
-        {"titolo": "La questione acqua", "testo": "La crisi idrica nasce anche da infrastrutture abbandonate e dighe vuote, con il rischio di aprire alla privatizzazione dell'acqua."},
-        {"titolo": "Identità e futuro", "testo": "La Sicilia non è una regione fallita, ma una terra che chiede rispetto e autodeterminazione."}
+        {
+          "titolo": "Indipendenza fiscale immediata",
+          "testo": "In applicazione degli articoli 36 e 37 dello Statuto, le tasse prodotte in Sicilia (IVA, IRPEF, accise) restano nell'isola: secondo il movimento, 15–20 miliardi l'anno."
+        },
+        {
+          "titolo": "Il «Km 0» energetico",
+          "testo": "L'energia prodotta in Sicilia serve prima i siciliani, a prezzo di costo; l'eccedenza si vende fuori. Il movimento stima bollette fino al 70% più basse per famiglie e imprese."
+        },
+        {
+          "titolo": "Zona Economica Speciale",
+          "testo": "Tasse al 5% per chi investe in tecnologia e agricoltura, con l'obbligo di assumere residenti."
+        },
+        {
+          "titolo": "Corpo Nazionale di Difesa del Suolo",
+          "testo": "Un corpo tecnico-operativo per dighe, ferrovie, infrastrutture e messa in sicurezza del territorio: lavoro vero al posto dei sussidi."
+        },
+        {
+          "titolo": "Riprendersi le chiavi di casa",
+          "testo": "I siciliani sono una risorsa immensa, non un problema: un appello alla dignità."
+        },
+        {
+          "titolo": "La questione acqua",
+          "testo": "La crisi idrica nasce anche da infrastrutture abbandonate e dighe vuote, con il rischio di aprire alla privatizzazione dell'acqua."
+        },
+        {
+          "titolo": "Identità e futuro",
+          "testo": "La Sicilia non è una regione fallita, ma una terra che chiede rispetto e autodeterminazione."
+        }
       ],
       "testo_link": "Leggi il testo originale del Piano di Rinascita",
       "link": "https://mpsindipendente.blogspot.com/2026/04/piano-di-rinascita.html"
@@ -148,11 +309,26 @@
       "testo": "Dal grande obiettivo dell'indipendenza agli impegni concreti già avviati sul territorio.",
       "pulsante": "Unisciti, segui, condividi",
       "voci": [
-        {"titolo": "Fare della Sicilia uno Stato indipendente", "etichetta": "Obiettivo"},
-        {"titolo": "Attuare le riforme del Piano di Rinascita in 100 giorni", "etichetta": "Programma"},
-        {"titolo": "Aprire Centri di Ascolto legale in tutte le province", "etichetta": "In corso"},
-        {"titolo": "Estendere le visite mediche gratuite alla pediatria", "etichetta": "Da settembre 2026"},
-        {"titolo": "Offrire doposcuola e sport gratuiti", "etichetta": "Da settembre 2026"}
+        {
+          "titolo": "Fare della Sicilia uno Stato indipendente",
+          "etichetta": "Obiettivo"
+        },
+        {
+          "titolo": "Attuare le riforme del Piano di Rinascita in 100 giorni",
+          "etichetta": "Programma"
+        },
+        {
+          "titolo": "Aprire Centri di Ascolto legale in tutte le province",
+          "etichetta": "In corso"
+        },
+        {
+          "titolo": "Estendere le visite mediche gratuite alla pediatria",
+          "etichetta": "Da settembre 2026"
+        },
+        {
+          "titolo": "Offrire doposcuola e sport gratuiti",
+          "etichetta": "Da settembre 2026"
+        }
       ]
     }
   },
@@ -165,32 +341,84 @@
       "visibile": true,
       "titolo": "Recapiti ufficiali",
       "voci": [
-        {"etichetta": "Sede", "valore": "Via Giuseppe Crispi, 49 · 90100 Palermo", "tipo": "testo"},
-        {"etichetta": "Presidente Tony Guarino (solo per contattare il Presidente)", "valore": "328 129 9572", "tipo": "telefono"},
-        {"etichetta": "Email dell'associazione", "valore": "associazionelasiciliaperisiciliani@gmail.com", "tipo": "email"},
-        {"etichetta": "Attività sportive e ricreative · telefono", "valore": "328 002 7587 · 335 838 4661", "tipo": "testo"},
-        {"etichetta": "Attività sportive e ricreative · email", "valore": "stasssportingclub@libero.it", "tipo": "email"}
+        {
+          "etichetta": "Sede",
+          "valore": "Via Giuseppe Crispi, 49 · 90100 Palermo",
+          "tipo": "testo"
+        },
+        {
+          "etichetta": "Presidente Tony Guarino (solo per contattare il Presidente)",
+          "valore": "328 129 9572",
+          "tipo": "telefono"
+        },
+        {
+          "etichetta": "Email dell'associazione",
+          "valore": "associazionelasiciliaperisiciliani@gmail.com",
+          "tipo": "email"
+        },
+        {
+          "etichetta": "Attività sportive e ricreative · telefono",
+          "valore": "328 002 7587 · 335 838 4661",
+          "tipo": "testo"
+        },
+        {
+          "etichetta": "Attività sportive e ricreative · email",
+          "valore": "stasssportingclub@libero.it",
+          "tipo": "email"
+        }
       ],
       "titolo_social": "Canali social",
       "social": [
-        {"nome": "Facebook", "link": "https://www.facebook.com/share/1CE1ASjWEf/"},
-        {"nome": "TikTok · cerca «Movimento del Popolo Siciliano»", "link": ""},
-        {"nome": "Blog ufficiale", "link": "https://mpsindipendente.blogspot.com"}
+        {
+          "nome": "Facebook",
+          "link": "https://www.facebook.com/share/1CE1ASjWEf/"
+        },
+        {
+          "nome": "TikTok · cerca «Movimento del Popolo Siciliano»",
+          "link": ""
+        },
+        {
+          "nome": "Blog ufficiale",
+          "link": "https://mpsindipendente.blogspot.com"
+        }
       ]
     },
     "modulo": {
       "visibile": true,
       "titolo": "Scrivici",
       "email_destinatario": "associazionelasiciliaperisiciliani@gmail.com",
-      "motivi": ["Richiesta di informazioni","Richiesta di adesione","Visite mediche gratuite","Sportello legale","Attività sportive e ricreative","Proposta di progetto","Stampa e media"],
-      "province": ["Agrigento","Caltanissetta","Catania","Enna","Messina","Palermo","Ragusa","Siracusa","Trapani","Fuori dalla Sicilia"],
+      "motivi": [
+        "Richiesta di informazioni",
+        "Richiesta di adesione",
+        "Visite mediche gratuite",
+        "Sportello legale",
+        "Attività sportive e ricreative",
+        "Proposta di progetto",
+        "Stampa e media"
+      ],
+      "province": [
+        "Agrigento",
+        "Caltanissetta",
+        "Catania",
+        "Enna",
+        "Messina",
+        "Palermo",
+        "Ragusa",
+        "Siracusa",
+        "Trapani",
+        "Fuori dalla Sicilia"
+      ],
       "consenso": "Ho letto l'informativa sulla privacy e acconsento al trattamento dei miei dati per le sole finalità associative del movimento."
     },
     "sedi": {
       "visibile": true,
       "titolo": "Sedi territoriali",
       "voci": [
-        {"titolo": "Palermo · sede principale", "indirizzo": "Via Giuseppe Crispi, 49 · 90100 Palermo", "testo": "Sede del movimento, dello sportello legale e delle attività sportive e ricreative."}
+        {
+          "titolo": "Palermo · sede principale",
+          "indirizzo": "Via Giuseppe Crispi, 49 · 90100 Palermo",
+          "testo": "Sede del movimento, dello sportello legale e delle attività sportive e ricreative."
+        }
       ],
       "titolo_nota": "Centri di Ascolto nelle province",
       "nota": "Il movimento intende aprire al più presto Centri di Ascolto in tutte le altre province siciliane, gestiti da avvocati del territorio, come primo punto di contatto per orientamento e consulenza. Fino alla loro apertura il riferimento è la sede di Palermo."
@@ -218,7 +446,7 @@
   "sezioni_aggiuntive": [],
   "footer": {
     "testo": "Nato dal basso a Palermo, apartitico e indipendente. Per una Sicilia più giusta, libera e solidale.",
-    "copyright": "Movimento del Popolo Siciliano per l'Indipendenza · M.P.S.",
+    "copyright": "JHstudios@2026",
     "indirizzo": "Via Giuseppe Crispi, 49 · 90100 Palermo"
   }
 }
