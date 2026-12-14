@@ -10,9 +10,31 @@ Sito statico in una sola pagina (HTML, CSS e JavaScript, senza dipendenze), resp
 
 ## Aggiornare i contenuti
 
-Tutti i contenuti che cambiano (notizie, documenti, recapiti, social, programma, obiettivi, impegni di adesione) si trovano in un unico oggetto `SITO` all'inizio dello script, in fondo a `index.html`, nella sezione **GESTIONE CONTENUTI**. Per aggiungere una notizia basta copiare una riga dell'elenco `notizie` e cambiarne i testi.
+Tutti i testi, gli elenchi, i colori e il logo stanno nel file `content.json`.
+Il modo più semplice per modificarli è il **pannello di gestione**:
 
-Le immagini stanno nella cartella `assets/`.
+**https://jhcreator27.github.io/mps-indipendenza/admin.html**
+
+Dal pannello si può:
+
+- modificare ogni sezione delle pagine Home, Chi siamo e Contatti;
+- mostrare o nascondere qualsiasi sezione;
+- aggiungere, riordinare, duplicare ed eliminare notizie, documenti, iniziative, recapiti, sedi, persone e impegni;
+- creare nuove sezioni (eventi, campagne, raccolte firme…) su qualsiasi pagina;
+- cambiare logo e colori;
+- vedere l'anteprima dal vivo prima di pubblicare;
+- annullare le modifiche, ripristinare una versione precedente, fare backup.
+
+### Accesso al pannello
+
+Serve un token GitHub personale:
+
+1. GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token.
+2. Repository access: solo `mps-indipendenza`.
+3. Permissions → Contents: **Read and write**.
+4. Copia il token e incollalo nella schermata di accesso del pannello.
+
+Il token resta solo nel browser del dispositivo usato. Non condividerlo.
 
 ## Pubblicazione
 

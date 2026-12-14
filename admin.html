@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Pannello di gestione · M.P.S.</title>
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#c8161e;--red2:#a3101a;--yel:#f7b931;--bg:#f6f1ec;--card:#fff;--ink:#1d1414;--mut:#6a5b57;--line:#e6d8cb;--ok:#1d7a3e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Source Sans 3",system-ui,sans-serif}
+h1,h2,h3{font-family:"Roboto Slab",Georgia,serif;line-height:1.15;margin:0 0 .5em}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-weight:700;cursor:pointer;text-decoration:none;color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.r{background:var(--red);border-color:var(--red);color:#fff}.btn.y{background:var(--yel);border-color:var(--yel);color:#2a1300}
+.btn.s{min-height:36px;padding:0 10px;font-size:14px;border-radius:8px}.btn.d{color:var(--red2)}
+input[type=text],input[type=password],input[type=url],input:not([type]),select,textarea{width:100%;font-size:16px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff}
+textarea{min-height:90px;resize:vertical;line-height:1.5}
+label{display:grid;gap:5px;font-weight:700;font-size:15px}
+.hint{font-weight:400;color:var(--mut);font-size:14px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* login */
+#login{min-height:100vh;display:grid;place-items:center;padding:20px;background:var(--red)}
+#login .box{background:#fff;border-radius:18px;padding:clamp(20px,5vw,36px);width:min(100%,480px);box-shadow:0 20px 60px #0004;display:grid;gap:14px}
+#login img{width:84px;height:84px;border-radius:50%;justify-self:center}
+#login h1{text-align:center;font-size:24px;margin:0}
+details summary{cursor:pointer;font-weight:700;color:var(--red2)}
+details ol{padding-left:20px;margin:8px 0 0;color:var(--mut);font-size:15px}
+.err{color:var(--red2);font-weight:700;margin:0;font-size:15px}
+.chk{display:flex;gap:10px;align-items:center;font-weight:400}.chk input{width:20px;height:20px}
+
+/* app */
+#app{display:none;min-height:100vh;grid-template-rows:auto 1fr}
+.top{position:sticky;top:0;z-index:30;background:var(--red);color:#fff;display:flex;align-items:center;gap:10px;padding:8px clamp(10px,2vw,20px);min-height:60px;flex-wrap:wrap}
+.top .t{display:flex;align-items:center;gap:10px;margin-right:auto;font:800 16px "Roboto Slab",serif}
+.top img{width:38px;height:38px;border-radius:50%;background:#fff}
+.top .btn{border-color:#ffffff55;background:#ffffff18;color:#fff}.top .btn.y{background:var(--yel);color:#2a1300;border-color:var(--yel)}
+#stato{font-size:14px;font-weight:700;padding:4px 10px;border-radius:999px;background:#0003}
+#stato .sh{display:none}@media(max-width:760px){#stato .sh{display:inline}}
+#stato.dirty{background:var(--yel);color:#2a1300}
+#burger{display:none}
+.body{display:grid;grid-template-columns:250px minmax(0,1fr) minmax(0,1fr);min-height:0}
+.body.nopv{grid-template-columns:250px minmax(0,1fr)}
+aside{background:#fff;border-right:1px solid var(--line);padding:14px 10px 40px;overflow:auto;height:calc(100vh - 60px);position:sticky;top:60px}
+aside h4{margin:16px 10px 6px;font-size:13px;color:var(--mut);font-weight:700}
+aside button{display:flex;width:100%;text-align:left;align-items:center;gap:8px;padding:9px 10px;border:0;background:none;border-radius:8px;cursor:pointer;font-size:15px;min-height:40px}
+aside button:hover{background:var(--bg)}aside button.on{background:var(--red);color:#fff;font-weight:700}
+aside button .off{margin-left:auto;font-size:12px;background:var(--bg);color:var(--mut);border-radius:6px;padding:1px 6px}
+aside button.on .off{background:#0003;color:#fff}
+#editor{padding:clamp(14px,3vw,32px);max-width:860px;width:100%;padding-bottom:120px}
+#editor>h2{font-size:28px}
+#pv{border-left:1px solid var(--line);height:calc(100vh - 60px);position:sticky;top:60px;display:flex;flex-direction:column;background:#ddd}
+#pv .bar{display:flex;gap:6px;align-items:center;padding:8px;background:#fff;border-bottom:1px solid var(--line);font-size:14px;font-weight:700}
+#pv .bar span{margin-right:auto}
+#pv .frame{flex:1;display:flex;justify-content:center;overflow:auto}
+#pv iframe{border:0;background:#fff;width:100%;height:100%}
+#pv.phone iframe{width:390px;max-width:100%}
+@media(max-width:1180px){.body,.body.nopv{grid-template-columns:230px minmax(0,1fr)}#pv{position:fixed;inset:60px 0 0 0;z-index:40;display:none;height:auto}#pv.open{display:flex}}
+@media(max-width:760px){.top{flex-wrap:nowrap;gap:6px}.top .t img,#siteBtn{display:none}#stato{font-size:12px;padding:3px 8px;white-space:nowrap}#stato .lg{display:none}.body,.body.nopv{grid-template-columns:1fr}#burger{display:inline-flex}aside{position:fixed;left:0;top:60px;bottom:0;height:auto;width:min(86vw,300px);z-index:45;transform:translateX(-105%);transition:transform .2s;box-shadow:0 0 40px #0004}aside.open{transform:none}.top .lbl{display:none}}
+
+/* form */
+.f{display:grid;gap:16px}
+.grp{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:14px}
+.grp>h3{font-size:17px;margin:0;display:flex;align-items:center;gap:8px}
+.item{border:1px solid var(--line);border-radius:12px;background:#fffdfa}
+.item>summary{list-style:none;display:flex;align-items:center;gap:8px;padding:10px 12px;cursor:pointer;font-weight:700}
+.item>summary::-webkit-details-marker{display:none}
+.item>summary .lab{margin-right:auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item>summary .num{flex:none;width:28px;height:28px;border-radius:50%;background:var(--yel);display:grid;place-items:center;font-size:13px}
+.item>.f{padding:4px 12px 14px}
+.tools{display:flex;gap:4px;flex:none}
+.sl{display:grid;gap:8px}
+.sl .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:start}
+.sw{display:flex;align-items:center;gap:12px;font-weight:700;cursor:pointer;padding:10px 12px;border-radius:10px;background:var(--bg)}
+.sw input{appearance:none;width:46px;height:26px;border-radius:999px;background:#bbb;position:relative;flex:none;cursor:pointer;margin:0}
+.sw input::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .15s}
+.sw input:checked{background:var(--ok)}.sw input:checked::after{left:23px}
+.color{display:flex;gap:10px;align-items:center}.color input[type=color]{width:54px;height:44px;border:1.5px solid var(--line);border-radius:10px;padding:2px;background:#fff}
+.up{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.thumb{width:110px;height:110px;border-radius:50%;object-fit:cover;border:1px solid var(--line);background:#fff}
+.notice{padding:12px 14px;border-radius:12px;background:#fff6e3;border:1px solid #f1d9a6;font-size:15px}
+.ov{display:grid;gap:10px}
+.ov .r{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+.ov .r small{display:block;color:var(--mut)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:18px}
+.stats div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px}
+.stats b{display:block;font:800 28px "Roboto Slab",serif;color:var(--red)}
+.hist{display:grid;gap:8px}.hist .r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.hist small{color:var(--mut)}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#1d1414;color:#fff;padding:12px 18px;border-radius:12px;font-weight:700;z-index:90;display:none;max-width:92vw}
+#modal{position:fixed;inset:0;background:#0007;z-index:80;display:none;place-items:center;padding:16px}
+#modal .box{background:#fff;border-radius:16px;padding:22px;width:min(100%,460px);display:grid;gap:14px}
+#modal .acts{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+#busy{position:fixed;inset:0;background:#fff9;z-index:85;display:none;place-items:center;font-weight:700;font-size:18px}
+</style>
+</head>
+<body>
+
+<div id="login">
+ <form class="box" id="loginForm">
+  <img src="assets/logo.jpg" alt="">
+  <h1>Pannello di gestione del sito</h1>
+  <p class="hint" style="margin:0;text-align:center">Accedi con il tuo token GitHub per modificare e pubblicare i contenuti.</p>
+  <label>Token di accesso GitHub<input id="tok" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…"></label>
+  <details><summary>Come ottenere il token</summary><ol>
+   <li>Apri github.com → foto profilo → Settings → Developer settings → Personal access tokens → Fine-grained tokens.</li>
+   <li>Premi «Generate new token», scegli una scadenza e in «Repository access» seleziona solo <b>mps-indipendenza</b>.</li>
+   <li>In «Permissions» → «Contents» scegli <b>Read and write</b>.</li>
+   <li>Genera, copia il token e incollalo qui. Non condividerlo con nessuno.</li>
+  </ol></details>
+  <details><summary>Impostazioni del repository</summary>
+   <div style="display:grid;gap:10px;margin-top:10px">
+    <label>Proprietario<input id="own" value="jhcreator27"></label>
+    <label>Repository<input id="rep" value="mps-indipendenza"></label>
+    <label>Ramo<input id="bra" value="main"></label>
+   </div>
+  </details>
+  <label class="chk"><input id="rem" type="checkbox" checked> Ricorda l'accesso su questo dispositivo</label>
+  <p class="err" id="lerr" role="alert"></p>
+  <button class="btn r" type="submit">Accedi</button>
+  <button class="btn" type="button" id="demo">Prova senza accedere (non salva)</button>
+ </form>
+</div>
+
+<div id="app">
+ <div class="top">
+  <button class="btn s" id="burger" aria-label="Sezioni">☰</button>
+  <div class="t"><img src="assets/logo.jpg" alt=""><span class="lbl">Pannello M.P.S.</span></div>
+  <span id="stato">Pubblicato</span>
+  <button class="btn s" id="undo" title="Annulla (Ctrl+Z)" disabled>↶<span class="lbl">Annulla</span></button>
+  <button class="btn s" id="redo" title="Ripeti (Ctrl+Y)" disabled>↷<span class="lbl">Ripeti</span></button>
+  <button class="btn s" id="pvBtn">Anteprima</button>
+  <a class="btn s" id="siteBtn" target="_blank" rel="noopener"><span class="lbl">Apri il sito</span><span aria-hidden="true">↗</span></a>
+  <button class="btn s y" id="pub" disabled>Pubblica</button>
+ </div>
+ <div class="body" id="body">
+  <aside id="side"></aside>
+  <main id="editor"></main>
+  <div id="pv"><div class="bar"><span>Anteprima dal vivo</span><button class="btn s" id="pvPhone">Telefono</button><button class="btn s" id="pvDesk">Computer</button><button class="btn s" id="pvClose">Chiudi</button></div><div class="frame"><iframe id="frame" title="Anteprima del sito"></iframe></div></div>
+ </div>
+</div>
+
+<div id="modal" role="dialog" aria-modal="true"><div class="box" id="mbox"></div></div>
+<div id="busy">Attendere…</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+/* ---------- configurazione ---------- */
+const LBL={generale:"Generale",nome:"Nome",sottotitolo:"Sottotitolo",titolo_pagina:"Nome completo (titolo della pagina)",logo:"Logo",menu_home:"Menu: voce Home",menu_chi:"Menu: voce Chi siamo",menu_contatti:"Menu: voce Contatti",menu_aderisci:"Menu: pulsante Aderisci (lascia vuoto per nasconderlo)",
+tema:"Colori",rosso:"Colore principale",giallo:"Colore d'accento",visibile:"Mostra questa sezione sul sito",titolo:"Titolo",testo:"Testo",pulsante_1:"Pulsante giallo (porta all'adesione)",pulsante_2:"Pulsante bianco (porta al programma)",
+citazione:"Citazione",autore_citazione:"Autore della citazione",titolo_priorita:"Titolo delle priorità",priorita:"Priorità",voci:"Elementi",etichette:"Etichette",nota:"Nota finale",categoria:"Categoria",data:"Data",link:"Collegamento (indirizzo web)",
+tappe:"Tappe della storia",persone:"Persone",ruolo:"Ruolo",descrizione:"Descrizione",blocchi:"Blocchi informativi",testo_link:"Testo del collegamento",pulsante:"Testo del pulsante",etichetta:"Etichetta",valore:"Valore",tipo:"Tipo",
+titolo_social:"Titolo dei canali social",social:"Canali social",email_destinatario:"Email che riceve i messaggi",motivi:"Motivi di contatto",province:"Province",consenso:"Testo del consenso privacy",indirizzo:"Indirizzo",titolo_nota:"Titolo della nota",
+impegni:"Impegni della dichiarazione",titolo_modalita:"Titolo modalità di tesseramento",testo_modalita:"Testo modalità di tesseramento",link_pulsante:"Collegamento del pulsante",titolo_privacy:"Titolo informativa privacy",privacy:"Testo informativa privacy",
+copyright:"Testo del copyright",pagina:"Pagina in cui compare",ancora:"Identificativo per i link (es. eventi → #extra-eventi)",sfondo_colorato:"Sfondo colorato",immagine:"Immagine",testo_pulsante:"Testo del pulsante"};
+const LONG=new Set(["testo","nota","descrizione","privacy","testo_modalita","consenso","citazione"]);
+const SELECT={tipo:[["testo","Testo semplice"],["telefono","Telefono"],["email","Email"],["link","Indirizzo web"]],pagina:[["home","Home"],["chi-siamo","Chi siamo"],["contatti","Contatti"]]};
+const SECTIONS=[
+ ["Gestione",[["@panoramica","Panoramica"],["@aspetto","Logo e colori"],["generale","Nome e menu"]]],
+ ["Home",[["home.apertura","Apertura"],["home.presentazione","Presentazione e priorità"],["home.iniziative","Iniziative"],["home.notizie","Notizie e comunicati"],["home.documenti","Documenti"]]],
+ ["Chi siamo",[["chi_siamo.intestazione","Intestazione"],["chi_siamo.storia","Storia e origini"],["chi_siamo.organizzazione","Organizzazione"],["chi_siamo.principi","Principi e valori"],["chi_siamo.programma","Programma"],["chi_siamo.obiettivi","Obiettivi"]]],
+ ["Contatti",[["contatti.intestazione","Intestazione"],["contatti.recapiti","Recapiti e social"],["contatti.modulo","Modulo di contatto"],["contatti.sedi","Sedi"],["contatti.adesione","Adesione e privacy"]]],
+ ["Altro",[["sezioni_aggiuntive","Sezioni aggiuntive"],["footer","Footer"],["@cronologia","Cronologia versioni"],["@backup","Backup"],["@account","Account"]]]
+];
+const TPL={
+ "home.presentazione.priorita":{titolo:"",testo:""},
+ "home.iniziative.voci":{titolo:"Nuova iniziativa",testo:"",etichette:[],nota:""},
+ "home.notizie.voci":{categoria:"Comunicato",data:"",titolo:"Nuova notizia",testo:"",link:""},
+ "home.documenti.voci":{titolo:"Nuovo documento",testo:"",link:""},
+ "chi_siamo.storia.tappe":{titolo:"",testo:""},
+ "chi_siamo.organizzazione.persone":{ruolo:"",nome:"",descrizione:""},
+ "chi_siamo.organizzazione.blocchi":{titolo:"",testo:"",testo_link:"",link:""},
+ "chi_siamo.principi.voci":{titolo:"",testo:""},
+ "chi_siamo.programma.voci":{titolo:"",testo:""},
+ "chi_siamo.obiettivi.voci":{titolo:"",etichetta:""},
+ "contatti.recapiti.voci":{etichetta:"",valore:"",tipo:"testo"},
+ "contatti.recapiti.social":{nome:"",link:""},
+ "contatti.sedi.voci":{titolo:"",indirizzo:"",testo:""},
+ "sezioni_aggiuntive":{visibile:true,pagina:"home",ancora:"",titolo:"Nuova sezione",testo:"",immagine:"",testo_pulsante:"",link_pulsante:"",sfondo_colorato:false}
+};
+const PREPEND=new Set(["home.notizie.voci"]);
+const ADD_LBL={"home.notizie.voci":"Aggiungi notizia in cima","home.iniziative.voci":"Aggiungi iniziativa","home.documenti.voci":"Aggiungi documento","sezioni_aggiuntive":"Aggiungi nuova sezione","chi_siamo.organizzazione.persone":"Aggiungi persona"};
+
+/* ---------- stato ---------- */
+let cfg={},data=null,saved="",sha=null,demo=false,cur="@panoramica",hist=[],fut=[],lastSnap="",previews={},pvTimer,snapTimer;
+const $=s=>document.querySelector(s);
+const e=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store={get(k){try{return localStorage.getItem(k)??sessionStorage.getItem(k)}catch{return null}},set(k,v,keep){try{(keep?localStorage:sessionStorage).setItem(k,v)}catch{}},del(k){try{localStorage.removeItem(k);sessionStorage.removeItem(k)}catch{}}};
+const norm=p=>p.split(".").filter(x=>!/^\d+$/.test(x)).join(".");
+const get=(o,p)=>p?p.split(".").reduce((a,k)=>a==null?a:a[k],o):o;
+function set(o,p,v){const ks=p.split(".");const last=ks.pop();const t=ks.reduce((a,k)=>a[k],o);t[last]=v}
+const clone=x=>JSON.parse(JSON.stringify(x));
+const lab=k=>LBL[k]||k.replace(/_/g," ").replace(/^./,c=>c.toUpperCase());
+function toast(t,ms=2600){const n=$("#toast");n.textContent=t;n.style.display="block";clearTimeout(n._t);n._t=setTimeout(()=>n.style.display="none",ms)}
+const busy=b=>$("#busy").style.display=b?"grid":"none";
+function dialog(html,buttons){return new Promise(res=>{const m=$("#modal");$("#mbox").innerHTML=html+`<div class="acts">${buttons.map((b,i)=>`<button class="btn ${b[2]||""}" data-i="${i}">${e(b[0])}</button>`).join("")}</div>`;m.style.display="grid";const f=$("#mbox input,#mbox textarea");if(f)f.focus();$("#mbox").onclick=ev=>{const b=ev.target.closest("[data-i]");if(!b)return;const v=buttons[b.dataset.i][1];m.style.display="none";res(typeof v==="function"?v():v)}})}
+
+/* ---------- GitHub ---------- */
+const b64e=s=>{const by=new TextEncoder().encode(s);let bin="";for(let i=0;i<by.length;i+=0x8000)bin+=String.fromCharCode(...by.subarray(i,i+0x8000));return btoa(bin)};
+const b64d=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g,"")),c=>c.charCodeAt(0)));
+async function gh(path,opt={}){
+  const r=await fetch(`https://api.github.com/repos/${cfg.own}/${cfg.rep}${path}`,{...opt,headers:{Authorization:`Bearer ${cfg.tok}`,Accept:"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28",...(opt.body?{"Content-Type":"application/json"}:{})}});
+  if(!r.ok){let m="";try{m=(await r.json()).message}catch{}const er=new Error(m||("Errore "+r.status));er.status=r.status;throw er}
+  return r.status===204?null:r.json();
+}
+async function fileSha(path){try{return (await gh(`/contents/${path}?ref=${encodeURIComponent(cfg.bra)}`)).sha}catch(er){if(er.status===404)return null;throw er}}
+async function putFile(path,b64,msg,s){return gh(`/contents/${path}`,{method:"PUT",body:JSON.stringify({message:msg,content:b64,branch:cfg.bra,...(s?{sha:s}:{})})})}
+function ghErr(er){if(er.status===401)return"Token non valido o scaduto.";if(er.status===403)return"Il token non ha il permesso di scrittura (Contents: Read and write).";if(er.status===404)return"Repository o file non trovato. Controlla le impostazioni.";if(er.status===409||er.status===422)return"Il contenuto è stato modificato altrove. Ricarica e riprova.";return er.message||"Errore di rete."}
+
+/* ---------- accesso ---------- */
+function siteUrl(){return new URL("./",location.href).href}
+async function start(){
+  busy(true);
+  try{
+    if(demo){const r=await fetch("content.json",{cache:"no-cache"});data=await r.json();sha=null}
+    else{
+      const repo=await gh("");if(!repo.permissions||!repo.permissions.push)throw Object.assign(new Error(),{status:403});
+      const f=await gh(`/contents/content.json?ref=${encodeURIComponent(cfg.bra)}`);sha=f.sha;data=JSON.parse(b64d(f.content));
+    }
+    saved=JSON.stringify(data);lastSnap=saved;hist=[];fut=[];
+    $("#login").style.display="none";$("#app").style.display="grid";
+    $("#siteBtn").href=demo?siteUrl():`https://${cfg.own}.github.io/${cfg.rep}/`;
+    const d=store.get("mps-draft");
+    if(d){try{const j=JSON.parse(d);if(JSON.stringify(j.data)!==saved){const ok=await dialog(`<h3>Bozza non pubblicata</h3><p>Su questo dispositivo ci sono modifiche salvate ma non ancora pubblicate. Vuoi riprenderle?</p>`,[["Scarta",false],["Riprendi la bozza",true,"r"]]);if(ok){data=j.data;hist=[saved];}else store.del("mps-draft")}}catch{}}
+    buildSide();open(cur);status();loadPreview();
+  }catch(er){$("#lerr").textContent=demo?"Impossibile caricare content.json.":ghErr(er);store.del("mps-tok")}
+  busy(false);
+}
+$("#loginForm").addEventListener("submit",ev=>{ev.preventDefault();cfg={tok:$("#tok").value.trim(),own:$("#own").value.trim(),rep:$("#rep").value.trim(),bra:$("#bra").value.trim()||"main"};if(!cfg.tok){$("#lerr").textContent="Inserisci il token.";return}demo=false;const keep=$("#rem").checked;store.set("mps-tok",JSON.stringify(cfg),keep);start()});
+$("#demo").addEventListener("click",()=>{demo=true;start()});
+
+/* ---------- barra laterale ---------- */
+function vis(p){const v=get(data,p);return v&&typeof v==="object"&&"visibile"in v?v.visibile!==false:null}
+function buildSide(){
+  $("#side").innerHTML=SECTIONS.map(([g,items])=>`<h4>${e(g)}</h4>`+items.map(([p,t])=>`<button data-go="${p}"${p===cur?' class="on"':""}>${e(t)}${vis(p)===false?'<span class="off">nascosta</span>':""}</button>`).join("")).join("");
+}
+$("#side").addEventListener("click",ev=>{const b=ev.target.closest("[data-go]");if(b){open(b.dataset.go);$("#side").classList.remove("open")}});
+$("#burger").addEventListener("click",()=>$("#side").classList.toggle("open"));
+function titleOf(p){for(const[,it]of SECTIONS)for(const[q,t]of it)if(q===p)return t;return p}
+
+/* ---------- editor generico ---------- */
+function field(k,v,p){
+  const id="f_"+p.replace(/\W/g,"_");
+  if(typeof v==="boolean")return`<label class="sw"><input type="checkbox" data-p="${p}" ${v?"checked":""}> ${e(lab(k))}</label>`;
+  if(Array.isArray(v))return list(k,v,p);
+  if(v&&typeof v==="object")return`<div class="grp"><h3>${e(lab(k))}</h3>${obj(v,p)}</div>`;
+  if(SELECT[k])return`<label for="${id}">${e(lab(k))}<select id="${id}" data-p="${p}">${SELECT[k].map(([a,b])=>`<option value="${a}"${a===v?" selected":""}>${e(b)}</option>`).join("")}</select></label>`;
+  if(k==="rosso"||k==="giallo")return`<label>${e(lab(k))}<span class="color"><input type="color" data-p="${p}" value="${e(v)}" aria-label="${e(lab(k))}"><input data-p="${p}" value="${e(v)}" style="max-width:140px"></span></label>`;
+  const up=(k==="immagine"||k==="logo")?`<span class="up"><button class="btn s" data-up="${p}" type="button">Carica immagine…</button>${v?`<button class="btn s d" type="button" data-clear="${p}">Rimuovi</button>`:""}</span>`:"";
+  const isUrl=/link|^logo$|^immagine$/.test(k);
+  if(LONG.has(k)||String(v).length>90||String(v).includes("\n"))return`<label for="${id}">${e(lab(k))}<textarea id="${id}" data-p="${p}" rows="${Math.min(14,Math.max(3,Math.ceil(String(v).length/70)+String(v).split("\n").length))}">${e(v)}</textarea>${k==="testo"?'<span class="hint">Lascia una riga vuota per iniziare un nuovo paragrafo.</span>':""}</label>`;
+  return`<label for="${id}">${e(lab(k))}<input id="${id}" data-p="${p}" value="${e(v)}"${isUrl?' inputmode="url" spellcheck="false" placeholder="https://…"':""}>${up}</label>`;
+}
+function obj(o,p){return`<div class="f">${Object.keys(o).map(k=>field(k,o[k],p?p+"."+k:k)).join("")}</div>`}
+function summ(x){if(typeof x!=="object")return x;return x.titolo||x.nome||x.etichetta||x.ruolo||"(senza titolo)"}
+function list(k,a,p){
+  const n=norm(p),strs=a.length?typeof a[0]==="string":!(TPL[n]);
+  const tools=(i)=>`<span class="tools"><button class="btn s" type="button" data-mv="${p}|${i}|-1" aria-label="Sposta su" ${i?"":"disabled"}>↑</button><button class="btn s" type="button" data-mv="${p}|${i}|1" aria-label="Sposta giù" ${i<a.length-1?"":"disabled"}>↓</button>${strs?"":`<button class="btn s" type="button" data-dup="${p}|${i}" aria-label="Duplica">⧉</button>`}<button class="btn s d" type="button" data-del="${p}|${i}" aria-label="Elimina">✕</button></span>`;
+  const body=strs
+   ?`<div class="sl">${a.map((s,i)=>`<div class="row">${s.length>80?`<textarea data-p="${p}.${i}" rows="3" aria-label="${e(lab(k))} ${i+1}">${e(s)}</textarea>`:`<input data-p="${p}.${i}" value="${e(s)}" aria-label="${e(lab(k))} ${i+1}">`}${tools(i)}</div>`).join("")}</div>`
+   :a.map((x,i)=>`<details class="item"${a.length<=1||x._new?" open":""}><summary><span class="num">${i+1}</span><span class="lab">${e(summ(x))}</span>${x.visibile===false?'<span class="hint">nascosta</span>':""}${tools(i)}</summary>${obj(x,p+"."+i)}</details>`).join("");
+  return`<div class="grp"><h3>${e(lab(k))} <span class="hint">(${a.length})</span></h3>${body}<div><button class="btn s" type="button" data-add="${p}">+ ${e(ADD_LBL[n]||(strs?"Aggiungi voce":"Aggiungi elemento"))}</button></div></div>`;
+}
+function open(p){
+  cur=p;buildSide();const ed=$("#editor");
+  if(p.startsWith("@")){ed.innerHTML=special[p]();ed.scrollTop=0;window.scrollTo(0,0);return}
+  const v=get(data,p);
+  ed.innerHTML=`<h2>${e(titleOf(p))}</h2>`+(Array.isArray(v)?list(p,v,p).replace('<h3>','<h3 style="display:none">'):obj(v,p))+
+   (p==="sezioni_aggiuntive"?`<p class="notice" style="margin-top:16px">Le sezioni aggiuntive compaiono in fondo alla pagina scelta. Puoi usarle per eventi, campagne, raccolte firme o qualsiasi nuovo contenuto.</p>`:"");
+  window.scrollTo(0,0);
+}
+
+/* ---------- pagine speciali ---------- */
+const special={
+ "@panoramica":()=>{
+  const n=(p)=>(get(data,p)||[]).length;
+  const secs=SECTIONS.slice(1).flatMap(([g,it])=>it.map(([p,t])=>[p,g+" · "+t])).filter(([p])=>vis(p)!==null);
+  const ex=data.sezioni_aggiuntive||[];
+  return`<h2>Panoramica</h2>
+  <div class="stats"><div><b>${n("home.notizie.voci")}</b>notizie</div><div><b>${n("home.documenti.voci")}</b>documenti</div><div><b>${n("home.iniziative.voci")}</b>iniziative</div><div><b>${ex.length}</b>sezioni aggiuntive</div></div>
+  ${demo?'<p class="notice">Modalità prova: puoi modificare e vedere l\'anteprima, ma non pubblicare. Usa «Backup» per scaricare le modifiche.</p>':""}
+  <div class="grp"><h3>Sezioni del sito</h3><p class="hint" style="margin:0">Accendi o spegni ogni sezione e tocca «Modifica» per cambiarne i contenuti.</p><div class="ov">${secs.map(([p,t])=>`<div class="r"><span>${e(t)}</span><label class="sw" style="padding:4px 8px;background:none"><input type="checkbox" data-p="${p}.visibile" ${vis(p)?"checked":""} aria-label="Mostra ${e(t)}"></label><button class="btn s" data-go2="${p}">Modifica</button></div>`).join("")}${ex.map((x,i)=>`<div class="r"><span>Aggiuntiva · ${e(x.titolo)}<small>${e(x.pagina)}</small></span><label class="sw" style="padding:4px 8px;background:none"><input type="checkbox" data-p="sezioni_aggiuntive.${i}.visibile" ${x.visibile!==false?"checked":""} aria-label="Mostra ${e(x.titolo)}"></label><button class="btn s" data-go2="sezioni_aggiuntive">Modifica</button></div>`).join("")}</div></div>
+  <div class="grp" style="margin-top:16px"><h3>Azioni rapide</h3><div class="up"><button class="btn s" data-quick="news">+ Nuova notizia</button><button class="btn s" data-quick="doc">+ Nuovo documento</button><button class="btn s" data-quick="sez">+ Nuova sezione</button><a class="btn s" href="${e($("#siteBtn").href)}" target="_blank" rel="noopener">Apri il sito ↗</a></div></div>`},
+ "@aspetto":()=>`<h2>Logo e colori</h2><div class="f"><div class="grp"><h3>Logo</h3><div class="up"><img class="thumb" src="${e(previews[data.generale.logo]||data.generale.logo)}" alt="Logo attuale"><div style="display:grid;gap:8px"><button class="btn r" data-logo="1" type="button">Carica un nuovo logo…</button><span class="hint">JPG o PNG, meglio quadrato. Aggiorna anche le icone del sito.</span></div></div></div><div class="grp"><h3>Colori</h3>${obj(data.tema,"tema")}<div><button class="btn s" type="button" data-reset-col="1">Ripristina rosso e giallo originali</button></div></div></div>`,
+ "@cronologia":()=>{setTimeout(loadHist,0);return`<h2>Cronologia versioni</h2><p class="hint">Ogni pubblicazione crea una versione. Puoi caricarne una precedente nell'editor e ripubblicarla.</p><div class="hist" id="hist">${demo?'<p class="notice">Disponibile solo dopo l\'accesso.</p>':"Caricamento…"}</div>`},
+ "@backup":()=>`<h2>Backup</h2><div class="f"><div class="grp"><h3>Scarica una copia</h3><p class="hint" style="margin:0">Copia tutti i contenuti come testo da conservare.</p><textarea id="bk" rows="8" readonly>${e(JSON.stringify(data,null,2))}</textarea><div class="up"><button class="btn s" type="button" id="bkCopy">Copia</button><a class="btn s" id="bkDl" download="mps-contenuti.json" href="data:application/json;charset=utf-8,${encodeURIComponent(JSON.stringify(data,null,2))}">Scarica il file</a></div></div><div class="grp"><h3>Ripristina da una copia</h3><label>File di backup<input type="file" id="bkFile" accept=".json,application/json"></label><span class="hint">I contenuti caricati diventano modifiche non pubblicate: controllali e poi premi «Pubblica».</span></div></div>`,
+ "@account":()=>`<h2>Account</h2><div class="grp"><p style="margin:0">${demo?"Modalità prova, nessun accesso.":`Collegato a <b>${e(cfg.own)}/${e(cfg.rep)}</b>, ramo <b>${e(cfg.bra)}</b>.`}</p><div><button class="btn r" id="logout" type="button">Esci${demo?"":" e dimentica il token"}</button></div></div>`
+};
+async function loadHist(){
+  const h=$("#hist");if(!h||demo)return;
+  try{const c=await gh(`/commits?path=content.json&sha=${encodeURIComponent(cfg.bra)}&per_page=20`);
+   h.innerHTML=c.map(x=>`<div class="r"><span><b>${e(x.commit.message.split("\n")[0])}</b><br><small>${e(new Date(x.commit.author.date).toLocaleString("it-IT"))} · ${e(x.commit.author.name)}</small></span><button class="btn s" data-restore="${e(x.sha)}">Carica</button></div>`).join("")||"Nessuna versione.";
+  }catch(er){h.textContent=ghErr(er)}
+}
+
+/* ---------- modifiche ---------- */
+function changed(rebuild){
+  const s=JSON.stringify(data);
+  clearTimeout(snapTimer);snapTimer=setTimeout(()=>{if(s!==lastSnap){hist.push(lastSnap);if(hist.length>100)hist.shift();fut=[];lastSnap=s;status()}},500);
+  store.set("mps-draft",JSON.stringify({base:saved,data}),true);
+  if(rebuild){open(cur)}
+  status();sendPreview();
+}
+function status(){
+  const dirty=JSON.stringify(data)!==saved;const st=$("#stato");
+  st.innerHTML=dirty?'<span class="lg">Modifiche non pubblicate</span><span class="sh">Da pubblicare</span>':"Pubblicato";st.classList.toggle("dirty",dirty);
+  $("#pub").disabled=!dirty||demo;$("#undo").disabled=!hist.length&&JSON.stringify(data)===lastSnap;$("#redo").disabled=!fut.length;
+  if(!dirty)store.del("mps-draft");
+}
+document.addEventListener("input",ev=>{
+  const t=ev.target,p=t.dataset&&t.dataset.p;if(!p||!data)return;
+  let v=t.type==="checkbox"?t.checked:t.value;
+  if(t.type==="color"){const tx=t.parentNode.querySelector("input:not([type=color])");if(tx)tx.value=v}
+  else if(t.closest(".color")){if(!/^#[0-9a-f]{6}$/i.test(v))return;t.parentNode.querySelector("[type=color]").value=v}
+  set(data,p,v);
+  const sm=t.closest("details.item");if(sm&&/\.(titolo|nome|etichetta|ruolo)$/.test(p)){const l=sm.querySelector(".lab");if(l)l.textContent=v||"(senza titolo)"}
+  if(t.type==="checkbox"&&/visibile$/.test(p))buildSide();
+  changed(false);
+});
+function commitSnap(){clearTimeout(snapTimer);const s=JSON.stringify(data);if(s!==lastSnap){hist.push(lastSnap);fut=[];lastSnap=s}}
+function undo(){commitSnap();if(!hist.length)return;fut.push(JSON.stringify(data));const s=hist.pop();data=JSON.parse(s);lastSnap=s;afterJump()}
+function redo(){if(!fut.length)return;hist.push(JSON.stringify(data));const s=fut.pop();data=JSON.parse(s);lastSnap=s;afterJump()}
+function afterJump(){open(cur);status();sendPreview();store.set("mps-draft",JSON.stringify({base:saved,data}),true)}
+$("#undo").onclick=undo;$("#redo").onclick=redo;
+addEventListener("keydown",ev=>{if(!(ev.ctrlKey||ev.metaKey)||!data)return;const k=ev.key.toLowerCase();if(k==="z"&&!ev.shiftKey){ev.preventDefault();undo()}else if(k==="y"||(k==="z"&&ev.shiftKey)){ev.preventDefault();redo()}else if(k==="s"){ev.preventDefault();if(!$("#pub").disabled)publish()}});
+
+document.addEventListener("click",async ev=>{
+  const b=ev.target.closest("button,a");if(!b||!data)return;
+  const d=b.dataset;
+  if(d.add){ev.preventDefault();commitSnap();const a=get(data,d.add),n=norm(d.add);const strs=a.length?typeof a[0]==="string":!TPL[n];const item=strs?"":clone(TPL[n]||(a[0]?Object.fromEntries(Object.entries(a[0]).map(([k,v])=>[k,typeof v==="boolean"?v:Array.isArray(v)?[]:""])):{}));PREPEND.has(n)?a.unshift(item):a.push(item);changed(true);
+    const items=document.querySelectorAll(`[data-p^="${d.add}."]`);const tgt=PREPEND.has(n)?items[0]:items[items.length-1];if(tgt){const det=tgt.closest("details");if(det)det.open=true;tgt.focus();tgt.scrollIntoView({block:"center"})}}
+  else if(d.del){ev.preventDefault();const[p,i]=d.del.split("|");const a=get(data,p);const x=a[i];const ok=await dialog(`<h3>Eliminare questo elemento?</h3><p>«${e(summ(x)||"voce vuota")}» verrà rimosso. Potrai recuperarlo con «Annulla».</p>`,[["Annulla",false],["Elimina",true,"r"]]);if(!ok)return;commitSnap();a.splice(+i,1);changed(true)}
+  else if(d.mv){ev.preventDefault();const[p,i,dir]=d.mv.split("|");const a=get(data,p),j=+i+ +dir;if(j<0||j>=a.length)return;commitSnap();[a[i],a[j]]=[a[j],a[i]];changed(true)}
+  else if(d.dup){ev.preventDefault();const[p,i]=d.dup.split("|");commitSnap();const a=get(data,p);a.splice(+i+1,0,clone(a[i]));changed(true)}
+  else if(d.go2){open(d.go2)}
+  else if(d.quick){const map={news:"home.notizie.voci",doc:"home.documenti.voci",sez:"sezioni_aggiuntive"};const p=map[d.quick];open(p.includes("voci")?p.replace(/\.voci$/,""):p);const btn=document.querySelector(`[data-add="${p}"]`);if(btn)btn.click()}
+  else if(d.up||d.logo){pickImage(d.up||"generale.logo",!!d.logo||d.up==="generale.logo")}
+  else if(d.clear){commitSnap();set(data,d.clear,"");changed(true)}
+  else if(d.resetCol){commitSnap();data.tema.rosso="#c8161e";data.tema.giallo="#f7b931";changed(true)}
+  else if(d.restore){busy(true);try{const f=await gh(`/contents/content.json?ref=${d.restore}`);commitSnap();data=JSON.parse(b64d(f.content));changed(true);toast("Versione caricata: controlla e premi «Pubblica» per ripristinarla.",4000)}catch(er){toast(ghErr(er))}busy(false)}
+  else if(b.id==="bkCopy"){try{await navigator.clipboard.writeText($("#bk").value);toast("Copiato")}catch{$("#bk").select();toast("Seleziona e copia il testo")}}
+  else if(b.id==="logout"){store.del("mps-tok");store.del("mps-draft");location.reload()}
+});
+document.addEventListener("change",async ev=>{
+  if(ev.target.id!=="bkFile")return;const f=ev.target.files[0];if(!f)return;
+  try{const j=JSON.parse(await f.text());if(!j.home||!j.contatti||!j.generale)throw 0;commitSnap();data=j;changed(true);toast("Backup caricato come modifiche non pubblicate.")}catch{toast("Il file non è un backup valido.")}
+});
+
+/* ---------- immagini ---------- */
+function pickImage(path,isLogo){
+  if(demo){toast("Accedi per caricare immagini.");return}
+  const inp=document.createElement("input");inp.type="file";inp.accept="image/png,image/jpeg,image/webp";
+  inp.onchange=async()=>{const f=inp.files[0];if(!f)return;busy(true);
+    try{
+      const img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=URL.createObjectURL(f)});
+      const out=(max,type,sq)=>{let w=img.naturalWidth,h=img.naturalHeight,sx=0,sy=0,sw=w,sh=h;if(sq){const m=Math.min(w,h);sx=(w-m)/2;sy=(h-m)/2;sw=sh=m;w=h=Math.min(m,max)}else{const k=Math.min(1,max/Math.max(w,h));w=Math.round(w*k);h=Math.round(h*k)}const c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d");if(type==="image/jpeg"){x.fillStyle="#fff";x.fillRect(0,0,w,h)}x.drawImage(img,sx,sy,sw,sh,0,0,w,h);return c.toDataURL(type,.88)};
+      if(isLogo){
+        const files=[["assets/logo.jpg",out(800,"image/jpeg",true)],["assets/favicon.png",out(64,"image/png",true)],["assets/apple-touch-icon.png",out(180,"image/png",true)]];
+        for(const[p,du]of files){await putFile(p,du.split(",")[1],"Nuovo logo dal pannello",await fileSha(p))}
+        previews["assets/logo.jpg"]=files[0][1];
+        if(data.generale.logo!=="assets/logo.jpg"){commitSnap();data.generale.logo="assets/logo.jpg"}
+        changed(true);toast("Logo aggiornato. Sarà visibile sul sito tra un paio di minuti.",4000);
+      }else{
+        const name="assets/uploads/"+Date.now()+"-"+f.name.toLowerCase().replace(/\.[^.]+$/,"").replace(/[^a-z0-9]+/g,"-").slice(0,40)+".jpg";
+        const du=out(1600,"image/jpeg",false);await putFile(name,du.split(",")[1],"Immagine caricata dal pannello",null);
+        previews[name]=du;commitSnap();set(data,path,name);changed(true);toast("Immagine caricata. Ricordati di pubblicare.");
+      }
+    }catch(er){toast(er.status?ghErr(er):"Immagine non valida.")}
+    busy(false)};
+  inp.click();
+}
+
+/* ---------- pubblicazione ---------- */
+async function publish(){
+  const msg=await dialog(`<h3>Pubblica le modifiche</h3><label>Descrizione (facoltativa)<input id="cmsg" placeholder="Es. aggiunta notizia sull'assemblea"></label><p class="hint" style="margin:0">Il sito si aggiorna entro un paio di minuti.</p>`,[["Annulla",null],["Pubblica",()=>$("#cmsg").value.trim()||"Aggiornamento contenuti dal pannello","y"]]);
+  if(msg==null)return;busy(true);
+  try{
+    const txt=JSON.stringify(data,null,2)+"\n";
+    let r;try{r=await putFile("content.json",b64e(txt),msg,sha)}
+    catch(er){if(er.status===409||er.status===422){const cur=await fileSha("content.json");const ok=await dialog(`<h3>Contenuti cambiati altrove</h3><p>Qualcun altro ha pubblicato modifiche nel frattempo. Vuoi sovrascriverle con le tue?</p>`,[["Annulla",false],["Sovrascrivi",true,"r"]]);if(!ok)throw Object.assign(new Error("Pubblicazione annullata."),{status:0});r=await putFile("content.json",b64e(txt),msg,cur)}else throw er}
+    sha=r.content.sha;saved=JSON.stringify(data);store.del("mps-draft");status();toast("Pubblicato! Il sito sarà aggiornato tra un paio di minuti.",4500);
+  }catch(er){toast(er.status===0?er.message:ghErr(er),5000)}
+  busy(false);
+}
+$("#pub").onclick=publish;
+
+/* ---------- anteprima ---------- */
+const frame=$("#frame");let pvReady=false;
+function loadPreview(){pvReady=false;frame.src="index.html#home"}
+function sendPreview(){clearTimeout(pvTimer);pvTimer=setTimeout(()=>{if(!pvReady||!frame.contentWindow)return;let c=data;if(Object.keys(previews).length){const s=JSON.stringify(data);c=JSON.parse(s.replace(/"(assets\/[^"]+)"/g,(m,p)=>previews[p]?JSON.stringify(previews[p]):m))}try{frame.contentWindow.postMessage({type:"mps-preview",content:c},location.origin)}catch{}},250)}
+addEventListener("message",ev=>{if(ev.origin===location.origin&&ev.data&&ev.data.type==="mps-ready"){pvReady=true;sendPreview()}});
+frame.addEventListener("load",()=>{pvReady=true;sendPreview()});
+const pv=$("#pv"),bodyEl=$("#body");
+const wide=()=>matchMedia("(min-width:1181px)").matches;
+$("#pvBtn").onclick=()=>{if(wide()){const hidden=bodyEl.classList.toggle("nopv");pv.style.display=hidden?"none":""}else pv.classList.toggle("open");sendPreview()};
+$("#pvClose").onclick=()=>{if(wide()){bodyEl.classList.add("nopv");pv.style.display="none"}else pv.classList.remove("open")};
+$("#pvPhone").onclick=()=>pv.classList.add("phone");$("#pvDesk").onclick=()=>pv.classList.remove("phone");
+if(!wide())pv.classList.add("phone");
+
+addEventListener("beforeunload",ev=>{if(data&&JSON.stringify(data)!==saved){ev.preventDefault();ev.returnValue=""}});
+
+/* ---------- avvio ---------- */
+const t=store.get("mps-tok");if(t){try{cfg=JSON.parse(t);$("#own").value=cfg.own;$("#rep").value=cfg.rep;$("#bra").value=cfg.bra;start()}catch{}}
+}
+</script>
+</body>
+</html>

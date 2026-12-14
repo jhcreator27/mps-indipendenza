@@ -10,7 +10,6 @@
 <meta property="og:title" content="Movimento del Popolo Siciliano per l'Indipendenza">
 <meta property="og:image" content="assets/logo.jpg">
 <meta name="theme-color" content="#c8161e">
-<meta name="claude:search" content="Sito istituzionale di un movimento sociopolitico siciliano, con tre pagine: Home, Chi siamo e Contatti. Presenta missione, valori, notizie, eventi, storia, struttura direttiva, programma, sedi, modulo di contatto e modalità di adesione. Grafica in rosso, giallo e bianco con il logo della Trinacria.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@600;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -26,240 +25,78 @@ a{color:var(--red2)}html{scroll-padding-top:80px;scroll-behavior:smooth}
 :focus-visible{outline:3px solid var(--yel);outline-offset:3px}
 .grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
-.lede{color:var(--mut);max-width:64ch;font-size:18px}.note{font-size:13px;color:var(--mut)}
+.lede{color:var(--mut);max-width:64ch;font-size:18px}.mut{color:var(--mut)}.more{font-weight:700}
+.alt{background:var(--soft)}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px;margin-bottom:26px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,60px)}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
 .skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:99;background:#fff;color:#000;padding:8px}
+#loading{padding:120px 20px;text-align:center;color:var(--mut)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-</style>
-</head>
-<body>
-<a class="skip" href="#main">Vai al contenuto</a>
-
-<style>
+/* header */
 header{position:sticky;top:0;z-index:50;background:var(--red);color:#fff;box-shadow:0 2px 14px #0003}
 header .wrap{display:flex;align-items:center;gap:16px;min-height:68px}
 .brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:800 15px/1.15 "Roboto Slab",serif;margin-right:auto}
 .brand img{width:46px;height:46px;border-radius:50%;background:#fff}
 .brand small{display:block;font:600 12px "Source Sans 3",sans-serif;color:var(--yel)}
-nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;align-items:center}
 nav a{display:flex;align-items:center;min-height:44px;padding:0 14px;color:#fff;text-decoration:none;font-weight:700;border-radius:8px}
 nav a[aria-current=page]{background:#0003;box-shadow:inset 0 -3px var(--yel)}
-nav a:hover{background:#0002}
+nav a:hover{background:#0002}nav a.btn.y{min-height:40px;margin-left:6px;color:#2a1300;background:var(--yel)}
 #menu{display:none;background:none;border:2px solid #fff8;color:#fff;border-radius:8px;width:46px;height:44px;font-size:22px;cursor:pointer}
-@media(max-width:820px){#menu{display:block}nav{position:absolute;top:68px;left:0;right:0;background:var(--red2);display:none}nav.open{display:block}nav ul{flex-direction:column;padding:8px 16px 16px}}
-</style>
-<header>
- <div class="wrap">
-  <a class="brand" href="#home"><img id="logoTop" alt="Logo M.P.S." src="assets/logo.jpg"><span>Movimento del Popolo Siciliano<small>per l'Indipendenza · M.P.S.</small></span></a>
-  <button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Apri menu">☰</button>
-  <nav id="nav" aria-label="Navigazione principale"><ul>
-   <li><a href="#home" data-p="home">Home</a></li>
-   <li><a href="#chi-siamo" data-p="chi-siamo">Chi siamo</a></li>
-   <li><a href="#contatti" data-p="contatti">Contatti</a></li>
-   <li><a href="#contatti" data-p="contatti" data-to="adesione" class="btn y" style="min-height:40px;margin-left:6px">Aderisci</a></li>
-  </ul></nav>
- </div>
-</header>
-
-<main id="main">
-<!-- ============ HOME ============ -->
-<div class="page" id="p-home">
-<style>
+@media(max-width:820px){#menu{display:block}nav{position:absolute;top:68px;left:0;right:0;background:var(--red2);display:none}nav.open{display:block}nav ul{flex-direction:column;align-items:stretch;padding:8px 16px 16px}nav a.btn.y{margin:8px 0 0;justify-content:center}}
+/* home */
 .hero{background:var(--red);color:#fff;position:relative;overflow:hidden;padding-block:clamp(40px,7vw,90px)}
 .hero::before{content:"";position:absolute;inset:auto -20% -45% 55%;height:125%;background:var(--yel);transform:rotate(-24deg);opacity:.95}
 .hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,5vw,60px);align-items:center}
-.hero h1{font-size:clamp(34px,5.4vw,58px)}
-.hero p{font-size:19px;max-width:52ch;color:#fff}
-.hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.hero h1{font-size:clamp(34px,5.4vw,58px)}.hero p{font-size:19px;max-width:52ch}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
 .hero figure{margin:0;justify-self:center}
-.hero figure img{width:min(100%,440px);aspect-ratio:1;border-radius:50%;background:#fff;box-shadow:0 20px 50px #0005;display:block}
-@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero figure{order:-1}.hero figure img{width:min(70vw,300px)}}
+.hero figure img{width:min(100%,440px);aspect-ratio:1;border-radius:50%;background:#fff;box-shadow:0 20px 50px #0005;display:block;object-fit:cover}
+@media(max-width:760px){.hero::before{inset:-35% -50% auto 30%;height:70%}.hero .wrap{grid-template-columns:1fr}.hero figure{order:-1}.hero figure img{width:min(70vw,300px)}}
 .stripe{background:repeating-linear-gradient(180deg,var(--yel) 0 6px,var(--red) 6px 12px);height:18px}
-.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px;margin-bottom:26px}
-.more{font-weight:700}
-</style>
-<div class="hero">
- <div class="wrap">
-  <div>
-   <h1>Per una Sicilia più giusta, libera e solidale</h1>
-   <p>Il Movimento del Popolo Siciliano per l'Indipendenza nasce a Palermo, dal basso, apartitico e indipendente. Il suo ideale politico e sociale è fare della Sicilia uno Stato indipendente e ridare voce ai cittadini siciliani.</p>
-   <div class="acts"><a class="btn y" href="#contatti" data-to="adesione">Aderisci al movimento</a><a class="btn o" href="#chi-siamo" data-s="programma">Il Piano di Rinascita</a></div>
-  </div>
-  <figure><img alt="Logo del Movimento del Popolo Siciliano per l'Indipendenza: Trinacria con Gorgone alata su campo rosso e giallo" src="assets/logo.jpg"></figure>
- </div>
-</div>
-<div class="stripe" aria-hidden="true"></div>
-
-<section>
- <style>
- .mis{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,5vw,64px)}
- @media(max-width:760px){.mis{grid-template-columns:1fr}}
- .vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px}
- .vals div{border-top:4px solid var(--red);padding-top:12px}
- .vals b{display:block;font:800 19px "Roboto Slab",serif;margin-bottom:4px}
- .vals p{margin:0;color:var(--mut)}
- blockquote{margin:24px 0 0;padding:16px 20px;border-left:6px solid var(--yel);background:var(--soft);border-radius:0 12px 12px 0;font:600 20px/1.35 "Roboto Slab",serif}
- blockquote footer{all:unset;display:block;font:600 15px "Source Sans 3",sans-serif;color:var(--mut);margin-top:6px}
- </style>
- <div class="wrap mis">
-  <div>
-   <h2>Chi siamo, in breve</h2>
-   <p class="lede">Il movimento nasce in un contesto di disuguaglianze sociali, disoccupazione e sfiducia verso le istituzioni. Non si considera un partito che chiede voti, ma un'espressione di risveglio civile, rivolta a tutti i siciliani e in particolare a chi vive un disagio economico e sociale, agli ex percettori del Reddito di Cittadinanza e agli abitanti delle periferie abbandonate.</p>
-   <blockquote>«Non chiediamo il permesso a nessuno per esistere.»<footer>Tony Guarino, presidente</footer></blockquote>
-  </div>
-  <div>
-   <h3 style="margin-bottom:16px">Le nostre priorità</h3>
-   <div class="vals" id="priorita"></div>
-  </div>
- </div>
-</section>
-
-<section style="background:var(--soft)">
- <style>
- .serv{display:grid;gap:22px;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
- @media(max-width:860px){.serv{grid-template-columns:1fr}}
- .pills{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
- .pills span{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:15px}
- .serv .card h3{margin-bottom:6px}.serv .card p{color:var(--mut);margin:0 0 8px}
- .stack2{display:grid;gap:22px}
- </style>
- <div class="wrap">
-  <div class="head"><h2 style="margin:0">Iniziative sul territorio</h2></div>
-  <div class="serv">
-   <div class="card">
-    <h3>Visite mediche gratuite</h3>
-    <p>In collaborazione con altre associazioni del territorio palermitano, grazie all'impegno del presidente Tony Guarino. Secondo il movimento ne hanno già usufruito circa 20 famiglie.</p>
-    <div class="pills" id="visite"></div>
-    <p>Sono previste anche visite pediatriche a partire da settembre 2026.</p>
-    <p><b>Per informazioni:</b> presidente Tony Guarino, <a href="tel:+393281299572">328 129 9572</a></p>
-   </div>
-   <div class="stack2">
-    <div class="card">
-     <h3>Sportello legale</h3>
-     <p>Nella sede di Palermo è attivo un team di avvocati che offre assistenza, consulenza e tutela legale, in modo accessibile e riservato.</p>
-     <p>Il movimento intende aprire al più presto nuovi Centri di Ascolto, gestiti da avvocati del territorio, in tutte le altre province siciliane.</p>
-    </div>
-    <div class="card">
-     <h3>Tempo d'Estate MPS 2026</h3>
-     <p>Corso di tennis da tavolo con possibilità di partecipare a tornei provinciali, regionali e nazionali; attività ricreativa settimanale per anziani; doposcuola con insegnanti gratuiti e attività sportive gratuite da settembre.</p>
-    </div>
-   </div>
-  </div>
- </div>
-</section>
-
-<section>
- <style>
- .news .tag{display:inline-block;background:var(--red);color:#fff;font-size:13px;font-weight:700;border-radius:6px;padding:2px 10px}
- .news time{font-size:14px;color:var(--mut);margin-left:8px}
- .news h3{margin:12px 0 8px}.news p{margin:0 0 12px;color:var(--mut)}
- .news .card{display:flex;flex-direction:column}.news .card a{margin-top:auto}
- </style>
- <div class="wrap">
-  <div class="head"><h2 style="margin:0">Notizie e comunicati ufficiali</h2></div>
-  <div class="grid news" id="news"></div>
- </div>
-</section>
-
-<section style="background:var(--red);color:#fff">
- <style>
- .docs{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}
- .docs a{display:block;background:#fff;color:#1d1414;border-radius:14px;padding:20px;text-decoration:none;border-bottom:6px solid var(--yel)}
- .docs a b{display:block;font:800 19px "Roboto Slab",serif;margin-bottom:6px;color:#a3101a}
- .docs a span{color:#5d4f4c;font-size:15px}
- </style>
- <div class="wrap">
-  <h2>Documenti e materiali</h2>
-  <p style="max-width:64ch;margin:0 0 26px">Testi ufficiali e strumenti messi a disposizione dal movimento.</p>
-  <div class="docs" id="docs"></div>
- </div>
-</section>
-</div>
-
-<!-- ============ CHI SIAMO ============ -->
-<div class="page" id="p-chi-siamo" hidden>
-<style>
+.mis{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,5vw,64px)}
+@media(max-width:760px){.mis{grid-template-columns:1fr}}
+.vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px}
+.vals div{border-top:4px solid var(--red);padding-top:12px}.vals b{display:block;font:800 19px "Roboto Slab",serif;margin-bottom:4px}.vals p{margin:0;color:var(--mut)}
+blockquote{margin:24px 0 0;padding:16px 20px;border-left:6px solid var(--yel);background:var(--soft);border-radius:0 12px 12px 0;font:600 20px/1.35 "Roboto Slab",serif}
+blockquote cite{display:block;font:600 15px "Source Sans 3",sans-serif;font-style:normal;color:var(--mut);margin-top:6px}
+.serv{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.serv .card p{color:var(--mut);margin:0 0 8px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.pills span{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:15px}
+.news .tag{display:inline-block;background:var(--red);color:#fff;font-size:13px;font-weight:700;border-radius:6px;padding:2px 10px}
+.news time{font-size:14px;color:var(--mut);margin-left:8px}.news h3{margin:12px 0 8px}.news p{margin:0 0 12px;color:var(--mut)}
+.news .card{display:flex;flex-direction:column}.news .card a{margin-top:auto}
+.reds{background:var(--red);color:#fff}
+.docs{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}
+.docs a,.docs div{display:block;background:#fff;color:#1d1414;border-radius:14px;padding:20px;text-decoration:none;border-bottom:6px solid var(--yel)}
+.docs b{display:block;font:800 19px "Roboto Slab",serif;margin-bottom:6px;color:#a3101a}.docs span{color:#5d4f4c;font-size:15px}
+/* pagine interne */
 .band{background:var(--red);color:#fff;padding-block:clamp(40px,6vw,72px)}
 .band h1{font-size:clamp(34px,5vw,52px)}.band p{max-width:64ch;font-size:19px;margin:0}
 .toc{display:flex;gap:8px;overflow-x:auto;padding-block:14px;border-bottom:1px solid var(--line)}
 .toc a{flex:none;padding:8px 14px;border-radius:999px;background:var(--soft);text-decoration:none;font-weight:700;color:var(--ink)}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,60px)}
-@media(max-width:760px){.two{grid-template-columns:1fr}}
 .tl{list-style:none;margin:0;padding:0;border-left:4px solid var(--yel)}
 .tl li{position:relative;padding:0 0 22px 22px}.tl li::before{content:"";position:absolute;left:-12px;top:6px;width:20px;height:20px;border-radius:50%;background:var(--red);border:4px solid var(--bg)}
 .tl b{color:var(--red2)}
-.pres{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center;border-top:6px solid var(--red)}
-.pres .ini{width:84px;height:84px;border-radius:50%;background:var(--yel);color:#2a1300;display:grid;place-items:center;font:800 30px "Roboto Slab",serif}
+.pres{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center;border-top:6px solid var(--red);margin-bottom:16px}
+.ini{width:84px;height:84px;border-radius:50%;background:var(--yel);color:#2a1300;display:grid;place-items:center;font:800 30px "Roboto Slab",serif}
 .pres .r{font-weight:700;color:var(--red2)}
 .prog{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
-.prog .card h3{display:flex;gap:12px;align-items:center}
-.prog .n{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--yel);color:#2a1300;font-size:18px}
+.prog h3{display:flex;gap:12px;align-items:center}
+.n{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--yel);color:#2a1300;font-size:18px}
 .prog p{margin:0;color:var(--mut)}
 .obj{display:grid;gap:10px}
 .obj div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;padding:16px 18px;border-radius:12px;background:var(--soft);align-items:center}
 .obj span{font-size:14px;font-weight:700;background:var(--red);color:#fff;border-radius:999px;padding:3px 12px;text-align:center}
-</style>
-<div class="band"><div class="wrap"><h1>Chi siamo</h1><p>Un movimento nato dal basso a Palermo, apartitico e indipendente, che si definisce espressione di risveglio civile del popolo siciliano.</p></div></div>
-<div class="wrap"><div class="toc" aria-label="Sezioni della pagina">
- <a href="#chi-siamo" data-s="storia">Storia</a><a href="#chi-siamo" data-s="organizzazione">Organizzazione</a><a href="#chi-siamo" data-s="principi">Principi</a><a href="#chi-siamo" data-s="programma">Programma</a><a href="#chi-siamo" data-s="obiettivi">Obiettivi</a>
-</div></div>
-
-<section id="storia"><div class="wrap two">
- <div><h2>Storia e origini</h2>
-  <p class="lede">Il Movimento del Popolo Siciliano per l'Indipendenza nasce a Palermo per iniziativa di Tony Guarino, attivista civico e fondatore dell'associazione «La Sicilia per i Siciliani». Nasce in risposta alle disuguaglianze sociali, alla disoccupazione e alla perdita di fiducia nelle istituzioni, con l'obiettivo di ridare voce ai cittadini siciliani.</p>
-  <p class="lede">Il movimento si fonda su un ideale politico e sociale: fare della Sicilia uno Stato indipendente.</p>
- </div>
- <ol class="tl" id="storiaTl"></ol>
-</div></section>
-
-<section id="organizzazione" style="background:var(--soft)"><div class="wrap two">
- <div>
-  <h2>Organizzazione e struttura direttiva</h2>
-  <div class="card pres">
-   <div class="ini" aria-hidden="true">TG</div>
-   <div><div class="r">Presidente</div><h3 style="margin:4px 0">Tony Guarino</h3><p style="margin:0;color:var(--mut)">Fondatore dell'associazione «La Sicilia per i Siciliani». Noto per le battaglie in difesa degli ex percettori del Reddito di Cittadinanza e per l'impegno nelle periferie di Palermo.</p></div>
-  </div>
- </div>
- <div>
-  <h3>Organigramma</h3>
-  <p style="color:var(--mut)">L'organigramma completo del movimento è pubblicato nella pagina «Movimento» del blog ufficiale.</p>
-  <p><a class="more" href="https://mpsindipendente.blogspot.com/p/movimento.html" target="_blank" rel="noopener">Consulta l'organigramma</a></p>
-  <h3 style="margin-top:24px">Proposte di progetto degli iscritti</h3>
-  <p style="color:var(--mut)">Gli iscritti possono proporre un progetto compilando l'apposito modulo, da consegnare alla segreteria del movimento per l'approvazione.</p>
-  <h3 style="margin-top:24px">Sede</h3>
-  <p style="color:var(--mut);margin:0">Via Giuseppe Crispi, 49 · 90100 Palermo</p>
- </div>
-</div></section>
-
-<section id="principi"><div class="wrap">
- <h2>Principi, valori e identità</h2>
- <p class="lede" style="margin-bottom:26px">La Sicilia non è una regione fallita, ma una terra che chiede rispetto e autodeterminazione. I siciliani sono una risorsa immensa, non un problema.</p>
- <div class="grid" id="principiList"></div>
-</div></section>
-
-<section id="programma" style="background:var(--soft)"><div class="wrap">
- <h2>Programma: il Piano di Rinascita</h2>
- <p class="lede" style="margin-bottom:26px">Scritto «non per rabbia, ma per un amore che fa male», il Piano raccoglie le riforme che il movimento propone per cambiare il destino dell'isola in 100 giorni. Cifre e stime sono quelle indicate dal movimento.</p>
- <div class="prog" id="programmaList"></div>
- <p style="margin-top:22px"><a class="more" href="https://mpsindipendente.blogspot.com/2026/04/piano-di-rinascita.html" target="_blank" rel="noopener">Leggi il testo originale del Piano di Rinascita</a></p>
-</div></section>
-
-<section id="obiettivi"><div class="wrap two">
- <div><h2>Obiettivi e proposte per la Sicilia</h2><p class="lede">Dal grande obiettivo dell'indipendenza agli impegni concreti già avviati sul territorio.</p><a class="btn r" href="#contatti" data-to="adesione" style="margin-top:12px">Unisciti, segui, condividi</a></div>
- <div class="obj" id="obiettiviList"></div>
-</div></section>
-</div>
-
-<!-- ============ CONTATTI ============ -->
-<div class="page" id="p-contatti" hidden>
-<style>
+/* contatti */
 .ct{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,60px)}
 @media(max-width:860px){.ct{grid-template-columns:1fr}}
 .rec{list-style:none;padding:0;margin:0 0 26px;display:grid;gap:12px}
 .rec li{padding:14px 16px;border-radius:12px;background:var(--soft);overflow-wrap:anywhere}.rec b{display:block;font-size:14px;color:var(--mut)}
 .soc{display:flex;flex-wrap:wrap;gap:10px}
 .soc a,.soc span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--red);font-weight:700;text-decoration:none;color:var(--ink)}
-form{display:grid;gap:14px}
-label{font-weight:700;display:grid;gap:6px}
+form{display:grid;gap:14px}label{font-weight:700;display:grid;gap:6px}
 input,select,textarea{font:16px "Source Sans 3",sans-serif;padding:12px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
 textarea{min-height:140px;resize:vertical}
 .row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px}
@@ -269,70 +106,7 @@ textarea{min-height:140px;resize:vertical}
 .pledge{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:10px}
 .pledge li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
 .pledge li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;font:800 18px "Roboto Slab",serif}
-.sedi p{margin:2px 0;color:var(--mut)}
-</style>
-<div class="band"><div class="wrap"><h1>Contatti</h1><p>Scrivici, vieni a trovarci nella sede di Palermo o entra a far parte del movimento.</p></div></div>
-
-<section><div class="wrap ct">
- <div>
-  <h2>Recapiti ufficiali</h2>
-  <ul class="rec" id="recapiti"></ul>
-  <h3>Canali social</h3>
-  <div class="soc" id="social"></div>
- </div>
- <div class="card" id="form-box">
-  <h2 style="font-size:28px">Scrivici</h2>
-  <form id="form" novalidate>
-   <div class="row2">
-    <label>Nome e cognome<input id="f-nome" autocomplete="name" required></label>
-    <label>Email<input id="f-email" type="email" autocomplete="email" required></label>
-   </div>
-   <div class="row2">
-    <label>Telefono (facoltativo)<input id="f-tel" type="tel" autocomplete="tel"></label>
-    <label>Provincia<select id="f-prov"><option value="">Seleziona</option></select></label>
-   </div>
-   <label>Motivo del contatto<select id="f-motivo">
-    <option>Richiesta di informazioni</option><option value="adesione">Richiesta di adesione</option><option>Visite mediche gratuite</option><option>Sportello legale</option><option>Attività sportive e ricreative</option><option>Proposta di progetto</option><option>Stampa e media</option>
-   </select></label>
-   <label>Messaggio<textarea id="f-msg" required></textarea></label>
-   <label class="chk"><input id="f-priv" type="checkbox" required><span>Ho letto l'informativa sulla privacy e acconsento al trattamento dei miei dati per le sole finalità associative del movimento.</span></label>
-   <p class="err" id="ferr" role="alert"></p>
-   <button class="btn r" type="submit" style="justify-self:start">Prepara il messaggio</button>
-  </form>
-  <div id="esito" role="status" aria-live="polite"></div>
- </div>
-</div></section>
-
-<section style="background:var(--soft)" class="sedi"><div class="wrap two">
- <div>
-  <h2>Sedi territoriali</h2>
-  <div class="card"><h3>Palermo · sede principale</h3><p>Via Giuseppe Crispi, 49 · 90100 Palermo</p><p>Sede del movimento, dello sportello legale e delle attività sportive e ricreative.</p></div>
- </div>
- <div>
-  <h3 style="margin-top:8px">Centri di Ascolto nelle province</h3>
-  <p style="color:var(--mut)">Il movimento intende aprire al più presto Centri di Ascolto in tutte le altre province siciliane, gestiti da avvocati del territorio, come primo punto di contatto per orientamento e consulenza. Fino alla loro apertura il riferimento è la sede di Palermo.</p>
- </div>
-</div></section>
-
-<section id="adesione"><div class="wrap two">
- <div>
-  <h2>Come aderire</h2>
-  <p class="lede">L'adesione è volontaria e basata su valori civili e morali. Chi aderisce sottoscrive questa dichiarazione:</p>
-  <ol class="pledge" id="pledge"></ol>
- </div>
- <div>
-  <h3>Modalità di tesseramento</h3>
-  <p style="color:var(--mut)">Inserisci i tuoi dati con attenzione e invia una tua foto via email. La foto non viene stampata sulla tessera: è conservata in formato digitale solo per riconoscere il titolare in caso di smarrimento o duplicazione della tessera.</p>
-  <p><a class="btn r" href="https://mpsindipendente.blogspot.com/p/dati.html" target="_blank" rel="noopener">Compila la richiesta di adesione</a></p>
-  <p><a class="more" href="#contatti" data-to="form-box">Oppure scrivici per informazioni</a></p>
-  <h3 id="privacy" style="margin-top:28px">Informativa sulla privacy</h3>
-  <p style="color:var(--mut)">I dati personali sono trattati nel rispetto della normativa vigente, esclusivamente per le finalità associative del movimento, e non sono comunicati a soggetti terzi.</p>
- </div>
-</div></section>
-</div>
-</main>
-
-<style>
+/* footer */
 footer.site{background:#140708;color:#f3e7dc;padding-block:48px 24px;border-top:8px solid var(--yel)}
 footer.site .cols{display:grid;gap:28px;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr))}
 @media(max-width:760px){footer.site .cols{grid-template-columns:1fr}}
@@ -340,159 +114,141 @@ footer.site img{width:72px;height:72px;border-radius:50%;background:#fff}
 footer.site a{color:#f3e7dc}footer.site h3{color:var(--yel);font-size:17px}footer.site ul{list-style:none;padding:0;margin:0;display:grid;gap:6px;overflow-wrap:anywhere}
 footer.site .legal{margin-top:32px;padding-top:16px;border-top:1px solid #ffffff22;font-size:14px;color:#c9b8ae;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 </style>
-<footer class="site"><div class="wrap">
- <div class="cols">
-  <div><img alt="" src="assets/logo.jpg"><p style="max-width:44ch"><b>Movimento del Popolo Siciliano per l'Indipendenza</b><br>Nato dal basso a Palermo, apartitico e indipendente. Per una Sicilia più giusta, libera e solidale.</p></div>
-  <div><h3>Navigazione</h3><ul><li><a href="#home">Home</a></li><li><a href="#chi-siamo">Chi siamo</a></li><li><a href="#contatti">Contatti</a></li><li><a href="#contatti" data-to="adesione">Aderisci</a></li><li><a href="#contatti" data-to="privacy">Privacy</a></li></ul></div>
-  <div><h3>Recapiti</h3><ul id="footRec"></ul></div>
+</head>
+<body>
+<a class="skip" href="#main">Vai al contenuto</a>
+<header>
+ <div class="wrap">
+  <a class="brand" href="#home"><img id="logoTop" alt="Logo M.P.S." src="assets/logo.jpg"><span><span id="bNome">Movimento del Popolo Siciliano</span><small id="bSub">per l'Indipendenza · M.P.S.</small></span></a>
+  <button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Apri menu">☰</button>
+  <nav id="nav" aria-label="Navigazione principale"><ul id="navList"></ul></nav>
  </div>
- <div class="legal"><span>© <span id="yr"></span> Movimento del Popolo Siciliano per l'Indipendenza · M.P.S.</span><span>Via Giuseppe Crispi, 49 · 90100 Palermo</span></div>
-</div></footer>
+</header>
+<main id="main">
+ <div id="loading">Caricamento…</div>
+ <div class="page" id="p-home" hidden></div>
+ <div class="page" id="p-chi-siamo" hidden></div>
+ <div class="page" id="p-contatti" hidden></div>
+</main>
+<footer class="site" id="footer"></footer>
 
 <script>
 {
-/* ================================================================
-   GESTIONE CONTENUTI — modifica solo questa sezione per aggiornare
-   il sito. Per aggiungere una notizia, un documento o un recapito
-   basta copiare una riga dell'elenco e cambiarne i testi.
-   ================================================================ */
-const BLOG="https://mpsindipendente.blogspot.com";
-const SITO = {
-  contatti: [
-    {voce:"Sede", testo:"Via Giuseppe Crispi, 49 · 90100 Palermo"},
-    {voce:"Presidente Tony Guarino (solo per contattare il Presidente)", testo:"328 129 9572", tel:"+393281299572"},
-    {voce:"Email dell'associazione", testo:"associazionelasiciliaperisiciliani@gmail.com", mail:true},
-    {voce:"Attività sportive e ricreative · telefono", testo:"328 002 7587 · 335 838 4661"},
-    {voce:"Attività sportive e ricreative · email", testo:"stasssportingclub@libero.it", mail:true}
-  ],
-  emailModulo: "associazionelasiciliaperisiciliani@gmail.com",
-  social: [
-    {nome:"Facebook", url:"https://www.facebook.com/share/1CE1ASjWEf/"},
-    {nome:"TikTok · cerca «Movimento del Popolo Siciliano»", url:""},
-    {nome:"Blog ufficiale", url:BLOG}
-  ],
-  priorita: [
-    ["Lavoro","Rilancio dell'occupazione in Sicilia."],
-    ["Ambiente","Tutela dell'ambiente e del territorio."],
-    ["Statuto","Rispetto dello Statuto autonomo siciliano."],
-    ["Risorse","Valorizzazione delle risorse locali."]
-  ],
-  visite: ["Cardiologia","Otorinolaringoiatria","Senologia","Pneumologia","Allergologia","Ginecologia","Audiologia","Diabetologia","Ecodoppler arti superiori","Ortopedia","Dermatologia","Ecografia addome","Nefrologia (consulenza)","Ematologia (consulenza)","Chirurgia generale (consulenza)","Ascolto legale"],
-  notizie: [
-    {tag:"Iniziativa", data:"Giugno 2026", titolo:"Tempo d'Estate MPS 2026", testo:"Iscrizioni in sede al corso di tennis da tavolo, attività settimanale per anziani, doposcuola gratuito e attività sportive gratuite da settembre.", url:BLOG+"/2026/06/tempo-destate-mps-2026.html"},
-    {tag:"Comunicato", data:"Giugno 2026", titolo:"Un nuovo punto di riferimento legale per i siciliani", testo:"Nella sede di Palermo un team di avvocati offre assistenza, consulenza e tutela legale. In arrivo i Centri di Ascolto nelle altre province.", url:BLOG+"/2026/06/un-nuovo-punto-di-riferimento-legale.html"},
-    {tag:"Iniziativa", data:"Aprile 2026", titolo:"MPS per il popolo siciliano", testo:"Visite mediche gratuite con le associazioni del territorio palermitano. Circa 20 famiglie hanno già usufruito del servizio.", url:BLOG+"/2026/04/mps-per-il-popolo-siciliano.html"},
-    {tag:"Programma", data:"Aprile 2026", titolo:"Piano di Rinascita", testo:"Le riforme proposte dal movimento per cambiare il destino della Sicilia in 100 giorni, a partire dall'indipendenza fiscale.", url:BLOG+"/2026/04/piano-di-rinascita.html"},
-    {tag:"Memoria", data:"Aprile 2026", titolo:"Salvatore Giuliano – Antonio Canepa", testo:"Una riflessione sulle figure storiche dell'indipendentismo siciliano, con un omaggio ad Antonio Canepa.", url:BLOG+"/2026/04/salvatore-giuliano.html"},
-    {tag:"Appello", data:"Aprile 2026", titolo:"Sicilia unisciti alla Lotta", testo:"L'invito ai siciliani a unirsi al movimento.", url:BLOG+"/2026/04/blog-post.html"},
-    {tag:"Comunicato", data:"Presentazione", titolo:"Nasce il Movimento del Popolo Siciliano", testo:"Un movimento dal basso, apartitico e indipendente, guidato da Tony Guarino, che invita i cittadini alle assemblee pubbliche e alle iniziative sul territorio.", url:BLOG+"/p/news.html"}
-  ],
-  documenti: [
-    {titolo:"Statuto della Regione Siciliana", testo:"Il testo ufficiale in PDF, pubblicato dalla Regione Siciliana.", url:"https://www.regione.sicilia.it/sites/default/files/2020-10/Statuto_0.pdf"},
-    {titolo:"Piano di Rinascita", testo:"Il documento programmatico del movimento.", url:BLOG+"/2026/04/piano-di-rinascita.html"},
-    {titolo:"Organigramma", testo:"La struttura del movimento, sul blog ufficiale.", url:BLOG+"/p/movimento.html"},
-    {titolo:"Autocertificazione e Curriculum Vitae", testo:"Strumento per generare e stampare un'autocertificazione con curriculum.", url:BLOG+"/p/documenti.html"},
-    {titolo:"Modulo di adesione", testo:"Dichiarazione di adesione e richiesta della tessera.", url:BLOG+"/p/dati.html"}
-  ],
-  storia: [
-    ["L'associazione","Tony Guarino fonda l'associazione «La Sicilia per i Siciliani» e si impegna per gli ex percettori del Reddito di Cittadinanza e per le periferie di Palermo."],
-    ["La nascita del movimento","A Palermo nasce il Movimento del Popolo Siciliano per l'Indipendenza: dal basso, apartitico e indipendente."],
-    ["Aprile 2026","Pubblicazione del Piano di Rinascita e avvio delle visite mediche gratuite."],
-    ["Giugno 2026","Apertura dello sportello legale nella sede di Palermo e delle attività estive."]
-  ],
-  principi: [
-    ["Libertà","Sostenere la libertà del popolo siciliano."],
-    ["Autodeterminazione","È il popolo che ha il diritto di decidere del proprio futuro."],
-    ["Dignità","Restituire dignità ai siciliani, perché non siano più costretti a emigrare."],
-    ["Onore, lealtà, responsabilità","Il modo in cui ogni aderente si impegna ad agire."],
-    ["Amore per la terra","Onorare la Terra Siciliana e il suo popolo in ogni circostanza."],
-    ["Risveglio civile","Un movimento che nasce dai cittadini, non un partito che chiede voti."]
-  ],
-  programma: [
-    ["Indipendenza fiscale immediata","In applicazione degli articoli 36 e 37 dello Statuto, le tasse prodotte in Sicilia (IVA, IRPEF, accise) restano nell'isola: secondo il movimento, 15–20 miliardi l'anno."],
-    ["Il «Km 0» energetico","L'energia prodotta in Sicilia serve prima i siciliani, a prezzo di costo; l'eccedenza si vende fuori. Il movimento stima bollette fino al 70% più basse per famiglie e imprese."],
-    ["Zona Economica Speciale","Tasse al 5% per chi investe in tecnologia e agricoltura, con l'obbligo di assumere residenti."],
-    ["Corpo Nazionale di Difesa del Suolo","Un corpo tecnico-operativo per dighe, ferrovie, infrastrutture e messa in sicurezza del territorio: lavoro vero al posto dei sussidi."],
-    ["Riprendersi le chiavi di casa","I siciliani sono una risorsa immensa, non un problema: un appello alla dignità."],
-    ["La questione acqua","La crisi idrica nasce anche da infrastrutture abbandonate e dighe vuote, con il rischio di aprire alla privatizzazione dell'acqua."],
-    ["Identità e futuro","La Sicilia non è una regione fallita, ma una terra che chiede rispetto e autodeterminazione."]
-  ],
-  obiettivi: [
-    ["Fare della Sicilia uno Stato indipendente","Obiettivo"],
-    ["Attuare le riforme del Piano di Rinascita in 100 giorni","Programma"],
-    ["Aprire Centri di Ascolto legale in tutte le province","In corso"],
-    ["Estendere le visite mediche gratuite alla pediatria","Da settembre 2026"],
-    ["Offrire doposcuola e sport gratuiti","Da settembre 2026"]
-  ],
-  adesione: [
-    "Dichiaro liberamente e consapevolmente di aderire al Movimento del Popolo Siciliano per l'Indipendenza.",
-    "Non voterò per alcun partito nazionale, ma solo per partiti indipendentisti siciliani.",
-    "Onorerò la Terra Siciliana e il suo popolo in ogni circostanza.",
-    "Sosterrò i principi di libertà, autodeterminazione e dignità del mio popolo.",
-    "Opererò con onore, lealtà e responsabilità.",
-    "Riconosco che la mia adesione è volontaria e basata su valori civili e morali."
-  ],
-  province: ["Agrigento","Caltanissetta","Catania","Enna","Messina","Palermo","Ragusa","Siracusa","Trapani","Fuori dalla Sicilia"]
-};
-/* ======================= fine contenuti ======================= */
-
+/* I contenuti del sito sono nel file content.json e si modificano dal pannello admin.html */
+const e=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const P=t=>String(t||"").split(/\n\s*\n/).filter(x=>x.trim()).map(p=>`<p>${e(p.trim()).replace(/\n/g,"<br>")}</p>`).join("");
+const L=t=>String(t||"").split(/\n\s*\n/).filter(x=>x.trim()).map(p=>`<p class="lede">${e(p.trim()).replace(/\n/g,"<br>")}</p>`).join("");
+const safe=u=>{u=String(u||"").trim();return /^(https?:|mailto:|tel:|#|assets\/|data:image\/|[\w.-]+\.(html|pdf|jpg|png|jpeg|webp))/i.test(u)?u:""};
+const ext=(u,t,c="")=>{u=safe(u);return u?`<a ${c} href="${e(u)}"${/^https?:/.test(u)?' target="_blank" rel="noopener"':""}>${t}</a>`:""};
+const on=s=>s&&s.visibile!==false;
+const arr=a=>Array.isArray(a)?a:[];
 const $=s=>document.querySelector(s);
-const e=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const put=(id,html)=>{const n=document.getElementById(id);if(n)n.innerHTML=html};
-const ext=(u,t,c="")=>`<a ${c} href="${e(u)}" target="_blank" rel="noopener">${t}</a>`;
+let C=null,first=true;
 
-put("priorita",SITO.priorita.map(([t,d])=>`<div><b>${e(t)}</b><p>${e(d)}</p></div>`).join(""));
-put("visite",SITO.visite.map(v=>`<span>${e(v)}</span>`).join(""));
-put("news",SITO.notizie.map(n=>`<article class="card"><div><span class="tag">${e(n.tag)}</span><time>${e(n.data)}</time></div><h3>${e(n.titolo)}</h3><p>${e(n.testo)}</p>${ext(n.url,"Leggi sul blog",'class="more"')}</article>`).join(""));
-put("docs",SITO.documenti.map(d=>ext(d.url,`<b>${e(d.titolo)}</b><span>${e(d.testo)}</span>`)).join(""));
-put("storiaTl",SITO.storia.map(([t,d])=>`<li><b>${e(t)}</b><br>${e(d)}</li>`).join(""));
-put("principiList",SITO.principi.map(([t,d])=>`<div class="card"><h3>${e(t)}</h3><p style="margin:0;color:var(--mut)">${e(d)}</p></div>`).join(""));
-put("programmaList",SITO.programma.map(([t,d],i)=>`<div class="card"><h3><span class="n">${i+1}</span>${e(t)}</h3><p>${e(d)}</p></div>`).join(""));
-put("obiettiviList",SITO.obiettivi.map(([t,h])=>`<div><p style="margin:0">${e(t)}</p><span>${e(h)}</span></div>`).join(""));
-put("pledge",SITO.adesione.map(p=>`<li><span>${e(p)}</span></li>`).join(""));
-const val=c=>c.tel?`<a href="tel:${e(c.tel)}">${e(c.testo)}</a>`:c.mail?`<a href="mailto:${e(c.testo)}">${e(c.testo)}</a>`:e(c.testo);
-put("recapiti",SITO.contatti.map(c=>`<li><b>${e(c.voce)}</b>${val(c)}</li>`).join(""));
-put("footRec",SITO.contatti.slice(0,3).map(c=>`<li>${val(c)}</li>`).join(""));
-put("social",SITO.social.map(s=>s.url?ext(s.url,e(s.nome)):`<span>${e(s.nome)}</span>`).join(""));
-$("#f-prov").insertAdjacentHTML("beforeend",SITO.province.map(p=>`<option>${e(p)}</option>`).join(""));
-$("#yr").textContent=new Date().getFullYear();
+function extra(page){
+  return arr(C.sezioni_aggiuntive).filter(x=>x.pagina===page&&x.visibile!==false).map((x,i)=>`<section id="${e("extra-"+(x.ancora||i))}"${x.sfondo_colorato?' class="alt"':""}><div class="wrap"><h2>${e(x.titolo)}</h2><div class="lede">${P(x.testo)}</div>${x.immagine?`<img src="${e(safe(x.immagine))}" alt="${e(x.titolo)}" style="max-width:100%;border-radius:14px;margin-top:16px">`:""}${x.testo_pulsante&&safe(x.link_pulsante)?`<p style="margin-top:20px">${ext(x.link_pulsante,e(x.testo_pulsante),'class="btn r"')}</p>`:""}</div></section>`).join("");
+}
 
-/* Navigazione tra le pagine */
-const pages=["home","chi-siamo","contatti"];
-const nav=$("#nav"),menu=$("#menu");
-let target=null;
-function show(){
-  let h=location.hash.slice(1);
-  if(!pages.includes(h)){const el=h&&document.getElementById(h);const pg=el&&el.closest(".page");if(pg){target=h;h=pg.id.slice(2)}else h="home"}
+function render(){
+  const G=C.generale||{},T=C.tema||{};
+  if(T.rosso)document.documentElement.style.setProperty("--red",T.rosso);
+  if(T.giallo)document.documentElement.style.setProperty("--yel",T.giallo);
+  if(G.titolo_pagina)document.title=G.titolo_pagina;
+  const logo=e(safe(G.logo)||"assets/logo.jpg");
+  $("#logoTop").src=safe(G.logo)||"assets/logo.jpg";
+  $("#bNome").textContent=G.nome||"";$("#bSub").textContent=G.sottotitolo||"";
+  $("#navList").innerHTML=`<li><a href="#home" data-p="home">${e(G.menu_home||"Home")}</a></li><li><a href="#chi-siamo" data-p="chi-siamo">${e(G.menu_chi||"Chi siamo")}</a></li><li><a href="#contatti" data-p="contatti">${e(G.menu_contatti||"Contatti")}</a></li>${G.menu_aderisci?`<li><a href="#adesione" class="btn y">${e(G.menu_aderisci)}</a></li>`:""}`;
+
+  /* HOME */
+  const H=C.home||{},a=H.apertura,pr=H.presentazione,iz=H.iniziative,nw=H.notizie,dc=H.documenti;
+  $("#p-home").innerHTML=
+  (on(a)?`<div class="hero"><div class="wrap"><div><h1>${e(a.titolo)}</h1>${P(a.testo)}<div class="acts">${a.pulsante_1?`<a class="btn y" href="#adesione">${e(a.pulsante_1)}</a>`:""}${a.pulsante_2?`<a class="btn o" href="#programma">${e(a.pulsante_2)}</a>`:""}</div></div><figure><img alt="Logo del movimento" src="${logo}"></figure></div></div><div class="stripe" aria-hidden="true"></div>`:"")+
+  (on(pr)?`<section><div class="wrap mis"><div><h2>${e(pr.titolo)}</h2>${L(pr.testo)}${pr.citazione?`<blockquote>«${e(pr.citazione)}»${pr.autore_citazione?`<cite>${e(pr.autore_citazione)}</cite>`:""}</blockquote>`:""}</div><div><h3 style="margin-bottom:16px">${e(pr.titolo_priorita)}</h3><div class="vals">${arr(pr.priorita).map(x=>`<div><b>${e(x.titolo)}</b><p>${e(x.testo)}</p></div>`).join("")}</div></div></div></section>`:"")+
+  (on(iz)?`<section class="alt"><div class="wrap"><div class="head"><h2 style="margin:0">${e(iz.titolo)}</h2></div><div class="serv">${arr(iz.voci).map(x=>`<div class="card"><h3>${e(x.titolo)}</h3>${P(x.testo)}${arr(x.etichette).length?`<div class="pills">${x.etichette.map(t=>`<span>${e(t)}</span>`).join("")}</div>`:""}${x.nota?P(x.nota):""}</div>`).join("")}</div></div></section>`:"")+
+  (on(nw)?`<section><div class="wrap"><div class="head"><h2 style="margin:0">${e(nw.titolo)}</h2></div><div class="grid news">${arr(nw.voci).map(n=>`<article class="card"><div>${n.categoria?`<span class="tag">${e(n.categoria)}</span>`:""}<time>${e(n.data)}</time></div><h3>${e(n.titolo)}</h3>${P(n.testo)}${ext(n.link,"Leggi tutto",'class="more"')}</article>`).join("")}</div></div></section>`:"")+
+  (on(dc)?`<section class="reds"><div class="wrap"><h2>${e(dc.titolo)}</h2><p style="max-width:64ch;margin:0 0 26px">${e(dc.testo)}</p><div class="docs">${arr(dc.voci).map(d=>{const inner=`<b>${e(d.titolo)}</b><span>${e(d.testo)}</span>`;return ext(d.link,inner)||`<div>${inner}</div>`}).join("")}</div></div></section>`:"")+
+  extra("home");
+
+  /* CHI SIAMO */
+  const S=C.chi_siamo||{},st=S.storia,og=S.organizzazione,pc=S.principi,pg=S.programma,ob=S.obiettivi,si=S.intestazione||{};
+  const toc=[["storia",st],["organizzazione",og],["principi",pc],["programma",pg],["obiettivi",ob]].filter(x=>on(x[1]));
+  $("#p-chi-siamo").innerHTML=
+  `<div class="band"><div class="wrap"><h1>${e(si.titolo)}</h1>${P(si.testo)}</div></div>`+
+  (toc.length?`<div class="wrap"><div class="toc" aria-label="Sezioni della pagina">${toc.map(([id,s])=>`<a href="#${id}">${e((s.titolo||id).split(/[:,]/)[0])}</a>`).join("")}</div></div>`:"")+
+  (on(st)?`<section id="storia"><div class="wrap two"><div><h2>${e(st.titolo)}</h2>${L(st.testo)}</div><ol class="tl">${arr(st.tappe).map(x=>`<li><b>${e(x.titolo)}</b><br>${e(x.testo)}</li>`).join("")}</ol></div></section>`:"")+
+  (on(og)?`<section id="organizzazione" class="alt"><div class="wrap two"><div><h2>${e(og.titolo)}</h2>${arr(og.persone).map(p=>`<div class="card pres"><div class="ini" aria-hidden="true">${e(String(p.nome||"").split(/\s+/).map(w=>w[0]||"").join("").slice(0,2).toUpperCase())}</div><div><div class="r">${e(p.ruolo)}</div><h3 style="margin:4px 0">${e(p.nome)}</h3><p class="mut" style="margin:0">${e(p.descrizione)}</p></div></div>`).join("")}</div><div>${arr(og.blocchi).map((b,i)=>`<h3${i?' style="margin-top:24px"':""}>${e(b.titolo)}</h3>${P(b.testo).replace(/<p>/g,'<p class="mut">')}${b.testo_link?`<p>${ext(b.link,e(b.testo_link),'class="more"')}</p>`:""}`).join("")}</div></div></section>`:"")+
+  (on(pc)?`<section id="principi"><div class="wrap"><h2>${e(pc.titolo)}</h2><div style="margin-bottom:26px">${L(pc.testo)}</div><div class="grid">${arr(pc.voci).map(x=>`<div class="card"><h3>${e(x.titolo)}</h3><p class="mut" style="margin:0">${e(x.testo)}</p></div>`).join("")}</div></div></section>`:"")+
+  (on(pg)?`<section id="programma" class="alt"><div class="wrap"><h2>${e(pg.titolo)}</h2><div style="margin-bottom:26px">${L(pg.testo)}</div><div class="prog">${arr(pg.voci).map((x,i)=>`<div class="card"><h3><span class="n">${i+1}</span>${e(x.titolo)}</h3><p>${e(x.testo)}</p></div>`).join("")}</div>${pg.testo_link?`<p style="margin-top:22px">${ext(pg.link,e(pg.testo_link),'class="more"')}</p>`:""}</div></section>`:"")+
+  (on(ob)?`<section id="obiettivi"><div class="wrap two"><div><h2>${e(ob.titolo)}</h2>${L(ob.testo)}${ob.pulsante?`<a class="btn r" href="#adesione" style="margin-top:12px">${e(ob.pulsante)}</a>`:""}</div><div class="obj">${arr(ob.voci).map(x=>`<div><p style="margin:0">${e(x.titolo)}</p>${x.etichetta?`<span>${e(x.etichetta)}</span>`:"<i></i>"}</div>`).join("")}</div></div></section>`:"")+
+  extra("chi-siamo");
+
+  /* CONTATTI */
+  const K=C.contatti||{},rc=K.recapiti,md=K.modulo,sd=K.sedi,ad=K.adesione,ki=K.intestazione||{};
+  const val=r=>{const v=String(r.valore||"");if(r.tipo==="telefono")return`<a href="tel:${e(v.replace(/[^\d+]/g,""))}">${e(v)}</a>`;if(r.tipo==="email")return`<a href="mailto:${e(v)}">${e(v)}</a>`;if(r.tipo==="link")return ext(v,e(v))||e(v);return e(v)};
+  $("#p-contatti").innerHTML=
+  `<div class="band"><div class="wrap"><h1>${e(ki.titolo)}</h1>${P(ki.testo)}</div></div>`+
+  ((on(rc)||on(md))?`<section><div class="wrap ct">`+
+   (on(rc)?`<div><h2>${e(rc.titolo)}</h2><ul class="rec">${arr(rc.voci).map(r=>`<li><b>${e(r.etichetta)}</b>${val(r)}</li>`).join("")}</ul>${arr(rc.social).length?`<h3>${e(rc.titolo_social)}</h3><div class="soc">${rc.social.map(s=>ext(s.link,e(s.nome))||`<span>${e(s.nome)}</span>`).join("")}</div>`:""}</div>`:"<div></div>")+
+   (on(md)?`<div class="card" id="form-box"><h2 style="font-size:28px">${e(md.titolo)}</h2><form id="form" novalidate><div class="row2"><label>Nome e cognome<input id="f-nome" autocomplete="name" required></label><label>Email<input id="f-email" type="email" autocomplete="email" required></label></div><div class="row2"><label>Telefono (facoltativo)<input id="f-tel" type="tel" autocomplete="tel"></label><label>Provincia<select id="f-prov"><option value="">Seleziona</option>${arr(md.province).map(p=>`<option>${e(p)}</option>`).join("")}</select></label></div><label>Motivo del contatto<select id="f-motivo">${arr(md.motivi).map(m=>`<option>${e(m)}</option>`).join("")}</select></label><label>Messaggio<textarea id="f-msg" required></textarea></label><label class="chk"><input id="f-priv" type="checkbox" required><span>${e(md.consenso)}</span></label><p class="err" id="ferr" role="alert"></p><button class="btn r" type="submit" style="justify-self:start">Prepara il messaggio</button></form><div id="esito" role="status" aria-live="polite"></div></div>`:"")+
+  `</div></section>`:"")+
+  (on(sd)?`<section class="alt"><div class="wrap two"><div><h2>${e(sd.titolo)}</h2><div style="display:grid;gap:14px">${arr(sd.voci).map(s=>`<div class="card"><h3>${e(s.titolo)}</h3><p class="mut" style="margin:2px 0">${e(s.indirizzo)}</p><p class="mut" style="margin:2px 0">${e(s.testo)}</p></div>`).join("")}</div></div><div>${sd.titolo_nota?`<h3 style="margin-top:8px">${e(sd.titolo_nota)}</h3>`:""}${P(sd.nota).replace(/<p>/g,'<p class="mut">')}</div></div></section>`:"")+
+  (on(ad)?`<section id="adesione"><div class="wrap two"><div><h2>${e(ad.titolo)}</h2>${L(ad.testo)}<ol class="pledge">${arr(ad.impegni).map(p=>`<li><span>${e(p)}</span></li>`).join("")}</ol></div><div><h3>${e(ad.titolo_modalita)}</h3>${P(ad.testo_modalita).replace(/<p>/g,'<p class="mut">')}${ad.pulsante?`<p>${ext(ad.link_pulsante,e(ad.pulsante),'class="btn r"')}</p>`:""}${on(md)?`<p><a class="more" href="#form-box">Oppure scrivici per informazioni</a></p>`:""}<h3 id="privacy" style="margin-top:28px">${e(ad.titolo_privacy)}</h3>${P(ad.privacy).replace(/<p>/g,'<p class="mut">')}</div></div></section>`:"")+
+  extra("contatti");
+
+  /* FOOTER */
+  const F=C.footer||{};
+  $("#footer").innerHTML=`<div class="wrap"><div class="cols"><div><img alt="" src="${logo}"><p style="max-width:44ch"><b>${e(G.titolo_pagina)}</b><br>${e(F.testo)}</p></div><div><h3>Navigazione</h3><ul><li><a href="#home">${e(G.menu_home)}</a></li><li><a href="#chi-siamo">${e(G.menu_chi)}</a></li><li><a href="#contatti">${e(G.menu_contatti)}</a></li>${on(ad)?`<li><a href="#adesione">${e(G.menu_aderisci||"Aderisci")}</a></li><li><a href="#privacy">Privacy</a></li>`:""}</ul></div><div><h3>Recapiti</h3><ul>${arr(rc&&rc.voci).slice(0,3).map(r=>`<li>${val(r)}</li>`).join("")}</ul></div></div><div class="legal"><span>© ${new Date().getFullYear()} ${e(F.copyright)}</span><span>${e(F.indirizzo)}</span></div></div>`;
+
+  bindForm();
+  $("#loading").hidden=true;
+  show(first?undefined:true);first=false;
+}
+
+/* Navigazione */
+const pages=["home","chi-siamo","contatti"],nav=$("#nav"),menu=$("#menu");
+function show(keep){
+  let h=decodeURIComponent(location.hash.slice(1)),target=null;
+  if(!pages.includes(h)){const el=h&&document.getElementById(h);const pg=el&&el.closest(".page");if(pg){target=el;h=pg.id.slice(2)}else h="home"}
   pages.forEach(p=>{document.getElementById("p-"+p).hidden=p!==h});
-  document.querySelectorAll("nav a[data-p]").forEach(a=>{if(a.dataset.p===h&&!a.dataset.to)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  document.querySelectorAll("nav a[data-p]").forEach(a=>a.dataset.p===h?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
   nav.classList.remove("open");menu.setAttribute("aria-expanded","false");
-  const t=target&&document.getElementById(target);target=null;
-  if(t)requestAnimationFrame(()=>t.scrollIntoView());else window.scrollTo(0,0);
+  if(keep===true)return;
+  if(target)requestAnimationFrame(()=>target.scrollIntoView());else window.scrollTo(0,0);
 }
 menu.addEventListener("click",()=>{const o=nav.classList.toggle("open");menu.setAttribute("aria-expanded",o)});
 document.addEventListener("click",ev=>{
-  const a=ev.target.closest("a[data-to],a[data-s]");if(!a)return;
-  target=a.dataset.to||a.dataset.s;
-  if(a.dataset.to==="adesione"||a.dataset.to==="form-box")$("#f-motivo").value="adesione";
+  const a=ev.target.closest('a[href^="#"]');if(!a)return;
+  if(a.getAttribute("href")==="#adesione"){const m=$("#f-motivo");if(m){const o=[...m.options].find(o=>/adesion/i.test(o.text));if(o)m.value=o.value}}
   if(location.hash===a.getAttribute("href")){ev.preventDefault();show()}
 });
-addEventListener("hashchange",show);show();
+addEventListener("hashchange",()=>show());
 
-/* Modulo di contatto: prepara l'email (il sito non ha ancora un server) */
-$("#form").addEventListener("submit",ev=>{
-  ev.preventDefault();
-  const v=id=>$("#"+id).value.trim(),err=$("#ferr");
-  if(!v("f-nome")||!v("f-msg")){err.textContent="Compila nome e messaggio.";return}
-  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v("f-email"))){err.textContent="Inserisci un indirizzo email valido.";return}
-  if(!$("#f-priv").checked){err.textContent="È necessario il consenso al trattamento dei dati.";return}
-  err.textContent="";
-  const mot=$("#f-motivo").selectedOptions[0].textContent,to=SITO.emailModulo;
-  const body=`Nome: ${v("f-nome")}\nEmail: ${v("f-email")}\nTelefono: ${v("f-tel")||"-"}\nProvincia: ${v("f-prov")||"-"}\n\n${v("f-msg")}`;
-  const href=`mailto:${to}?subject=${encodeURIComponent("[Sito M.P.S.] "+mot)}&body=${encodeURIComponent(body)}`;
-  const box=$("#esito");box.style.display="block";
-  box.innerHTML=`<p style="margin:0 0 10px"><b>Messaggio pronto.</b> Aprilo nel tuo programma di posta e invialo a <b>${e(to)}</b>.</p><a class="btn r" href="${e(href)}">Apri nella posta</a>`;
+/* Modulo di contatto: prepara l'email */
+function bindForm(){
+  const f=$("#form");if(!f)return;
+  f.addEventListener("submit",ev=>{
+    ev.preventDefault();
+    const v=id=>$("#"+id).value.trim(),err=$("#ferr");
+    if(!v("f-nome")||!v("f-msg")){err.textContent="Compila nome e messaggio.";return}
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v("f-email"))){err.textContent="Inserisci un indirizzo email valido.";return}
+    if(!$("#f-priv").checked){err.textContent="È necessario il consenso al trattamento dei dati.";return}
+    err.textContent="";
+    const to=(C.contatti.modulo||{}).email_destinatario||"",mot=$("#f-motivo").value;
+    const body=`Nome: ${v("f-nome")}\nEmail: ${v("f-email")}\nTelefono: ${v("f-tel")||"-"}\nProvincia: ${v("f-prov")||"-"}\n\n${v("f-msg")}`;
+    const href=`mailto:${to}?subject=${encodeURIComponent("[Sito M.P.S.] "+mot)}&body=${encodeURIComponent(body)}`;
+    const box=$("#esito");box.style.display="block";
+    box.innerHTML=`<p style="margin:0 0 10px"><b>Messaggio pronto.</b> Aprilo nel tuo programma di posta e invialo a <b>${e(to)}</b>.</p><a class="btn r" href="${e(href)}">Apri nella posta</a>`;
+  });
+}
+
+/* Anteprima dal pannello di amministrazione */
+addEventListener("message",ev=>{
+  if(ev.origin!==location.origin||!ev.data||ev.data.type!=="mps-preview")return;
+  C=ev.data.content;const y=scrollY;render();scrollTo(0,y);
 });
+
+fetch("content.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{if(!C){C=j;render()}}).catch(()=>{if(!C)$("#loading").textContent="Impossibile caricare i contenuti. Riprova tra poco."});
+if(window.parent!==window)window.parent.postMessage({type:"mps-ready"},location.origin);
 }
 </script>
 </body>
