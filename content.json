@@ -21,6 +21,50 @@
       "pulsante_1": "Aderisci al movimento",
       "pulsante_2": "Il Piano di Rinascita"
     },
+    "numeri": {
+      "visibile": true,
+      "titolo": "",
+      "voci": [
+        {
+          "prefisso": "~",
+          "valore": "20",
+          "suffisso": "",
+          "etichetta": "famiglie già assistite con le visite mediche gratuite"
+        },
+        {
+          "prefisso": "",
+          "valore": "15",
+          "suffisso": "",
+          "etichetta": "specialità e consulenze mediche gratuite"
+        },
+        {
+          "prefisso": "",
+          "valore": "7",
+          "suffisso": "",
+          "etichetta": "punti del Piano di Rinascita"
+        },
+        {
+          "prefisso": "",
+          "valore": "100",
+          "suffisso": "",
+          "etichetta": "giorni per cambiare il destino dell'isola"
+        }
+      ],
+      "obiettivo": {
+        "visibile": true,
+        "titolo": "Obiettivo adesioni",
+        "attuali": 0,
+        "traguardo": 0,
+        "testo": "Ogni nuova adesione rende il movimento più forte."
+      }
+    },
+    "eventi": {
+      "visibile": true,
+      "titolo": "Agenda",
+      "testo": "Assemblee pubbliche, incontri e iniziative sul territorio.",
+      "testo_vuoto": "Al momento non ci sono eventi in calendario. Seguici sui nostri canali per non perdere i prossimi appuntamenti.",
+      "voci": []
+    },
     "presentazione": {
       "visibile": true,
       "titolo": "Chi siamo, in breve",
@@ -174,8 +218,27 @@
           "link": "https://mpsindipendente.blogspot.com/p/dati.html"
         }
       ]
+    },
+    "condividi": {
+      "visibile": true,
+      "titolo": "Unisciti, segui, condividi",
+      "testo": "La tua voce può rompere il silenzio. Aderisci al movimento, segui i nostri canali e fai conoscere il progetto a chi ama la Sicilia come te.",
+      "pulsante": "Aderisci al movimento",
+      "titolo_social": "Seguici",
+      "titolo_condividi": "Condividi il sito",
+      "messaggio_condivisione": "Conosci il Movimento del Popolo Siciliano per l'Indipendenza:"
     }
   },
+  "ordine_home": [
+    "apertura",
+    "numeri",
+    "eventi",
+    "presentazione",
+    "iniziative",
+    "notizie",
+    "documenti",
+    "condividi"
+  ],
   "chi_siamo": {
     "intestazione": {
       "titolo": "Chi siamo",

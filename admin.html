@@ -159,18 +159,20 @@ citazione:"Citazione",autore_citazione:"Autore della citazione",titolo_priorita:
 tappe:"Tappe della storia",persone:"Persone",ruolo:"Ruolo",descrizione:"Descrizione",blocchi:"Blocchi informativi",testo_link:"Testo del collegamento",pulsante:"Testo del pulsante",etichetta:"Etichetta",valore:"Valore",tipo:"Tipo",
 titolo_social:"Titolo dei canali social",social:"Canali social",email_destinatario:"Email che riceve i messaggi",motivi:"Motivi di contatto",province:"Province",consenso:"Testo del consenso privacy",indirizzo:"Indirizzo",titolo_nota:"Titolo della nota",
 impegni:"Impegni della dichiarazione",titolo_modalita:"Titolo modalità di tesseramento",testo_modalita:"Testo modalità di tesseramento",link_pulsante:"Collegamento del pulsante",titolo_privacy:"Titolo informativa privacy",privacy:"Testo informativa privacy",
-copyright:"Testo del copyright",pagina:"Pagina in cui compare",ancora:"Identificativo per i link (es. eventi → #extra-eventi)",sfondo_colorato:"Sfondo colorato",immagine:"Immagine",testo_pulsante:"Testo del pulsante"};
+copyright:"Testo del copyright",numeri:"Numeri in evidenza",prefisso:"Prima del numero (es. ~)",suffisso:"Dopo il numero (es. +)",obiettivo:"Obiettivo adesioni",attuali:"Aderenti attuali",traguardo:"Obiettivo da raggiungere (0 = barra nascosta)",eventi:"Agenda eventi",giorno:"Data",ora:"Ora",luogo:"Luogo",testo_vuoto:"Messaggio quando non ci sono eventi",condividi:"Unisciti e condividi",titolo_condividi:"Titolo del riquadro condividi",messaggio_condivisione:"Testo del messaggio condiviso",pagina:"Pagina in cui compare",ancora:"Identificativo per i link (es. eventi → #extra-eventi)",sfondo_colorato:"Sfondo colorato",immagine:"Immagine",testo_pulsante:"Testo del pulsante"};
 const LONG=new Set(["testo","nota","descrizione","privacy","testo_modalita","consenso","citazione"]);
 const SELECT={tipo:[["testo","Testo semplice"],["telefono","Telefono"],["email","Email"],["link","Indirizzo web"]],pagina:[["home","Home"],["chi-siamo","Chi siamo"],["contatti","Contatti"]]};
 const SECTIONS=[
  ["Gestione",[["@panoramica","Panoramica"],["@aspetto","Logo e colori"],["generale","Nome e menu"]]],
- ["Home",[["home.apertura","Apertura"],["home.presentazione","Presentazione e priorità"],["home.iniziative","Iniziative"],["home.notizie","Notizie e comunicati"],["home.documenti","Documenti"]]],
+ ["Home",[["@ordine","Ordine delle sezioni"],["home.apertura","Apertura"],["home.numeri","Numeri e obiettivo adesioni"],["home.eventi","Agenda eventi"],["home.presentazione","Presentazione e priorità"],["home.iniziative","Iniziative"],["home.notizie","Notizie e comunicati"],["home.documenti","Documenti"],["home.condividi","Unisciti e condividi"]]],
  ["Chi siamo",[["chi_siamo.intestazione","Intestazione"],["chi_siamo.storia","Storia e origini"],["chi_siamo.organizzazione","Organizzazione"],["chi_siamo.principi","Principi e valori"],["chi_siamo.programma","Programma"],["chi_siamo.obiettivi","Obiettivi"]]],
  ["Contatti",[["contatti.intestazione","Intestazione"],["contatti.recapiti","Recapiti e social"],["contatti.modulo","Modulo di contatto"],["contatti.sedi","Sedi"],["contatti.adesione","Adesione e privacy"]]],
  ["Altro",[["sezioni_aggiuntive","Sezioni aggiuntive"],["footer","Footer"],["@cronologia","Cronologia versioni"],["@backup","Backup"],["@account","Account"]]]
 ];
 const TPL={
  "home.presentazione.priorita":{titolo:"",testo:""},
+ "home.numeri.voci":{prefisso:"",valore:"",suffisso:"",etichetta:""},
+ "home.eventi.voci":{titolo:"Nuovo evento",giorno:"",ora:"",luogo:"",descrizione:"",link:""},
  "home.iniziative.voci":{titolo:"Nuova iniziativa",testo:"",etichette:[],nota:""},
  "home.notizie.voci":{categoria:"Comunicato",data:"",titolo:"Nuova notizia",testo:"",link:""},
  "home.documenti.voci":{titolo:"Nuovo documento",testo:"",link:""},
@@ -186,7 +188,7 @@ const TPL={
  "sezioni_aggiuntive":{visibile:true,pagina:"home",ancora:"",titolo:"Nuova sezione",testo:"",immagine:"",testo_pulsante:"",link_pulsante:"",sfondo_colorato:false}
 };
 const PREPEND=new Set(["home.notizie.voci"]);
-const ADD_LBL={"home.notizie.voci":"Aggiungi notizia in cima","home.iniziative.voci":"Aggiungi iniziativa","home.documenti.voci":"Aggiungi documento","sezioni_aggiuntive":"Aggiungi nuova sezione","chi_siamo.organizzazione.persone":"Aggiungi persona"};
+const ADD_LBL={"home.eventi.voci":"Aggiungi evento","home.numeri.voci":"Aggiungi numero","home.notizie.voci":"Aggiungi notizia in cima","home.iniziative.voci":"Aggiungi iniziativa","home.documenti.voci":"Aggiungi documento","sezioni_aggiuntive":"Aggiungi nuova sezione","chi_siamo.organizzazione.persone":"Aggiungi persona"};
 
 /* ---------- stato ---------- */
 let cfg={},data=null,saved="",sha=null,demo=false,cur="@panoramica",hist=[],fut=[],lastSnap="",previews={},pvTimer,snapTimer;
@@ -251,6 +253,9 @@ function field(k,v,p){
   if(typeof v==="boolean")return`<label class="sw"><input type="checkbox" data-p="${p}" ${v?"checked":""}> ${e(lab(k))}</label>`;
   if(Array.isArray(v))return list(k,v,p);
   if(v&&typeof v==="object")return`<div class="grp"><h3>${e(lab(k))}</h3>${obj(v,p)}</div>`;
+  if(typeof v==="number")return`<label for="${id}">${e(lab(k))}<input id="${id}" type="number" min="0" inputmode="numeric" data-p="${p}" value="${v}"></label>`;
+  if(k==="giorno")return`<label for="${id}">${e(lab(k))}<input id="${id}" type="date" data-p="${p}" value="${e(v)}"></label>`;
+  if(k==="ora")return`<label for="${id}">${e(lab(k))}<input id="${id}" type="time" data-p="${p}" value="${e(v)}"></label>`;
   if(SELECT[k])return`<label for="${id}">${e(lab(k))}<select id="${id}" data-p="${p}">${SELECT[k].map(([a,b])=>`<option value="${a}"${a===v?" selected":""}>${e(b)}</option>`).join("")}</select></label>`;
   if(k==="rosso"||k==="giallo")return`<label>${e(lab(k))}<span class="color"><input type="color" data-p="${p}" value="${e(v)}" aria-label="${e(lab(k))}"><input data-p="${p}" value="${e(v)}" style="max-width:140px"></span></label>`;
   const up=(k==="immagine"||k==="logo")?`<span class="up"><button class="btn s" data-up="${p}" type="button">Carica immagine…</button>${v?`<button class="btn s d" type="button" data-clear="${p}">Rimuovi</button>`:""}</span>`:"";
@@ -284,10 +289,13 @@ const special={
   const secs=SECTIONS.slice(1).flatMap(([g,it])=>it.map(([p,t])=>[p,g+" · "+t])).filter(([p])=>vis(p)!==null);
   const ex=data.sezioni_aggiuntive||[];
   return`<h2>Panoramica</h2>
-  <div class="stats"><div><b>${n("home.notizie.voci")}</b>notizie</div><div><b>${n("home.documenti.voci")}</b>documenti</div><div><b>${n("home.iniziative.voci")}</b>iniziative</div><div><b>${ex.length}</b>sezioni aggiuntive</div></div>
+  <div class="stats"><div><b>${n("home.notizie.voci")}</b>notizie</div><div><b>${n("home.documenti.voci")}</b>documenti</div><div><b>${n("home.iniziative.voci")}</b>iniziative</div><div><b>${n("home.eventi.voci")}</b>eventi in agenda</div><div><b>${ex.length}</b>sezioni aggiuntive</div></div>
   ${demo?'<p class="notice">Modalità prova: puoi modificare e vedere l\'anteprima, ma non pubblicare. Usa «Backup» per scaricare le modifiche.</p>':""}
   <div class="grp"><h3>Sezioni del sito</h3><p class="hint" style="margin:0">Accendi o spegni ogni sezione e tocca «Modifica» per cambiarne i contenuti.</p><div class="ov">${secs.map(([p,t])=>`<div class="r"><span>${e(t)}</span><label class="sw" style="padding:4px 8px;background:none"><input type="checkbox" data-p="${p}.visibile" ${vis(p)?"checked":""} aria-label="Mostra ${e(t)}"></label><button class="btn s" data-go2="${p}">Modifica</button></div>`).join("")}${ex.map((x,i)=>`<div class="r"><span>Aggiuntiva · ${e(x.titolo)}<small>${e(x.pagina)}</small></span><label class="sw" style="padding:4px 8px;background:none"><input type="checkbox" data-p="sezioni_aggiuntive.${i}.visibile" ${x.visibile!==false?"checked":""} aria-label="Mostra ${e(x.titolo)}"></label><button class="btn s" data-go2="sezioni_aggiuntive">Modifica</button></div>`).join("")}</div></div>
   <div class="grp" style="margin-top:16px"><h3>Azioni rapide</h3><div class="up"><button class="btn s" data-quick="news">+ Nuova notizia</button><button class="btn s" data-quick="doc">+ Nuovo documento</button><button class="btn s" data-quick="sez">+ Nuova sezione</button><a class="btn s" href="${e($("#siteBtn").href)}" target="_blank" rel="noopener">Apri il sito ↗</a></div></div>`},
+ "@ordine":()=>{const NM={apertura:"Apertura",numeri:"Numeri e obiettivo adesioni",eventi:"Agenda eventi",presentazione:"Presentazione e priorità",iniziative:"Iniziative",notizie:"Notizie e comunicati",documenti:"Documenti",condividi:"Unisciti e condividi"};
+  if(!Array.isArray(data.ordine_home))data.ordine_home=Object.keys(NM);Object.keys(NM).forEach(k=>{if(!data.ordine_home.includes(k))data.ordine_home.push(k)});const o=data.ordine_home;
+  return`<h2>Ordine delle sezioni della Home</h2><p class="hint">Sposta le sezioni con le frecce: il sito le mostra in questo ordine, dall'alto in basso. Le sezioni aggiuntive restano in fondo.</p><div class="ov">${o.map((k,i)=>`<div class="r"><span><b>${i+1}.</b> ${e(NM[k]||k)}${vis("home."+k)===false?' <small>nascosta</small>':""}</span><button class="btn s" data-ord="${i}|-1" ${i?"":"disabled"} aria-label="Sposta su">↑</button><button class="btn s" data-ord="${i}|1" ${i<o.length-1?"":"disabled"} aria-label="Sposta giù">↓</button></div>`).join("")}</div>`},
  "@aspetto":()=>`<h2>Logo e colori</h2><div class="f"><div class="grp"><h3>Logo</h3><div class="up"><img class="thumb" src="${e(previews[data.generale.logo]||data.generale.logo)}" alt="Logo attuale"><div style="display:grid;gap:8px"><button class="btn r" data-logo="1" type="button">Carica un nuovo logo…</button><span class="hint">JPG o PNG, meglio quadrato. Aggiorna anche le icone del sito.</span></div></div></div><div class="grp"><h3>Colori</h3>${obj(data.tema,"tema")}<div><button class="btn s" type="button" data-reset-col="1">Ripristina rosso e giallo originali</button></div></div></div>`,
  "@cronologia":()=>{setTimeout(loadHist,0);return`<h2>Cronologia versioni</h2><p class="hint">Ogni pubblicazione crea una versione. Puoi caricarne una precedente nell'editor e ripubblicarla.</p><div class="hist" id="hist">${demo?'<p class="notice">Disponibile solo dopo l\'accesso.</p>':"Caricamento…"}</div>`},
  "@backup":()=>`<h2>Backup</h2><div class="f"><div class="grp"><h3>Scarica una copia</h3><p class="hint" style="margin:0">Copia tutti i contenuti come testo da conservare.</p><textarea id="bk" rows="8" readonly>${e(JSON.stringify(data,null,2))}</textarea><div class="up"><button class="btn s" type="button" id="bkCopy">Copia</button><a class="btn s" id="bkDl" download="mps-contenuti.json" href="data:application/json;charset=utf-8,${encodeURIComponent(JSON.stringify(data,null,2))}">Scarica il file</a></div></div><div class="grp"><h3>Ripristina da una copia</h3><label>File di backup<input type="file" id="bkFile" accept=".json,application/json"></label><span class="hint">I contenuti caricati diventano modifiche non pubblicate: controllali e poi premi «Pubblica».</span></div></div>`,
@@ -316,7 +324,7 @@ function status(){
 }
 document.addEventListener("input",ev=>{
   const t=ev.target,p=t.dataset&&t.dataset.p;if(!p||!data)return;
-  let v=t.type==="checkbox"?t.checked:t.value;
+  let v=t.type==="checkbox"?t.checked:t.type==="number"?(Number(t.value)||0):t.value;
   if(t.type==="color"){const tx=t.parentNode.querySelector("input:not([type=color])");if(tx)tx.value=v}
   else if(t.closest(".color")){if(!/^#[0-9a-f]{6}$/i.test(v))return;t.parentNode.querySelector("[type=color]").value=v}
   set(data,p,v);
@@ -339,6 +347,7 @@ document.addEventListener("click",async ev=>{
   else if(d.del){ev.preventDefault();const[p,i]=d.del.split("|");const a=get(data,p);const x=a[i];const ok=await dialog(`<h3>Eliminare questo elemento?</h3><p>«${e(summ(x)||"voce vuota")}» verrà rimosso. Potrai recuperarlo con «Annulla».</p>`,[["Annulla",false],["Elimina",true,"r"]]);if(!ok)return;commitSnap();a.splice(+i,1);changed(true)}
   else if(d.mv){ev.preventDefault();const[p,i,dir]=d.mv.split("|");const a=get(data,p),j=+i+ +dir;if(j<0||j>=a.length)return;commitSnap();[a[i],a[j]]=[a[j],a[i]];changed(true)}
   else if(d.dup){ev.preventDefault();const[p,i]=d.dup.split("|");commitSnap();const a=get(data,p);a.splice(+i+1,0,clone(a[i]));changed(true)}
+  else if(d.ord){const[i,dir]=d.ord.split("|").map(Number),o=data.ordine_home,j=i+dir;if(j<0||j>=o.length)return;commitSnap();[o[i],o[j]]=[o[j],o[i]];changed(true)}
   else if(d.go2){open(d.go2)}
   else if(d.quick){const map={news:"home.notizie.voci",doc:"home.documenti.voci",sez:"sezioni_aggiuntive"};const p=map[d.quick];open(p.includes("voci")?p.replace(/\.voci$/,""):p);const btn=document.querySelector(`[data-add="${p}"]`);if(btn)btn.click()}
   else if(d.up||d.logo){pickImage(d.up||"generale.logo",!!d.logo||d.up==="generale.logo")}
