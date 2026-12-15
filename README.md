@@ -25,7 +25,10 @@ Dal pannello si può:
 - gestire domande frequenti, stato degli obiettivi, foto delle persone e immagine dell'organigramma;
 - creare nuove sezioni (campagne, raccolte firme…) su qualsiasi pagina;
 - cambiare logo e colori;
-- vedere l'anteprima dal vivo prima di pubblicare;
+- vedere l'anteprima dal vivo prima di pubblicare, già posizionata sulla sezione che stai modificando;
+- cercare qualsiasi testo del sito e saltare direttamente al campo;
+- controllare dal cruscotto cosa resta da completare;
+- rivedere l'elenco delle modifiche prima di pubblicare;
 - annullare le modifiche, ripristinare una versione precedente, fare backup.
 
 ### Accesso al pannello
@@ -38,6 +41,10 @@ Serve un token GitHub personale:
 4. Copia il token e incollalo nella schermata di accesso del pannello.
 
 Il token resta solo nel browser del dispositivo usato. Non condividerlo.
+
+### Modifiche sicure
+
+Prima di pubblicare, il pannello scarica sempre la versione online e ci unisce le modifiche: i contenuti aggiunti da un altro dispositivo o da un'altra persona non vengono mai cancellati. Se le stesse parti sono state cambiate in due posti, il pannello chiede quale versione tenere (o di unirle).
 
 ## Pubblicazione
 
