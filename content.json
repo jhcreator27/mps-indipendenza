@@ -242,7 +242,13 @@
   "chi_siamo": {
     "intestazione": {
       "titolo": "Chi siamo",
-      "testo": "Un movimento nato dal basso a Palermo, apartitico e indipendente, che si definisce espressione di risveglio civile del popolo siciliano."
+      "testo": "Un movimento nato dal basso a Palermo, apartitico e indipendente, che si definisce espressione di risveglio civile del popolo siciliano.",
+      "fatti": [
+        "Nato a Palermo",
+        "Dal basso",
+        "Apartitico e indipendente",
+        "Presidente: Tony Guarino"
+      ]
     },
     "storia": {
       "visibile": true,
@@ -274,7 +280,8 @@
         {
           "ruolo": "Presidente",
           "nome": "Tony Guarino",
-          "descrizione": "Fondatore dell'associazione «La Sicilia per i Siciliani». Noto per le battaglie in difesa degli ex percettori del Reddito di Cittadinanza e per l'impegno nelle periferie di Palermo."
+          "descrizione": "Fondatore dell'associazione «La Sicilia per i Siciliani». Noto per le battaglie in difesa degli ex percettori del Reddito di Cittadinanza e per l'impegno nelle periferie di Palermo.",
+          "foto": ""
         }
       ],
       "blocchi": [
@@ -296,7 +303,8 @@
           "testo_link": "",
           "link": ""
         }
-      ]
+      ],
+      "immagine_organigramma": ""
     },
     "principi": {
       "visibile": true,
@@ -374,27 +382,83 @@
       "voci": [
         {
           "titolo": "Fare della Sicilia uno Stato indipendente",
-          "etichetta": "Obiettivo"
+          "etichetta": "Obiettivo",
+          "stato": "programma"
         },
         {
           "titolo": "Attuare le riforme del Piano di Rinascita in 100 giorni",
-          "etichetta": "Programma"
+          "etichetta": "Programma",
+          "stato": "programma"
         },
         {
           "titolo": "Aprire Centri di Ascolto legale in tutte le province",
-          "etichetta": "In corso"
+          "etichetta": "In corso",
+          "stato": "in_corso"
         },
         {
           "titolo": "Estendere le visite mediche gratuite alla pediatria",
-          "etichetta": "Da settembre 2026"
+          "etichetta": "Da settembre 2026",
+          "stato": "programma"
         },
         {
           "titolo": "Offrire doposcuola e sport gratuiti",
-          "etichetta": "Da settembre 2026"
+          "etichetta": "Da settembre 2026",
+          "stato": "programma"
         }
       ]
+    },
+    "faq": {
+      "visibile": true,
+      "titolo": "Domande frequenti",
+      "testo": "Le risposte alle domande più comuni sul movimento.",
+      "voci": [
+        {
+          "domanda": "Il movimento è un partito?",
+          "risposta": "No. Il movimento nasce dal basso, è apartitico e indipendente, e non si considera un partito che chiede voti ma un'espressione di risveglio civile del popolo siciliano."
+        },
+        {
+          "domanda": "Qual è l'obiettivo del movimento?",
+          "risposta": "Il suo ideale politico e sociale è fare della Sicilia uno Stato indipendente e ridare voce ai cittadini siciliani."
+        },
+        {
+          "domanda": "Chi guida il movimento?",
+          "risposta": "Il presidente è Tony Guarino, attivista civico e fondatore dell'associazione «La Sicilia per i Siciliani»."
+        },
+        {
+          "domanda": "A chi si rivolge?",
+          "risposta": "A tutti i siciliani, in particolare a chi vive un disagio economico e sociale, agli ex percettori del Reddito di Cittadinanza e agli abitanti delle periferie abbandonate."
+        },
+        {
+          "domanda": "Quali servizi offre oggi?",
+          "risposta": "Visite mediche gratuite in collaborazione con associazioni del territorio palermitano, uno sportello legale nella sede di Palermo e attività sportive e ricreative."
+        },
+        {
+          "domanda": "Come posso aderire?",
+          "risposta": "Sottoscrivendo la dichiarazione di adesione e compilando la richiesta di tesseramento. Trovi tutto nella pagina Contatti, alla sezione «Come aderire»."
+        },
+        {
+          "domanda": "Dove si trova la sede?",
+          "risposta": "In Via Giuseppe Crispi, 49 a Palermo."
+        }
+      ]
+    },
+    "invito": {
+      "visibile": true,
+      "titolo": "Condividi i nostri valori?",
+      "testo": "Entra a far parte del movimento, partecipa alle iniziative e porta la tua voce.",
+      "pulsante": "Aderisci al movimento",
+      "pulsante_2": "Scrivici"
     }
   },
+  "ordine_chi": [
+    "storia",
+    "organizzazione",
+    "principi",
+    "programma",
+    "obiettivi",
+    "faq",
+    "invito"
+  ],
   "contatti": {
     "intestazione": {
       "titolo": "Contatti",

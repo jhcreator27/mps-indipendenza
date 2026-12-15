@@ -154,18 +154,18 @@ aside button.on .off{background:#0003;color:#fff}
 {
 /* ---------- configurazione ---------- */
 const LBL={generale:"Generale",nome:"Nome",sottotitolo:"Sottotitolo",titolo_pagina:"Nome completo (titolo della pagina)",logo:"Logo",menu_home:"Menu: voce Home",menu_chi:"Menu: voce Chi siamo",menu_contatti:"Menu: voce Contatti",menu_aderisci:"Menu: pulsante Aderisci (lascia vuoto per nasconderlo)",
-tema:"Colori",rosso:"Colore principale",giallo:"Colore d'accento",visibile:"Mostra questa sezione sul sito",titolo:"Titolo",testo:"Testo",pulsante_1:"Pulsante giallo (porta all'adesione)",pulsante_2:"Pulsante bianco (porta al programma)",
+tema:"Colori",rosso:"Colore principale",giallo:"Colore d'accento",visibile:"Mostra questa sezione sul sito",titolo:"Titolo",testo:"Testo",pulsante_1:"Primo pulsante (porta all'adesione)",pulsante_2:"Secondo pulsante",fatti:"Fatti chiave (etichette sotto il titolo)",foto:"Foto",immagine_organigramma:"Immagine dell'organigramma (si ingrandisce al tocco)",stato:"Stato",faq:"Domande frequenti",domanda:"Domanda",risposta:"Risposta",invito:"Invito finale",
 citazione:"Citazione",autore_citazione:"Autore della citazione",titolo_priorita:"Titolo delle priorità",priorita:"Priorità",voci:"Elementi",etichette:"Etichette",nota:"Nota finale",categoria:"Categoria",data:"Data",link:"Collegamento (indirizzo web)",
 tappe:"Tappe della storia",persone:"Persone",ruolo:"Ruolo",descrizione:"Descrizione",blocchi:"Blocchi informativi",testo_link:"Testo del collegamento",pulsante:"Testo del pulsante",etichetta:"Etichetta",valore:"Valore",tipo:"Tipo",
 titolo_social:"Titolo dei canali social",social:"Canali social",email_destinatario:"Email che riceve i messaggi",motivi:"Motivi di contatto",province:"Province",consenso:"Testo del consenso privacy",indirizzo:"Indirizzo",titolo_nota:"Titolo della nota",
 impegni:"Impegni della dichiarazione",titolo_modalita:"Titolo modalità di tesseramento",testo_modalita:"Testo modalità di tesseramento",link_pulsante:"Collegamento del pulsante",titolo_privacy:"Titolo informativa privacy",privacy:"Testo informativa privacy",
 copyright:"Testo del copyright",numeri:"Numeri in evidenza",prefisso:"Prima del numero (es. ~)",suffisso:"Dopo il numero (es. +)",obiettivo:"Obiettivo adesioni",attuali:"Aderenti attuali",traguardo:"Obiettivo da raggiungere (0 = barra nascosta)",eventi:"Agenda eventi",giorno:"Data",ora:"Ora",luogo:"Luogo",testo_vuoto:"Messaggio quando non ci sono eventi",condividi:"Unisciti e condividi",titolo_condividi:"Titolo del riquadro condividi",messaggio_condivisione:"Testo del messaggio condiviso",pagina:"Pagina in cui compare",ancora:"Identificativo per i link (es. eventi → #extra-eventi)",sfondo_colorato:"Sfondo colorato",immagine:"Immagine",testo_pulsante:"Testo del pulsante"};
-const LONG=new Set(["testo","nota","descrizione","privacy","testo_modalita","consenso","citazione"]);
-const SELECT={tipo:[["testo","Testo semplice"],["telefono","Telefono"],["email","Email"],["link","Indirizzo web"]],pagina:[["home","Home"],["chi-siamo","Chi siamo"],["contatti","Contatti"]]};
+const LONG=new Set(["risposta","testo","nota","descrizione","privacy","testo_modalita","consenso","citazione"]);
+const SELECT={stato:[["programma","In programma"],["in_corso","In corso"],["raggiunto","Raggiunto"]],tipo:[["testo","Testo semplice"],["telefono","Telefono"],["email","Email"],["link","Indirizzo web"]],pagina:[["home","Home"],["chi-siamo","Chi siamo"],["contatti","Contatti"]]};
 const SECTIONS=[
  ["Gestione",[["@panoramica","Panoramica"],["@aspetto","Logo e colori"],["generale","Nome e menu"]]],
  ["Home",[["@ordine","Ordine delle sezioni"],["home.apertura","Apertura"],["home.numeri","Numeri e obiettivo adesioni"],["home.eventi","Agenda eventi"],["home.presentazione","Presentazione e priorità"],["home.iniziative","Iniziative"],["home.notizie","Notizie e comunicati"],["home.documenti","Documenti"],["home.condividi","Unisciti e condividi"]]],
- ["Chi siamo",[["chi_siamo.intestazione","Intestazione"],["chi_siamo.storia","Storia e origini"],["chi_siamo.organizzazione","Organizzazione"],["chi_siamo.principi","Principi e valori"],["chi_siamo.programma","Programma"],["chi_siamo.obiettivi","Obiettivi"]]],
+ ["Chi siamo",[["@ordine_chi","Ordine delle sezioni"],["chi_siamo.intestazione","Intestazione"],["chi_siamo.storia","Storia e origini"],["chi_siamo.organizzazione","Organizzazione"],["chi_siamo.principi","Principi e valori"],["chi_siamo.programma","Programma"],["chi_siamo.obiettivi","Obiettivi"],["chi_siamo.faq","Domande frequenti"],["chi_siamo.invito","Invito finale"]]],
  ["Contatti",[["contatti.intestazione","Intestazione"],["contatti.recapiti","Recapiti e social"],["contatti.modulo","Modulo di contatto"],["contatti.sedi","Sedi"],["contatti.adesione","Adesione e privacy"]]],
  ["Altro",[["sezioni_aggiuntive","Sezioni aggiuntive"],["footer","Footer"],["@cronologia","Cronologia versioni"],["@backup","Backup"],["@account","Account"]]]
 ];
@@ -177,18 +177,19 @@ const TPL={
  "home.notizie.voci":{categoria:"Comunicato",data:"",titolo:"Nuova notizia",testo:"",link:""},
  "home.documenti.voci":{titolo:"Nuovo documento",testo:"",link:""},
  "chi_siamo.storia.tappe":{titolo:"",testo:""},
- "chi_siamo.organizzazione.persone":{ruolo:"",nome:"",descrizione:""},
+ "chi_siamo.organizzazione.persone":{ruolo:"",nome:"",descrizione:"",foto:""},
+ "chi_siamo.faq.voci":{domanda:"",risposta:""},
  "chi_siamo.organizzazione.blocchi":{titolo:"",testo:"",testo_link:"",link:""},
  "chi_siamo.principi.voci":{titolo:"",testo:""},
  "chi_siamo.programma.voci":{titolo:"",testo:""},
- "chi_siamo.obiettivi.voci":{titolo:"",etichetta:""},
+ "chi_siamo.obiettivi.voci":{titolo:"",etichetta:"",stato:"programma"},
  "contatti.recapiti.voci":{etichetta:"",valore:"",tipo:"testo"},
  "contatti.recapiti.social":{nome:"",link:""},
  "contatti.sedi.voci":{titolo:"",indirizzo:"",testo:""},
  "sezioni_aggiuntive":{visibile:true,pagina:"home",ancora:"",titolo:"Nuova sezione",testo:"",immagine:"",testo_pulsante:"",link_pulsante:"",sfondo_colorato:false}
 };
 const PREPEND=new Set(["home.notizie.voci"]);
-const ADD_LBL={"home.eventi.voci":"Aggiungi evento","home.numeri.voci":"Aggiungi numero","home.notizie.voci":"Aggiungi notizia in cima","home.iniziative.voci":"Aggiungi iniziativa","home.documenti.voci":"Aggiungi documento","sezioni_aggiuntive":"Aggiungi nuova sezione","chi_siamo.organizzazione.persone":"Aggiungi persona"};
+const ADD_LBL={"chi_siamo.faq.voci":"Aggiungi domanda","chi_siamo.intestazione.fatti":"Aggiungi fatto chiave","home.eventi.voci":"Aggiungi evento","home.numeri.voci":"Aggiungi numero","home.notizie.voci":"Aggiungi notizia in cima","home.iniziative.voci":"Aggiungi iniziativa","home.documenti.voci":"Aggiungi documento","sezioni_aggiuntive":"Aggiungi nuova sezione","chi_siamo.organizzazione.persone":"Aggiungi persona"};
 
 /* ---------- stato ---------- */
 let cfg={},data=null,saved="",sha=null,demo=false,cur="@panoramica",hist=[],fut=[],lastSnap="",previews={},pvTimer,snapTimer;
@@ -258,8 +259,8 @@ function field(k,v,p){
   if(k==="ora")return`<label for="${id}">${e(lab(k))}<input id="${id}" type="time" data-p="${p}" value="${e(v)}"></label>`;
   if(SELECT[k])return`<label for="${id}">${e(lab(k))}<select id="${id}" data-p="${p}">${SELECT[k].map(([a,b])=>`<option value="${a}"${a===v?" selected":""}>${e(b)}</option>`).join("")}</select></label>`;
   if(k==="rosso"||k==="giallo")return`<label>${e(lab(k))}<span class="color"><input type="color" data-p="${p}" value="${e(v)}" aria-label="${e(lab(k))}"><input data-p="${p}" value="${e(v)}" style="max-width:140px"></span></label>`;
-  const up=(k==="immagine"||k==="logo")?`<span class="up"><button class="btn s" data-up="${p}" type="button">Carica immagine…</button>${v?`<button class="btn s d" type="button" data-clear="${p}">Rimuovi</button>`:""}</span>`:"";
-  const isUrl=/link|^logo$|^immagine$/.test(k);
+  const up=/^(immagine|logo|foto|immagine_organigramma)$/.test(k)?`<span class="up"><button class="btn s" data-up="${p}" type="button">Carica immagine…</button>${v?`<button class="btn s d" type="button" data-clear="${p}">Rimuovi</button>`:""}</span>`:"";
+  const isUrl=/link|^logo$|^foto$|immagine/.test(k);
   if(LONG.has(k)||String(v).length>90||String(v).includes("\n"))return`<label for="${id}">${e(lab(k))}<textarea id="${id}" data-p="${p}" rows="${Math.min(14,Math.max(3,Math.ceil(String(v).length/70)+String(v).split("\n").length))}">${e(v)}</textarea>${k==="testo"?'<span class="hint">Lascia una riga vuota per iniziare un nuovo paragrafo.</span>':""}</label>`;
   return`<label for="${id}">${e(lab(k))}<input id="${id}" data-p="${p}" value="${e(v)}"${isUrl?' inputmode="url" spellcheck="false" placeholder="https://…"':""}>${up}</label>`;
 }
@@ -293,14 +294,17 @@ const special={
   ${demo?'<p class="notice">Modalità prova: puoi modificare e vedere l\'anteprima, ma non pubblicare. Usa «Backup» per scaricare le modifiche.</p>':""}
   <div class="grp"><h3>Sezioni del sito</h3><p class="hint" style="margin:0">Accendi o spegni ogni sezione e tocca «Modifica» per cambiarne i contenuti.</p><div class="ov">${secs.map(([p,t])=>`<div class="r"><span>${e(t)}</span><label class="sw" style="padding:4px 8px;background:none"><input type="checkbox" data-p="${p}.visibile" ${vis(p)?"checked":""} aria-label="Mostra ${e(t)}"></label><button class="btn s" data-go2="${p}">Modifica</button></div>`).join("")}${ex.map((x,i)=>`<div class="r"><span>Aggiuntiva · ${e(x.titolo)}<small>${e(x.pagina)}</small></span><label class="sw" style="padding:4px 8px;background:none"><input type="checkbox" data-p="sezioni_aggiuntive.${i}.visibile" ${x.visibile!==false?"checked":""} aria-label="Mostra ${e(x.titolo)}"></label><button class="btn s" data-go2="sezioni_aggiuntive">Modifica</button></div>`).join("")}</div></div>
   <div class="grp" style="margin-top:16px"><h3>Azioni rapide</h3><div class="up"><button class="btn s" data-quick="news">+ Nuova notizia</button><button class="btn s" data-quick="doc">+ Nuovo documento</button><button class="btn s" data-quick="sez">+ Nuova sezione</button><a class="btn s" href="${e($("#siteBtn").href)}" target="_blank" rel="noopener">Apri il sito ↗</a></div></div>`},
- "@ordine":()=>{const NM={apertura:"Apertura",numeri:"Numeri e obiettivo adesioni",eventi:"Agenda eventi",presentazione:"Presentazione e priorità",iniziative:"Iniziative",notizie:"Notizie e comunicati",documenti:"Documenti",condividi:"Unisciti e condividi"};
-  if(!Array.isArray(data.ordine_home))data.ordine_home=Object.keys(NM);Object.keys(NM).forEach(k=>{if(!data.ordine_home.includes(k))data.ordine_home.push(k)});const o=data.ordine_home;
-  return`<h2>Ordine delle sezioni della Home</h2><p class="hint">Sposta le sezioni con le frecce: il sito le mostra in questo ordine, dall'alto in basso. Le sezioni aggiuntive restano in fondo.</p><div class="ov">${o.map((k,i)=>`<div class="r"><span><b>${i+1}.</b> ${e(NM[k]||k)}${vis("home."+k)===false?' <small>nascosta</small>':""}</span><button class="btn s" data-ord="${i}|-1" ${i?"":"disabled"} aria-label="Sposta su">↑</button><button class="btn s" data-ord="${i}|1" ${i<o.length-1?"":"disabled"} aria-label="Sposta giù">↓</button></div>`).join("")}</div>`},
+ "@ordine":()=>ordPage("ordine_home",{apertura:"Apertura",numeri:"Numeri e obiettivo adesioni",eventi:"Agenda eventi",presentazione:"Presentazione e priorità",iniziative:"Iniziative",notizie:"Notizie e comunicati",documenti:"Documenti",condividi:"Unisciti e condividi"},"home","Home"),
+ "@ordine_chi":()=>ordPage("ordine_chi",{storia:"Storia e origini",organizzazione:"Organizzazione",principi:"Principi e valori",programma:"Programma",obiettivi:"Obiettivi",faq:"Domande frequenti",invito:"Invito finale"},"chi_siamo","Chi siamo"),
  "@aspetto":()=>`<h2>Logo e colori</h2><div class="f"><div class="grp"><h3>Logo</h3><div class="up"><img class="thumb" src="${e(previews[data.generale.logo]||data.generale.logo)}" alt="Logo attuale"><div style="display:grid;gap:8px"><button class="btn r" data-logo="1" type="button">Carica un nuovo logo…</button><span class="hint">JPG o PNG, meglio quadrato. Aggiorna anche le icone del sito.</span></div></div></div><div class="grp"><h3>Colori</h3>${obj(data.tema,"tema")}<div><button class="btn s" type="button" data-reset-col="1">Ripristina rosso e giallo originali</button></div></div></div>`,
  "@cronologia":()=>{setTimeout(loadHist,0);return`<h2>Cronologia versioni</h2><p class="hint">Ogni pubblicazione crea una versione. Puoi caricarne una precedente nell'editor e ripubblicarla.</p><div class="hist" id="hist">${demo?'<p class="notice">Disponibile solo dopo l\'accesso.</p>':"Caricamento…"}</div>`},
  "@backup":()=>`<h2>Backup</h2><div class="f"><div class="grp"><h3>Scarica una copia</h3><p class="hint" style="margin:0">Copia tutti i contenuti come testo da conservare.</p><textarea id="bk" rows="8" readonly>${e(JSON.stringify(data,null,2))}</textarea><div class="up"><button class="btn s" type="button" id="bkCopy">Copia</button><a class="btn s" id="bkDl" download="mps-contenuti.json" href="data:application/json;charset=utf-8,${encodeURIComponent(JSON.stringify(data,null,2))}">Scarica il file</a></div></div><div class="grp"><h3>Ripristina da una copia</h3><label>File di backup<input type="file" id="bkFile" accept=".json,application/json"></label><span class="hint">I contenuti caricati diventano modifiche non pubblicate: controllali e poi premi «Pubblica».</span></div></div>`,
  "@account":()=>`<h2>Account</h2><div class="grp"><p style="margin:0">${demo?"Modalità prova, nessun accesso.":`Collegato a <b>${e(cfg.own)}/${e(cfg.rep)}</b>, ramo <b>${e(cfg.bra)}</b>.`}</p><div><button class="btn r" id="logout" type="button">Esci${demo?"":" e dimentica il token"}</button></div></div>`
 };
+function ordPage(key,NM,pre,name){
+  if(!Array.isArray(data[key]))data[key]=Object.keys(NM);Object.keys(NM).forEach(k=>{if(!data[key].includes(k))data[key].push(k)});const o=data[key];
+  return`<h2>Ordine delle sezioni · ${e(name)}</h2><p class="hint">Sposta le sezioni con le frecce: il sito le mostra in questo ordine, dall'alto in basso. Le sezioni aggiuntive restano in fondo.</p><div class="ov">${o.map((k,i)=>`<div class="r"><span><b>${i+1}.</b> ${e(NM[k]||k)}${vis(pre+"."+k)===false?' <small>nascosta</small>':""}</span><button class="btn s" data-ord="${key}|${i}|-1" ${i?"":"disabled"} aria-label="Sposta su">↑</button><button class="btn s" data-ord="${key}|${i}|1" ${i<o.length-1?"":"disabled"} aria-label="Sposta giù">↓</button></div>`).join("")}</div>`;
+}
 async function loadHist(){
   const h=$("#hist");if(!h||demo)return;
   try{const c=await gh(`/commits?path=content.json&sha=${encodeURIComponent(cfg.bra)}&per_page=20`);
@@ -347,7 +351,7 @@ document.addEventListener("click",async ev=>{
   else if(d.del){ev.preventDefault();const[p,i]=d.del.split("|");const a=get(data,p);const x=a[i];const ok=await dialog(`<h3>Eliminare questo elemento?</h3><p>«${e(summ(x)||"voce vuota")}» verrà rimosso. Potrai recuperarlo con «Annulla».</p>`,[["Annulla",false],["Elimina",true,"r"]]);if(!ok)return;commitSnap();a.splice(+i,1);changed(true)}
   else if(d.mv){ev.preventDefault();const[p,i,dir]=d.mv.split("|");const a=get(data,p),j=+i+ +dir;if(j<0||j>=a.length)return;commitSnap();[a[i],a[j]]=[a[j],a[i]];changed(true)}
   else if(d.dup){ev.preventDefault();const[p,i]=d.dup.split("|");commitSnap();const a=get(data,p);a.splice(+i+1,0,clone(a[i]));changed(true)}
-  else if(d.ord){const[i,dir]=d.ord.split("|").map(Number),o=data.ordine_home,j=i+dir;if(j<0||j>=o.length)return;commitSnap();[o[i],o[j]]=[o[j],o[i]];changed(true)}
+  else if(d.ord){const[key,a1,a2]=d.ord.split("|"),i=+a1,dir=+a2,o=data[key],j=i+dir;if(j<0||j>=o.length)return;commitSnap();[o[i],o[j]]=[o[j],o[i]];changed(true)}
   else if(d.go2){open(d.go2)}
   else if(d.quick){const map={news:"home.notizie.voci",doc:"home.documenti.voci",sez:"sezioni_aggiuntive"};const p=map[d.quick];open(p.includes("voci")?p.replace(/\.voci$/,""):p);const btn=document.querySelector(`[data-add="${p}"]`);if(btn)btn.click()}
   else if(d.up||d.logo){pickImage(d.up||"generale.logo",!!d.logo||d.up==="generale.logo")}

@@ -164,6 +164,69 @@ blockquote cite{display:block;font:600 15px "Source Sans 3",sans-serif;font-styl
 .obj{display:grid;gap:10px}
 .obj div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;padding:16px 18px;border-radius:12px;background:var(--soft);align-items:center}
 .obj span{font-size:14px;font-weight:700;background:var(--red);color:#fff;border-radius:999px;padding:3px 12px;text-align:center}
+/* chi siamo 2.0 */
+#p-chi-siamo section{scroll-margin-top:130px}
+.cband{background:var(--red);color:#fff;position:relative;overflow:hidden;padding-block:clamp(44px,7vw,88px)}
+.cband::before{content:"";position:absolute;right:-12%;top:-30%;width:min(60vw,640px);aspect-ratio:1;border-radius:50%;background:var(--yel);opacity:.95}
+.cband .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:32px;align-items:center}
+.cband h1{font-size:clamp(38px,6vw,68px);letter-spacing:-.01em}.cband p{font-size:19px;max-width:58ch}
+.cband img{width:min(100%,300px);aspect-ratio:1;border-radius:50%;background:#fff;box-shadow:0 20px 50px #0005;justify-self:center;object-fit:cover}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;padding:0;list-style:none}
+.facts li{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 14px;border-radius:999px;background:#0000002e;border:1px solid #ffffff45;font-weight:700;font-size:15px;backdrop-filter:blur(6px)}
+.facts li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--yel)}
+@media(max-width:760px){.cband .wrap{grid-template-columns:1fr}.cband img{display:none}.cband::before{width:300px;right:-140px;top:-140px}}
+.subnav{position:sticky;top:68px;z-index:40;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.subnav .toc{border:0;padding-block:10px}
+.toc a{transition:background .2s,color .2s}.toc a.act{background:var(--red);color:#fff}
+#prog{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,var(--yel),#fff);z-index:70;pointer-events:none}
+.tl2{list-style:none;margin:0;padding:0;position:relative;display:grid;gap:22px}
+.tl2::before{content:"";position:absolute;left:19px;top:0;bottom:0;width:4px;border-radius:4px;background:linear-gradient(var(--red),var(--yel))}
+.tl2 li{position:relative;padding-left:60px}
+.tl2 .dot{position:absolute;left:0;top:2px;width:42px;height:42px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font:800 17px "Roboto Slab",serif;border:4px solid var(--bg)}
+.tl2 .card{padding:18px 20px}.tl2 h3{margin:0 0 4px;color:var(--red2)}.tl2 p{margin:0;color:var(--mut)}
+.people{display:grid;gap:16px;align-content:start;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.pres{margin:0}.pres img{width:84px;height:84px;border-radius:50%;object-fit:cover}
+.orgimg{display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:zoom-in;background:#fff;margin-top:10px}
+.orgimg img{display:block;width:100%}
+#lb{position:fixed;inset:0;z-index:95;background:#000d;display:none;place-items:center;padding:16px;cursor:zoom-out}
+#lb.open{display:grid}#lb img{max-width:100%;max-height:90vh;border-radius:10px;background:#fff}
+.vgrid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));counter-reset:v}
+.vgrid .card{position:relative;padding-top:56px;overflow:hidden}
+.vgrid .card::before{counter-increment:v;content:counter(v,decimal-leading-zero);position:absolute;top:14px;left:24px;font:800 30px "Roboto Slab",serif;color:var(--yel)}
+.vgrid .card::after{content:"";position:absolute;right:-30px;top:-30px;width:90px;height:90px;border-radius:50%;background:var(--soft)}
+.vgrid h3{position:relative}
+.plan{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px;align-items:start}
+.plist2{display:grid;gap:8px}
+.plist2 button{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:center;text-align:left;width:100%;min-height:56px;padding:8px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:700 16px "Source Sans 3",sans-serif;cursor:pointer}
+.plist2 button .n{width:40px;height:40px}
+.plist2 button[aria-selected=true]{background:var(--red);border-color:var(--red);color:#fff}
+.ppanel{position:sticky;top:140px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,3vw,32px);box-shadow:0 18px 40px #3a0a0a14}
+.ppanel .big{font:800 64px/1 "Roboto Slab",serif;color:var(--yel)}
+.ppanel h3{font-size:clamp(24px,2.6vw,30px);margin:8px 0 12px}.ppanel p{color:var(--mut);font-size:18px}
+.pnav{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+@media(max-width:860px){.plan{grid-template-columns:1fr}.ppanel{position:static;margin:4px 0 8px;box-shadow:none}}
+.pbar{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;align-items:center}
+.ostat{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}
+.ostat span{display:inline-flex;gap:8px;align-items:center;padding:6px 12px;border-radius:999px;background:var(--soft);font-weight:700;font-size:15px}
+.ostat i,.obj2 i{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+.st-programma{background:var(--yel)}.st-in_corso{background:var(--red)}.st-raggiunto{background:#1d7a3e}
+.obj2{display:grid;gap:10px}
+.obj2 article{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:16px 18px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.obj2 article p{margin:0;font-weight:600}
+.obj2 .lab{font-size:14px;font-weight:700;border-radius:999px;padding:3px 12px;background:var(--soft);color:var(--ink);white-space:nowrap}
+@media(max-width:520px){.obj2 article{grid-template-columns:auto minmax(0,1fr)}.obj2 .lab{grid-column:2;justify-self:start}}
+.faq{display:grid;gap:10px;max-width:860px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:14px}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:16px 20px;font-weight:700;font-size:18px;min-height:56px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;width:32px;height:32px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:22px;color:var(--red2);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin:0;padding:0 20px 18px;color:var(--mut)}
+.cta{background:var(--soft);border-radius:24px;padding:clamp(24px,4vw,44px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;border:1px solid var(--line)}
+.cta h2{margin:0 0 6px}.cta p{margin:0;color:var(--mut)}
+@media(max-width:700px){.cta{grid-template-columns:1fr}}
+.printonly{display:none}
+@media print{header,footer,#mbar,#totop,#prog,.subnav,.page:not(#p-chi-siamo),#p-chi-siamo>*:not(#programma),.plan,.pbar{display:none!important}.printonly{display:block}body{padding:0;font-size:12pt}#programma{background:#fff!important;padding:0}.printonly li{margin-bottom:10pt}}
 /* contatti */
 .ct{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,60px)}
 @media(max-width:860px){.ct{grid-template-columns:1fr}}
@@ -208,6 +271,8 @@ footer.site .legal{margin-top:32px;padding-top:16px;border-top:1px solid #ffffff
 <footer class="site" id="footer"></footer>
 <div id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetT"><div class="in"><h3 id="sheetT">Condividi</h3><div class="sharerow" id="sheetL"></div><button class="btn g" id="sheetX" type="button">Chiudi</button></div></div>
 <div id="mbar"><a class="btn y" href="#adesione" id="mAd">Aderisci</a><a class="btn g" href="#contatti">Contatti</a><button class="icon" id="mShare" type="button" aria-label="Condividi il sito">↗</button></div>
+<div id="prog" aria-hidden="true"></div>
+<div id="lb" role="dialog" aria-label="Immagine ingrandita"><img alt="Organigramma ingrandito"></div>
 <button id="totop" type="button" aria-label="Torna su">↑</button>
 
 <script>
@@ -257,17 +322,25 @@ function render(){
   initHome();
 
   /* CHI SIAMO */
-  const S=C.chi_siamo||{},st=S.storia,og=S.organizzazione,pc=S.principi,pg=S.programma,ob=S.obiettivi,si=S.intestazione||{};
-  const toc=[["storia",st],["organizzazione",og],["principi",pc],["programma",pg],["obiettivi",ob]].filter(x=>on(x[1]));
+  const S=C.chi_siamo||{},si=S.intestazione||{};
+  const STATI={programma:"In programma",in_corso:"In corso",raggiunto:"Raggiunto"};
+  const ini=n=>e(String(n||"").split(/\s+/).map(w=>w[0]||"").join("").slice(0,2).toUpperCase());
+  const CS={
+   storia:st=>`<section id="storia"><div class="wrap two"><div class="rv"><h2>${e(st.titolo)}</h2>${L(st.testo)}</div><ol class="tl2">${arr(st.tappe).map((x,i)=>`<li class="rv"><span class="dot" aria-hidden="true">${i+1}</span><div class="card"><h3>${e(x.titolo)}</h3><p>${e(x.testo)}</p></div></li>`).join("")}</ol></div></section>`,
+   organizzazione:og=>`<section id="organizzazione" class="alt"><div class="wrap"><h2>${e(og.titolo)}</h2><div class="two" style="margin-top:20px"><div class="people">${arr(og.persone).map(p=>`<div class="card pres rv">${safe(p.foto)?`<img src="${e(safe(p.foto))}" alt="${e(p.nome)}">`:`<div class="ini" aria-hidden="true">${ini(p.nome)}</div>`}<div><div class="r">${e(p.ruolo)}</div><h3 style="margin:4px 0">${e(p.nome)}</h3><p class="mut" style="margin:0">${e(p.descrizione)}</p></div></div>`).join("")}${safe(og.immagine_organigramma)?`<button class="orgimg rv" type="button" data-zoom="${e(safe(og.immagine_organigramma))}" aria-label="Ingrandisci l'organigramma"><img src="${e(safe(og.immagine_organigramma))}" alt="Organigramma del movimento"></button>`:""}</div><div>${arr(og.blocchi).map((b,i)=>`<div class="rv"${i?' style="margin-top:24px"':""}><h3>${e(b.titolo)}</h3>${P(b.testo).replace(/<p>/g,'<p class="mut">')}${b.testo_link?`<p>${ext(b.link,e(b.testo_link),'class="more"')}</p>`:""}</div>`).join("")}</div></div></div></section>`,
+   principi:pc=>`<section id="principi"><div class="wrap"><h2>${e(pc.titolo)}</h2><div style="margin-bottom:26px">${L(pc.testo)}</div><div class="vgrid">${arr(pc.voci).map(x=>`<div class="card rv"><h3>${e(x.titolo)}</h3><p class="mut" style="margin:0;position:relative">${e(x.testo)}</p></div>`).join("")}</div></div></section>`,
+   programma:pg=>{const v=arr(pg.voci);return `<section id="programma" class="alt"><div class="wrap"><h2>${e(pg.titolo)}</h2><div style="margin-bottom:26px">${L(pg.testo)}</div>${v.length?`<div class="plan"><div class="plist2" role="tablist" aria-label="Punti del programma">${v.map((x,i)=>`<button role="tab" id="pt${i}" aria-selected="${i?"false":"true"}" aria-controls="ppanel" data-pt="${i}"><span class="n">${i+1}</span><span>${e(x.titolo)}</span></button>`).join("")}</div><div class="ppanel" id="ppanel" role="tabpanel" aria-live="polite"></div></div>`:""}<ol class="printonly">${v.map(x=>`<li><b>${e(x.titolo)}</b><br>${e(x.testo)}</li>`).join("")}</ol><div class="pbar">${pg.testo_link?ext(pg.link,e(pg.testo_link),'class="btn r"'):""}<button class="btn g" type="button" id="printPlan">Stampa o salva in PDF</button><button class="btn g" type="button" id="sharePlan">Condividi il programma</button></div></div></section>`},
+   obiettivi:ob=>{const v=arr(ob.voci),cnt=k=>v.filter(x=>(x.stato||"programma")===k).length;return `<section id="obiettivi"><div class="wrap two"><div class="rv"><h2>${e(ob.titolo)}</h2>${L(ob.testo)}<div class="ostat">${Object.keys(STATI).filter(k=>cnt(k)).map(k=>`<span><i class="st-${k}"></i>${cnt(k)} ${e(STATI[k].toLowerCase())}</span>`).join("")}</div>${ob.pulsante?`<a class="btn r" href="#adesione">${e(ob.pulsante)}</a>`:""}</div><div class="obj2">${v.map(x=>`<article class="rv"><i class="st-${e(x.stato||"programma")}" title="${e(STATI[x.stato]||STATI.programma)}"></i><p>${e(x.titolo)}</p>${x.etichetta?`<span class="lab">${e(x.etichetta)}</span>`:""}</article>`).join("")}</div></div></section>`},
+   faq:fq=>`<section id="faq" class="alt"><div class="wrap"><h2>${e(fq.titolo)}</h2>${fq.testo?`<p class="lede" style="margin-bottom:24px">${e(fq.testo)}</p>`:""}<div class="faq">${arr(fq.voci).map(q=>`<details class="rv"><summary>${e(q.domanda)}</summary>${P(q.risposta)}</details>`).join("")}</div></div></section>`,
+   invito:iv=>`<section id="invito"><div class="wrap"><div class="cta rv"><div><h2>${e(iv.titolo)}</h2><p>${e(iv.testo)}</p></div><div class="acts" style="margin:0">${iv.pulsante?`<a class="btn r" href="#adesione">${e(iv.pulsante)}</a>`:""}${iv.pulsante_2?`<a class="btn g" href="#form-box">${e(iv.pulsante_2)}</a>`:""}</div></div></div></section>`
+  };
+  const NAVN={storia:"Storia",organizzazione:"Organizzazione",principi:"Principi",programma:"Programma",obiettivi:"Obiettivi",faq:"Domande"};
+  const ordC=[...arr(C.ordine_chi).filter(k=>CS[k]),...Object.keys(CS).filter(k=>!arr(C.ordine_chi).includes(k))].filter(k=>on(S[k]));
   $("#p-chi-siamo").innerHTML=
-  `<div class="band"><div class="wrap"><h1>${e(si.titolo)}</h1>${P(si.testo)}</div></div>`+
-  (toc.length?`<div class="wrap"><div class="toc" aria-label="Sezioni della pagina">${toc.map(([id,s])=>`<a href="#${id}">${e((s.titolo||id).split(/[:,]/)[0])}</a>`).join("")}</div></div>`:"")+
-  (on(st)?`<section id="storia"><div class="wrap two"><div><h2>${e(st.titolo)}</h2>${L(st.testo)}</div><ol class="tl">${arr(st.tappe).map(x=>`<li><b>${e(x.titolo)}</b><br>${e(x.testo)}</li>`).join("")}</ol></div></section>`:"")+
-  (on(og)?`<section id="organizzazione" class="alt"><div class="wrap two"><div><h2>${e(og.titolo)}</h2>${arr(og.persone).map(p=>`<div class="card pres"><div class="ini" aria-hidden="true">${e(String(p.nome||"").split(/\s+/).map(w=>w[0]||"").join("").slice(0,2).toUpperCase())}</div><div><div class="r">${e(p.ruolo)}</div><h3 style="margin:4px 0">${e(p.nome)}</h3><p class="mut" style="margin:0">${e(p.descrizione)}</p></div></div>`).join("")}</div><div>${arr(og.blocchi).map((b,i)=>`<h3${i?' style="margin-top:24px"':""}>${e(b.titolo)}</h3>${P(b.testo).replace(/<p>/g,'<p class="mut">')}${b.testo_link?`<p>${ext(b.link,e(b.testo_link),'class="more"')}</p>`:""}`).join("")}</div></div></section>`:"")+
-  (on(pc)?`<section id="principi"><div class="wrap"><h2>${e(pc.titolo)}</h2><div style="margin-bottom:26px">${L(pc.testo)}</div><div class="grid">${arr(pc.voci).map(x=>`<div class="card"><h3>${e(x.titolo)}</h3><p class="mut" style="margin:0">${e(x.testo)}</p></div>`).join("")}</div></div></section>`:"")+
-  (on(pg)?`<section id="programma" class="alt"><div class="wrap"><h2>${e(pg.titolo)}</h2><div style="margin-bottom:26px">${L(pg.testo)}</div><div class="prog">${arr(pg.voci).map((x,i)=>`<div class="card"><h3><span class="n">${i+1}</span>${e(x.titolo)}</h3><p>${e(x.testo)}</p></div>`).join("")}</div>${pg.testo_link?`<p style="margin-top:22px">${ext(pg.link,e(pg.testo_link),'class="more"')}</p>`:""}</div></section>`:"")+
-  (on(ob)?`<section id="obiettivi"><div class="wrap two"><div><h2>${e(ob.titolo)}</h2>${L(ob.testo)}${ob.pulsante?`<a class="btn r" href="#adesione" style="margin-top:12px">${e(ob.pulsante)}</a>`:""}</div><div class="obj">${arr(ob.voci).map(x=>`<div><p style="margin:0">${e(x.titolo)}</p>${x.etichetta?`<span>${e(x.etichetta)}</span>`:"<i></i>"}</div>`).join("")}</div></div></section>`:"")+
-  extra("chi-siamo");
+  `<div class="cband"><div class="wrap"><div><h1>${e(si.titolo)}</h1>${P(si.testo)}${arr(si.fatti).length?`<ul class="facts">${si.fatti.map(f=>`<li>${e(f)}</li>`).join("")}</ul>`:""}</div><img src="${logo}" alt=""></div></div>`+
+  `<div class="subnav"><div class="wrap"><div class="toc" role="navigation" aria-label="Sezioni della pagina">${ordC.filter(k=>NAVN[k]).map(k=>`<a href="#${k}" data-spy="${k}">${e(NAVN[k])}</a>`).join("")}</div></div></div>`+
+  ordC.map(k=>CS[k](S[k])).join("")+extra("chi-siamo");
+  initChi();
 
   /* CONTATTI */
   const K=C.contatti||{},rc=K.recapiti,md=K.modulo,sd=K.sedi,ad=K.adesione,ki=K.intestazione||{};
@@ -351,6 +424,49 @@ document.addEventListener("click",async ev=>{
 $("#sheet").addEventListener("click",ev=>{if(ev.target.id==="sheet")$("#sheet").classList.remove("open")});
 addEventListener("keydown",ev=>{if(ev.key==="Escape")$("#sheet").classList.remove("open")});
 const tt=$("#totop");addEventListener("scroll",()=>tt.classList.toggle("on",scrollY>900),{passive:true});tt.addEventListener("click",()=>scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}));
+
+/* ---------- funzioni di Chi siamo ---------- */
+let spyIO=null,ptIdx=0;
+function reveal(root){
+  const rvs=[...document.querySelectorAll(root+" .rv")];
+  if(preview||matchMedia("(prefers-reduced-motion: reduce)").matches||!("IntersectionObserver"in window)){rvs.forEach(r=>r.classList.add("in"));return}
+  const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target)}}),{threshold:.12});rvs.forEach(r=>io.observe(r));
+}
+function initChi(){
+  reveal("#p-chi-siamo");
+  /* evidenzia la sezione in lettura */
+  if(spyIO)spyIO.disconnect();
+  const links=[...document.querySelectorAll("#p-chi-siamo [data-spy]")];
+  if("IntersectionObserver"in window&&links.length){spyIO=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;links.forEach(a=>{const on=a.dataset.spy===en.target.id;a.classList.toggle("act",on);if(on){a.setAttribute("aria-current","true");a.scrollIntoView({block:"nearest",inline:"center"})}else a.removeAttribute("aria-current")})}),{rootMargin:"-45% 0px -50% 0px"});links.forEach(a=>{const s=document.getElementById(a.dataset.spy);if(s)spyIO.observe(s)})}
+  /* Piano di Rinascita a schede */
+  ptIdx=Math.min(ptIdx,Math.max(0,arr(C.chi_siamo.programma&&C.chi_siamo.programma.voci).length-1));showPt(ptIdx,false);
+}
+function showPt(i,focus){
+  const v=arr(C.chi_siamo.programma.voci),pan=$("#ppanel");if(!pan||!v.length)return;ptIdx=i;const x=v[i];
+  document.querySelectorAll("[data-pt]").forEach(b=>{const s=+b.dataset.pt===i;b.setAttribute("aria-selected",s);b.tabIndex=s?0:-1});
+  pan.setAttribute("aria-labelledby","pt"+i);
+  pan.innerHTML=`<div class="big">${String(i+1).padStart(2,"0")}</div><h3>${e(x.titolo)}</h3>${P(x.testo)}<div class="pnav"><button class="btn g s" type="button" data-ptgo="${i-1}" ${i?"":"disabled"}>← Precedente</button><button class="btn g s" type="button" data-ptgo="${i+1}" ${i<v.length-1?"":"disabled"}>Successivo →</button><button class="icon" type="button" data-share-pt="${i}" aria-label="Condividi questo punto">↗</button></div>`;
+  if(matchMedia("(max-width:860px)").matches){const b=$("#pt"+i);if(b)b.after(pan)}else{const plan=$(".plan");if(plan&&pan.parentNode!==plan)plan.appendChild(pan)}
+  if(focus){const b=$("#pt"+i);if(b)b.focus()}
+}
+document.addEventListener("click",ev=>{
+  if(!C)return;const t=ev.target.closest("[data-pt],[data-ptgo],[data-share-pt],#printPlan,#sharePlan,[data-zoom],#lb");if(!t)return;
+  if(t.dataset.pt!=null)showPt(+t.dataset.pt,false);
+  else if(t.dataset.ptgo!=null){showPt(+t.dataset.ptgo,false);if(matchMedia("(max-width:860px)").matches)$("#pt"+ptIdx).scrollIntoView({block:"start"})}
+  else if(t.dataset.sharePt!=null){const x=C.chi_siamo.programma.voci[t.dataset.sharePt];share(x.titolo,`${x.titolo}: ${x.testo}`,siteLink()+"#programma")}
+  else if(t.id==="printPlan")window.print();
+  else if(t.id==="sharePlan"){const pg=C.chi_siamo.programma;share(pg.titolo,pg.titolo,siteLink()+"#programma")}
+  else if(t.dataset.zoom){$("#lb img").src=t.dataset.zoom;$("#lb").classList.add("open")}
+  else if(t.id==="lb")$("#lb").classList.remove("open");
+});
+document.addEventListener("keydown",ev=>{
+  const b=ev.target.closest&&ev.target.closest("[data-pt]");
+  if(b&&["ArrowDown","ArrowUp","ArrowRight","ArrowLeft","Home","End"].includes(ev.key)){ev.preventDefault();const n=document.querySelectorAll("[data-pt]").length;let i=+b.dataset.pt;i=ev.key==="Home"?0:ev.key==="End"?n-1:(i+(/Down|Right/.test(ev.key)?1:-1)+n)%n;showPt(i,true)}
+  if(ev.key==="Escape")$("#lb").classList.remove("open");
+});
+addEventListener("resize",()=>{if(C&&$("#ppanel"))showPt(ptIdx,false)});
+const progEl=$("#prog");
+addEventListener("scroll",()=>{const pg=$("#p-chi-siamo");if(!pg||pg.hidden){progEl.style.width=0;return}const h=document.documentElement.scrollHeight-innerHeight;progEl.style.width=(h>0?scrollY/h*100:0)+"%"},{passive:true});
 
 /* Navigazione */
 const pages=["home","chi-siamo","contatti"],nav=$("#nav"),menu=$("#menu");
