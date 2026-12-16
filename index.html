@@ -174,7 +174,7 @@ blockquote cite{display:block;font:600 15px "Source Sans 3",sans-serif;font-styl
 .facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;padding:0;list-style:none}
 .facts li{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 14px;border-radius:999px;background:#0000002e;border:1px solid #ffffff45;font-weight:700;font-size:15px;backdrop-filter:blur(6px)}
 .facts li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--yel)}
-@media(max-width:760px){.cband .wrap{grid-template-columns:1fr}.cband img{display:none}.cband::before{width:300px;right:-140px;top:-140px}}
+@media(max-width:760px){.cband .wrap{grid-template-columns:1fr}.cband img{display:none}.cband::before{width:190px;right:-110px;top:-110px}}
 .subnav{position:sticky;top:68px;z-index:40;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .subnav .toc{border:0;padding-block:10px}
 .toc a{transition:background .2s,color .2s}.toc a.act{background:var(--red);color:#fff}
@@ -240,10 +240,51 @@ textarea{min-height:140px;resize:vertical}
 .row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px}
 .chk{display:flex;gap:10px;font-weight:400;align-items:start}.chk input{width:22px;height:22px;flex:none;margin-top:2px}
 .err{color:var(--red2);font-size:14px;font-weight:600;margin:0}
-#esito{display:none;border:2px solid var(--yel);background:var(--soft);border-radius:12px;padding:16px;margin-top:14px;overflow-wrap:anywhere}
 .pledge{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:10px}
 .pledge li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
 .pledge li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;font:800 18px "Roboto Slab",serif}
+/* contatti 2.0 */
+#p-contatti section{scroll-margin-top:90px}
+.qa{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.qa a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;background:#fff;color:var(--red2);text-decoration:none;font-weight:800}
+.qa a.y{background:var(--yel);color:#2a1300}
+.rgrid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.rc{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 14px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;transition:box-shadow .2s,transform .2s}
+.rc:hover{box-shadow:0 12px 28px #3a0a0a14;transform:translateY(-2px)}
+.rc .ic{grid-row:span 3;width:44px;height:44px;border-radius:12px;background:var(--soft);display:grid;place-items:center;color:var(--red2)}
+.rc .ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rc small{color:var(--mut);font-size:14px;font-weight:600;line-height:1.3}
+.rc b{font-size:17px;overflow-wrap:anywhere;line-height:1.35}
+.rc .acts2{margin-top:8px}
+.socg{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.socg a,.socg span{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border-radius:14px;background:var(--red);color:#fff;font-weight:800;text-decoration:none}
+.socg span{background:var(--soft);color:var(--ink);border:1px dashed var(--line)}
+.fwrap{position:sticky;top:90px}
+.motivi{display:flex;flex-wrap:wrap;gap:8px;border:0;padding:0;margin:0}
+.motivi legend{font-weight:700;margin-bottom:8px;padding:0}
+.motivi label{display:inline-flex;font-weight:700}
+.motivi input{position:absolute;opacity:0;width:1px;height:1px}
+.motivi span{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;font-size:15px}
+.motivi input:checked+span{background:var(--red);border-color:var(--red);color:#fff}
+.motivi input:focus-visible+span{outline:3px solid var(--yel);outline-offset:2px}
+.fe{color:var(--red2);font-size:14px;font-weight:600;min-height:0}
+input[aria-invalid=true],textarea[aria-invalid=true]{border-color:var(--red2)}
+.cnt2{font-size:13px;color:var(--mut);text-align:right;margin-top:-8px}
+.draft{font-size:13px;color:var(--mut)}
+.done{text-align:center;display:grid;gap:12px;justify-items:center;padding:10px 0}
+.done .ok{width:64px;height:64px;border-radius:50%;background:var(--yel);display:grid;place-items:center;font-size:30px;color:#2a1300}
+@media(max-width:860px){.fwrap{position:static}}
+.sede{display:grid;gap:10px}
+.sede .map{border:0;width:100%;height:280px;border-radius:14px;background:var(--soft)}
+.steps2{display:grid;gap:10px;margin:18px 0}
+.steps2 label{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:start;font-weight:400;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;cursor:pointer;transition:border-color .2s,background .2s}
+.steps2 input{width:24px;height:24px;margin:0;accent-color:var(--red)}
+.steps2 label:has(input:checked){border-color:var(--red);background:color-mix(in srgb,var(--red) 6%,var(--card))}
+.pgr{display:flex;align-items:center;gap:12px;font-weight:700}
+.pgr .bar{flex:1;grid-column:auto}
+.adcard{background:var(--soft);border-radius:20px;padding:clamp(20px,3vw,28px);position:sticky;top:90px}
+@media(max-width:760px){.adcard{position:static}}
+.btn[aria-disabled=true]{opacity:.45;pointer-events:none}
 /* footer */
 footer.site{background:#140708;color:#f3e7dc;padding-block:48px 24px;border-top:8px solid var(--yel)}
 footer.site .cols{display:grid;gap:28px;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr))}
@@ -345,15 +386,34 @@ function render(){
   /* CONTATTI */
   const K=C.contatti||{},rc=K.recapiti,md=K.modulo,sd=K.sedi,ad=K.adesione,ki=K.intestazione||{};
   const val=r=>{const v=String(r.valore||"");if(r.tipo==="telefono")return`<a href="tel:${e(v.replace(/[^\d+]/g,""))}">${e(v)}</a>`;if(r.tipo==="email")return`<a href="mailto:${e(v)}">${e(v)}</a>`;if(r.tipo==="link")return ext(v,e(v))||e(v);return e(v)};
+  const IC={telefono:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',email:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',link:'<path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/>',testo:'<path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/>'};
+  const isTel=r=>{const v=String(r.valore||"");return r.tipo==="telefono"||(/^[\d\s+·]+$/.test(v)&&/\d{6}/.test(v.replace(/\s/g,"")))};
+  const act=r=>{const v=String(r.valore||"");const parts=v.split(/\s*·\s*/).filter(Boolean);
+    if(isTel(r))return parts.map(p=>`<a class="btn s g" href="tel:${e(p.replace(/[^\d+]/g,""))}">Chiama ${parts.length>1?e(p):""}</a>`).join("")+`<button class="btn s g" type="button" data-copy="${e(v)}">Copia</button>`;
+    if(r.tipo==="email")return`<a class="btn s g" href="mailto:${e(v)}">Scrivi</a><button class="btn s g" type="button" data-copy="${e(v)}">Copia</button>`;
+    if(r.tipo==="link")return ext(v,"Apri",'class="btn s g"');
+    return`<a class="btn s g" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(v)}" target="_blank" rel="noopener">Mappa</a><button class="btn s g" type="button" data-copy="${e(v)}">Copia</button>`};
+  const CC={
+   recapiti:()=>(on(rc)||on(md))?`<section id="recapiti"><div class="wrap ct">`+
+    (on(rc)?`<div><h2>${e(rc.titolo)}</h2><div class="rgrid">${arr(rc.voci).map(r=>`<div class="rc rv"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">${isTel(r)?IC.telefono:IC[r.tipo]||IC.testo}</svg></span><small>${e(r.etichetta)}</small><b>${e(r.valore)}</b><div class="acts2">${act(r)}</div></div>`).join("")}</div>${arr(rc.social).length?`<h3 style="margin-top:30px">${e(rc.titolo_social)}</h3><div class="socg">${rc.social.map(s=>ext(s.link,e(s.nome)+" ↗")||`<span>${e(s.nome)}</span>`).join("")}</div>`:""}</div>`:"<div></div>")+
+    (on(md)?`<div class="fwrap"><div class="card" id="form-box"><h2 style="font-size:28px">${e(md.titolo)}</h2>${md.testo?`<p class="mut" style="margin-top:0">${e(md.testo)}</p>`:""}<div id="fbody"><form id="form" novalidate>
+      <fieldset class="motivi"><legend>Motivo del contatto</legend>${arr(md.motivi).map((m,i)=>`<label><input type="radio" name="motivo" value="${e(m)}"${i?"":" checked"}><span>${e(m)}</span></label>`).join("")}</fieldset>
+      <div class="row2"><label>Nome e cognome<input id="f-nome" autocomplete="name" required aria-describedby="e-nome"><span class="fe" id="e-nome"></span></label><label>Email<input id="f-email" type="email" autocomplete="email" required aria-describedby="e-email"><span class="fe" id="e-email"></span></label></div>
+      <div class="row2"><label>Telefono (facoltativo)<input id="f-tel" type="tel" autocomplete="tel"></label><label>Provincia<select id="f-prov"><option value="">Seleziona</option>${arr(md.province).map(p=>`<option>${e(p)}</option>`).join("")}</select></label></div>
+      <label>Messaggio<textarea id="f-msg" required maxlength="2000" aria-describedby="e-msg"></textarea><span class="fe" id="e-msg"></span></label><div class="cnt2" id="f-cnt" aria-live="polite">0 / 2000</div>
+      <label class="chk"><input id="f-priv" type="checkbox" required><span>${e(md.consenso)}${on(ad)?` <a href="#privacy">Leggi l'informativa</a>`:""}</span></label><span class="fe" id="e-priv"></span>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><button class="btn r" type="submit">Prepara il messaggio</button><span class="draft" id="f-draft"></span></div>
+     </form></div></div></div>`:"")+
+    `</div></section>`:"",
+   sedi:()=>on(sd)?`<section id="sedi" class="alt"><div class="wrap two"><div><h2>${e(sd.titolo)}</h2><div style="display:grid;gap:14px">${arr(sd.voci).map((s,i)=>`<div class="card sede rv"><h3 style="margin:0">${e(s.titolo)}</h3><p class="mut" style="margin:0">${e(s.indirizzo)}</p>${s.orari?`<p style="margin:0"><b>Orari:</b> ${e(s.orari)}</p>`:""}${s.testo?`<p class="mut" style="margin:0">${e(s.testo)}</p>`:""}${s.indirizzo?`<div class="acts2">${sd.mostra_mappa!==false?`<button class="btn s r" type="button" data-map="${i}">Mostra la mappa</button>`:""}<a class="btn s g" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(s.indirizzo)}" target="_blank" rel="noopener">Indicazioni</a><button class="btn s g" type="button" data-copy="${e(s.indirizzo)}">Copia indirizzo</button></div><div id="map${i}"></div>${sd.mostra_mappa!==false&&sd.testo_mappa?`<p class="draft" style="margin:0">${e(sd.testo_mappa)}</p>`:""}`:""}</div>`).join("")}</div></div><div>${sd.titolo_nota?`<h3 style="margin-top:8px">${e(sd.titolo_nota)}</h3>`:""}${P(sd.nota).replace(/<p>/g,'<p class="mut">')}</div></div></section>`:"",
+   adesione:()=>{if(!on(ad))return"";const imp=arr(ad.impegni),chk=ad.conferma_impegni!==false&&imp.length;
+    return `<section id="adesione"><div class="wrap two"><div><h2>${e(ad.titolo)}</h2>${L(ad.testo)}${chk?`<div class="steps2" id="pledge">${imp.map((p,i)=>`<label><input type="checkbox" data-pl="${i}"><span>${e(p)}</span></label>`).join("")}</div>`:`<ol class="pledge">${imp.map(p=>`<li><span>${e(p)}</span></li>`).join("")}</ol>`}</div><div><div class="adcard">${chk?`<div class="pgr"><span id="plN">0 / ${imp.length}</span><div class="bar"><i id="plBar" style="width:0"></i></div></div><p class="mut" id="plMsg" style="font-size:15px">Spunta tutti gli impegni per continuare.</p>`:""}<h3>${e(ad.titolo_modalita)}</h3>${P(ad.testo_modalita).replace(/<p>/g,'<p class="mut">')}${ad.pulsante?`<p>${ext(ad.link_pulsante,e(ad.pulsante),`class="btn r" id="plGo"${chk?' aria-disabled="true" tabindex="-1"':""}`)}</p>`:""}${on(md)?`<p><a class="more" href="#form-box">Oppure scrivici per informazioni</a></p>`:""}<h3 id="privacy" style="margin-top:28px">${e(ad.titolo_privacy)}</h3>${P(ad.privacy).replace(/<p>/g,'<p class="mut">')}</div></div></div></section>`}
+  };
+  const ordK=[...arr(C.ordine_contatti).filter(k=>CC[k]),...Object.keys(CC).filter(k=>!arr(C.ordine_contatti).includes(k))];
   $("#p-contatti").innerHTML=
-  `<div class="band"><div class="wrap"><h1>${e(ki.titolo)}</h1>${P(ki.testo)}</div></div>`+
-  ((on(rc)||on(md))?`<section><div class="wrap ct">`+
-   (on(rc)?`<div><h2>${e(rc.titolo)}</h2><ul class="rec">${arr(rc.voci).map(r=>`<li><b>${e(r.etichetta)}</b>${val(r)}</li>`).join("")}</ul>${arr(rc.social).length?`<h3>${e(rc.titolo_social)}</h3><div class="soc">${rc.social.map(s=>ext(s.link,e(s.nome))||`<span>${e(s.nome)}</span>`).join("")}</div>`:""}</div>`:"<div></div>")+
-   (on(md)?`<div class="card" id="form-box"><h2 style="font-size:28px">${e(md.titolo)}</h2><form id="form" novalidate><div class="row2"><label>Nome e cognome<input id="f-nome" autocomplete="name" required></label><label>Email<input id="f-email" type="email" autocomplete="email" required></label></div><div class="row2"><label>Telefono (facoltativo)<input id="f-tel" type="tel" autocomplete="tel"></label><label>Provincia<select id="f-prov"><option value="">Seleziona</option>${arr(md.province).map(p=>`<option>${e(p)}</option>`).join("")}</select></label></div><label>Motivo del contatto<select id="f-motivo">${arr(md.motivi).map(m=>`<option>${e(m)}</option>`).join("")}</select></label><label>Messaggio<textarea id="f-msg" required></textarea></label><label class="chk"><input id="f-priv" type="checkbox" required><span>${e(md.consenso)}</span></label><p class="err" id="ferr" role="alert"></p><button class="btn r" type="submit" style="justify-self:start">Prepara il messaggio</button></form><div id="esito" role="status" aria-live="polite"></div></div>`:"")+
-  `</div></section>`:"")+
-  (on(sd)?`<section class="alt"><div class="wrap two"><div><h2>${e(sd.titolo)}</h2><div style="display:grid;gap:14px">${arr(sd.voci).map(s=>`<div class="card"><h3>${e(s.titolo)}</h3><p class="mut" style="margin:2px 0">${e(s.indirizzo)}</p><p class="mut" style="margin:2px 0">${e(s.testo)}</p></div>`).join("")}</div></div><div>${sd.titolo_nota?`<h3 style="margin-top:8px">${e(sd.titolo_nota)}</h3>`:""}${P(sd.nota).replace(/<p>/g,'<p class="mut">')}</div></div></section>`:"")+
-  (on(ad)?`<section id="adesione"><div class="wrap two"><div><h2>${e(ad.titolo)}</h2>${L(ad.testo)}<ol class="pledge">${arr(ad.impegni).map(p=>`<li><span>${e(p)}</span></li>`).join("")}</ol></div><div><h3>${e(ad.titolo_modalita)}</h3>${P(ad.testo_modalita).replace(/<p>/g,'<p class="mut">')}${ad.pulsante?`<p>${ext(ad.link_pulsante,e(ad.pulsante),'class="btn r"')}</p>`:""}${on(md)?`<p><a class="more" href="#form-box">Oppure scrivici per informazioni</a></p>`:""}<h3 id="privacy" style="margin-top:28px">${e(ad.titolo_privacy)}</h3>${P(ad.privacy).replace(/<p>/g,'<p class="mut">')}</div></div></section>`:"")+
-  extra("contatti");
+  `<div class="cband"><div class="wrap"><div><h1>${e(ki.titolo)}</h1>${P(ki.testo)}<div class="qa">${on(md)?`<a href="#form-box">Scrivici</a>`:""}${on(sd)?`<a href="#sedi">Dove siamo</a>`:""}${on(ad)?`<a class="y" href="#adesione">${e(G.menu_aderisci||"Aderisci")}</a>`:""}</div></div><img src="${logo}" alt=""></div></div>`+
+  ordK.map(k=>CC[k]()).join("")+extra("contatti");
+  reveal("#p-contatti");
 
   $("#mAd").textContent=G.menu_aderisci||"Aderisci";$("#mAd").hidden=!on(ad);
   /* FOOTER */
@@ -417,7 +477,7 @@ document.addEventListener("click",async ev=>{
   if(b.dataset.shareNews!=null){const n=C.home.notizie.voci[b.dataset.shareNews];share(n.titolo,n.titolo,safe(n.link)||siteLink()+"#notizie")}
   else if(b.dataset.shareEv!=null){const x=C.home.eventi.voci[b.dataset.shareEv],d=evDate(x);share(x.titolo,`${x.titolo} · ${d?d.toLocaleDateString("it-IT",{day:"numeric",month:"long"}):""}${x.ora?" ore "+x.ora:""}${x.luogo?" · "+x.luogo:""}`,safe(x.link)||siteLink()+"#agenda")}
   else if(b.dataset.ics!=null)ics(C.home.eventi.voci[b.dataset.ics]);
-  else if(b.dataset.copy!=null){try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent="Link copiato ✓"}catch{b.textContent=b.dataset.copy}}
+  else if(b.dataset.copy!=null){const t=b.textContent;try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent="Copiato ✓";setTimeout(()=>b.textContent=t,2000)}catch{b.textContent=b.dataset.copy}}
   else if(b.id==="mShare")share(document.title,((C.home.condividi||{}).messaggio_condivisione||document.title),siteLink());
   else if(b.id==="sheetX")$("#sheet").classList.remove("open");
 });
@@ -482,28 +542,45 @@ function show(keep){
 menu.addEventListener("click",()=>{const o=nav.classList.toggle("open");menu.setAttribute("aria-expanded",o)});
 document.addEventListener("click",ev=>{
   const a=ev.target.closest('a[href^="#"]');if(!a)return;
-  if(a.getAttribute("href")==="#adesione"){const m=$("#f-motivo");if(m){const o=[...m.options].find(o=>/adesion/i.test(o.text));if(o)m.value=o.value}}
+  if(a.getAttribute("href")==="#adesione"){const o=[...document.querySelectorAll("[name=motivo]")].find(o=>/adesion/i.test(o.value));if(o)o.checked=true}
   if(location.hash===a.getAttribute("href")){ev.preventDefault();show()}
 });
 addEventListener("hashchange",()=>show());
 
 /* Modulo di contatto: prepara l'email */
 function bindForm(){
+  /* adesione: impegni da spuntare */
+  const pls=[...document.querySelectorAll("[data-pl]")],go=$("#plGo");
+  const upd=()=>{const n=pls.filter(x=>x.checked).length,all=n===pls.length;$("#plN").textContent=`${n} / ${pls.length}`;$("#plBar").style.width=(n/pls.length*100)+"%";$("#plMsg").textContent=all?"Grazie! Ora puoi compilare la richiesta di adesione.":"Spunta tutti gli impegni per continuare.";if(go){go.setAttribute("aria-disabled",!all);go.tabIndex=all?0:-1}};
+  if(pls.length){pls.forEach(x=>x.addEventListener("change",upd));upd()}
+  /* modulo di contatto */
   const f=$("#form");if(!f)return;
+  const F=id=>$("#"+id),KEY="mps-modulo";
+  const rules={"f-nome":v=>v?"":"Scrivi il tuo nome.","f-email":v=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)?"":"Controlla l'indirizzo email, ad esempio nome@esempio.it.","f-msg":v=>v.length>=5?"":"Scrivi il tuo messaggio."};
+  const check=id=>{const el=F(id),m=rules[id](el.value.trim());el.setAttribute("aria-invalid",!!m);F("e-"+id.slice(2)).textContent=m;return!m};
+  Object.keys(rules).forEach(id=>{F(id).addEventListener("blur",()=>{if(F(id).value)check(id)});F(id).addEventListener("input",()=>{if(F(id).getAttribute("aria-invalid")==="true")check(id)})});
+  const fields=["f-nome","f-email","f-tel","f-prov","f-msg"];
+  const cnt=()=>F("f-cnt").textContent=`${F("f-msg").value.length} / 2000`;
+  try{const d=JSON.parse(localStorage.getItem(KEY)||"null");if(d){fields.forEach(id=>{if(d[id])F(id).value=d[id]});if(d.motivo){const r=f.querySelector(`[name=motivo][value="${CSS.escape(d.motivo)}"]`);if(r)r.checked=true}F("f-draft").textContent="Bozza ripresa da questo dispositivo."}}catch{}
+  cnt();
+  f.addEventListener("input",()=>{cnt();try{const d={motivo:(f.querySelector("[name=motivo]:checked")||{}).value};fields.forEach(id=>d[id]=F(id).value);localStorage.setItem(KEY,JSON.stringify(d));F("f-draft").textContent="Bozza salvata su questo dispositivo."}catch{}});
   f.addEventListener("submit",ev=>{
     ev.preventDefault();
-    const v=id=>$("#"+id).value.trim(),err=$("#ferr");
-    if(!v("f-nome")||!v("f-msg")){err.textContent="Compila nome e messaggio.";return}
-    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v("f-email"))){err.textContent="Inserisci un indirizzo email valido.";return}
-    if(!$("#f-priv").checked){err.textContent="È necessario il consenso al trattamento dei dati.";return}
-    err.textContent="";
-    const to=(C.contatti.modulo||{}).email_destinatario||"",mot=$("#f-motivo").value;
+    const ok=Object.keys(rules).map(check).every(Boolean);const priv=F("f-priv").checked;F("e-priv").textContent=priv?"":"Per continuare serve il tuo consenso al trattamento dei dati.";
+    if(!ok||!priv){const bad=f.querySelector("[aria-invalid=true]")||F("f-priv");bad.focus();return}
+    const v=id=>F(id).value.trim(),to=(C.contatti.modulo||{}).email_destinatario||"",mot=(f.querySelector("[name=motivo]:checked")||{}).value||"Contatto";
     const body=`Nome: ${v("f-nome")}\nEmail: ${v("f-email")}\nTelefono: ${v("f-tel")||"-"}\nProvincia: ${v("f-prov")||"-"}\n\n${v("f-msg")}`;
     const href=`mailto:${to}?subject=${encodeURIComponent("[Sito M.P.S.] "+mot)}&body=${encodeURIComponent(body)}`;
-    const box=$("#esito");box.style.display="block";
-    box.innerHTML=`<p style="margin:0 0 10px"><b>Messaggio pronto.</b> Aprilo nel tuo programma di posta e invialo a <b>${e(to)}</b>.</p><a class="btn r" href="${e(href)}">Apri nella posta</a>`;
+    $("#fbody").innerHTML=`<div class="done"><div class="ok" aria-hidden="true">✓</div><h3 style="margin:0">Messaggio pronto</h3><p class="mut" style="margin:0">Aprilo nella tua app di posta e premi invia. Destinatario: <b>${e(to)}</b></p><div class="acts2" style="justify-content:center"><a class="btn r" href="${e(href)}">Apri nella posta</a><button class="btn g" type="button" data-copy="${e("A: "+to+"\nOggetto: [Sito M.P.S.] "+mot+"\n\n"+body)}">Copia il messaggio</button></div><button class="btn g s" type="button" id="fAgain">Scrivi un altro messaggio</button></div>`;
+    try{localStorage.removeItem(KEY)}catch{}
+    $("#fbody").querySelector("a").focus();
   });
 }
+document.addEventListener("click",ev=>{
+  const m=ev.target.closest("[data-map]");
+  if(m){const s=C.contatti.sedi.voci[m.dataset.map],box=$("#map"+m.dataset.map);box.innerHTML=`<iframe class="map" title="Mappa: ${e(s.titolo)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=${encodeURIComponent(s.indirizzo)}&output=embed"></iframe>`;m.remove();return}
+  if(ev.target.closest("#fAgain")){render();location.hash="form-box";return}
+});
 
 /* Anteprima dal pannello di amministrazione */
 addEventListener("message",ev=>{

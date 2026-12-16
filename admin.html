@@ -240,19 +240,19 @@ citazione:"Citazione",autore_citazione:"Autore della citazione",titolo_priorita:
 tappe:"Tappe della storia",persone:"Persone",ruolo:"Ruolo",descrizione:"Descrizione",blocchi:"Blocchi informativi",testo_link:"Testo del collegamento",pulsante:"Testo del pulsante",etichetta:"Etichetta",valore:"Valore",tipo:"Tipo",
 titolo_social:"Titolo dei canali social",social:"Canali social",email_destinatario:"Email che riceve i messaggi",motivi:"Motivi di contatto",province:"Province",consenso:"Testo del consenso privacy",indirizzo:"Indirizzo",titolo_nota:"Titolo della nota",
 impegni:"Impegni della dichiarazione",titolo_modalita:"Titolo modalità di tesseramento",testo_modalita:"Testo modalità di tesseramento",link_pulsante:"Collegamento del pulsante",titolo_privacy:"Titolo informativa privacy",privacy:"Testo informativa privacy",
-copyright:"Testo del copyright",numeri:"Numeri in evidenza",prefisso:"Prima del numero (es. ~)",suffisso:"Dopo il numero (es. +)",obiettivo:"Obiettivo adesioni",attuali:"Aderenti attuali",traguardo:"Obiettivo da raggiungere (0 = barra nascosta)",eventi:"Agenda eventi",giorno:"Data",ora:"Ora",luogo:"Luogo",testo_vuoto:"Messaggio quando non ci sono eventi",condividi:"Unisciti e condividi",titolo_condividi:"Titolo del riquadro condividi",messaggio_condivisione:"Testo del messaggio condiviso",pagina:"Pagina in cui compare",ancora:"Identificativo per i link (es. eventi → #extra-eventi)",sfondo_colorato:"Sfondo colorato",immagine:"Immagine",testo_pulsante:"Testo del pulsante",ordine_home:"Ordine sezioni Home",ordine_chi:"Ordine sezioni Chi siamo",sezioni_aggiuntive:"Sezioni aggiuntive",footer:"Footer",home:"Home",chi_siamo:"Chi siamo",contatti:"Contatti"};
+copyright:"Testo del copyright",numeri:"Numeri in evidenza",prefisso:"Prima del numero (es. ~)",suffisso:"Dopo il numero (es. +)",obiettivo:"Obiettivo adesioni",attuali:"Aderenti attuali",traguardo:"Obiettivo da raggiungere (0 = barra nascosta)",eventi:"Agenda eventi",giorno:"Data",ora:"Ora",luogo:"Luogo",testo_vuoto:"Messaggio quando non ci sono eventi",condividi:"Unisciti e condividi",titolo_condividi:"Titolo del riquadro condividi",messaggio_condivisione:"Testo del messaggio condiviso",pagina:"Pagina in cui compare",ancora:"Identificativo per i link (es. eventi → #extra-eventi)",sfondo_colorato:"Sfondo colorato",immagine:"Immagine",testo_pulsante:"Testo del pulsante",ordine_home:"Ordine sezioni Home",ordine_chi:"Ordine sezioni Chi siamo",ordine_contatti:"Ordine sezioni Contatti",orari:"Orari (facoltativo)",mostra_mappa:"Mostra il pulsante «Mostra la mappa»",testo_mappa:"Nota sotto la mappa",conferma_impegni:"Chiedi di spuntare gli impegni prima di aderire",sezioni_aggiuntive:"Sezioni aggiuntive",footer:"Footer",home:"Home",chi_siamo:"Chi siamo",contatti:"Contatti"};
 const LONG=new Set(["risposta","testo","nota","descrizione","privacy","testo_modalita","consenso","citazione"]);
 const SELECT={stato:[["programma","In programma"],["in_corso","In corso"],["raggiunto","Raggiunto"]],tipo:[["testo","Testo semplice"],["telefono","Telefono"],["email","Email"],["link","Indirizzo web"]],pagina:[["home","Home"],["chi-siamo","Chi siamo"],["contatti","Contatti"]]};
 const SECTIONS=[
  ["Gestione","i-grid",[["@panoramica","Cruscotto"],["@aspetto","Logo e colori"],["generale","Nome e menu"]]],
  ["Home","i-home",[["@ordine","Ordine delle sezioni"],["home.apertura","Apertura"],["home.numeri","Numeri e obiettivo adesioni"],["home.eventi","Agenda eventi"],["home.presentazione","Presentazione e priorità"],["home.iniziative","Iniziative"],["home.notizie","Notizie e comunicati"],["home.documenti","Documenti"],["home.condividi","Unisciti e condividi"]]],
  ["Chi siamo","i-users",[["@ordine_chi","Ordine delle sezioni"],["chi_siamo.intestazione","Intestazione"],["chi_siamo.storia","Storia e origini"],["chi_siamo.organizzazione","Organizzazione"],["chi_siamo.principi","Principi e valori"],["chi_siamo.programma","Programma"],["chi_siamo.obiettivi","Obiettivi"],["chi_siamo.faq","Domande frequenti"],["chi_siamo.invito","Invito finale"]]],
- ["Contatti","i-mail",[["contatti.intestazione","Intestazione"],["contatti.recapiti","Recapiti e social"],["contatti.modulo","Modulo di contatto"],["contatti.sedi","Sedi"],["contatti.adesione","Adesione e privacy"]]],
+ ["Contatti","i-mail",[["@ordine_contatti","Ordine delle sezioni"],["contatti.intestazione","Intestazione"],["contatti.recapiti","Recapiti e social"],["contatti.modulo","Modulo di contatto"],["contatti.sedi","Sedi"],["contatti.adesione","Adesione e privacy"]]],
  ["Altro","i-more",[["sezioni_aggiuntive","Sezioni aggiuntive"],["footer","Footer"],["@cronologia","Cronologia versioni"],["@backup","Backup"],["@account","Account e scorciatoie"]]]
 ];
 const ANCHOR={"home.apertura":"home","home.numeri":"numeri","home.eventi":"agenda","home.presentazione":"home","home.iniziative":"iniziative","home.notizie":"notizie","home.documenti":"documenti","home.condividi":"unisciti","@ordine":"home","generale":"home","@aspetto":"home","@panoramica":"home",
  "chi_siamo.intestazione":"chi-siamo","@ordine_chi":"chi-siamo","chi_siamo.storia":"storia","chi_siamo.organizzazione":"organizzazione","chi_siamo.principi":"principi","chi_siamo.programma":"programma","chi_siamo.obiettivi":"obiettivi","chi_siamo.faq":"faq","chi_siamo.invito":"invito",
- "contatti.intestazione":"contatti","contatti.recapiti":"contatti","contatti.modulo":"form-box","contatti.sedi":"contatti","contatti.adesione":"adesione"};
+ "contatti.intestazione":"contatti","@ordine_contatti":"contatti","contatti.recapiti":"recapiti","contatti.modulo":"form-box","contatti.sedi":"sedi","contatti.adesione":"adesione"};
 const TPL={
  "home.presentazione.priorita":{titolo:"",testo:""},
  "home.numeri.voci":{prefisso:"",valore:"",suffisso:"",etichetta:""},
@@ -269,12 +269,13 @@ const TPL={
  "chi_siamo.obiettivi.voci":{titolo:"",etichetta:"",stato:"programma"},
  "contatti.recapiti.voci":{etichetta:"",valore:"",tipo:"testo"},
  "contatti.recapiti.social":{nome:"",link:""},
- "contatti.sedi.voci":{titolo:"",indirizzo:"",testo:""},
+ "contatti.sedi.voci":{titolo:"",indirizzo:"",orari:"",testo:""},
  "sezioni_aggiuntive":{visibile:true,pagina:"home",ancora:"",titolo:"Nuova sezione",testo:"",immagine:"",testo_pulsante:"",link_pulsante:"",sfondo_colorato:false}
 };
 const PREPEND=new Set(["home.notizie.voci","home.eventi.voci"]);
 const ADD_LBL={"chi_siamo.faq.voci":"Aggiungi domanda","chi_siamo.intestazione.fatti":"Aggiungi fatto chiave","home.eventi.voci":"Aggiungi evento","home.numeri.voci":"Aggiungi numero","home.notizie.voci":"Aggiungi notizia in cima","home.iniziative.voci":"Aggiungi iniziativa","home.documenti.voci":"Aggiungi documento","sezioni_aggiuntive":"Aggiungi nuova sezione","chi_siamo.organizzazione.persone":"Aggiungi persona"};
 const ORD={ordine_home:[{apertura:"Apertura",numeri:"Numeri e obiettivo adesioni",eventi:"Agenda eventi",presentazione:"Presentazione e priorità",iniziative:"Iniziative",notizie:"Notizie e comunicati",documenti:"Documenti",condividi:"Unisciti e condividi"},"home","Home"],
+ ordine_contatti:[{recapiti:"Recapiti, social e modulo",sedi:"Sedi",adesione:"Adesione e privacy"},"contatti","Contatti"],
  ordine_chi:[{storia:"Storia e origini",organizzazione:"Organizzazione",principi:"Principi e valori",programma:"Programma",obiettivi:"Obiettivi",faq:"Domande frequenti",invito:"Invito finale"},"chi_siamo","Chi siamo"]};
 
 /* ================= stato e utilità ================= */
@@ -379,7 +380,7 @@ $("#demo").addEventListener("click",()=>{demo=true;start()});
 
 /* ================= barra laterale e ricerca ================= */
 function vis(p){const v=get(data,p);return isObj(v)&&"visibile"in v?v.visibile!==false:null}
-function changedSecs(){const base=JSON.parse(saved||"{}"),s=new Set();for(const[,,it]of SECTIONS)for(const[q]of it)if(!q.startsWith("@")&&!eq(get(base,q),get(data,q)))s.add(q);if(!eq(base.ordine_home,data.ordine_home))s.add("@ordine");if(!eq(base.ordine_chi,data.ordine_chi))s.add("@ordine_chi");if(!eq(base.tema,data.tema))s.add("@aspetto");return s}
+function changedSecs(){const base=JSON.parse(saved||"{}"),s=new Set();for(const[,,it]of SECTIONS)for(const[q]of it)if(!q.startsWith("@")&&!eq(get(base,q),get(data,q)))s.add(q);if(!eq(base.ordine_home,data.ordine_home))s.add("@ordine");if(!eq(base.ordine_chi,data.ordine_chi))s.add("@ordine_chi");if(!eq(base.ordine_contatti,data.ordine_contatti))s.add("@ordine_contatti");if(!eq(base.tema,data.tema))s.add("@aspetto");return s}
 function buildSide(){
   const ch=changedSecs();
   $("#side").innerHTML=SECTIONS.map(([g,ic,items])=>`<h4>${ico(ic)}${e(g)}</h4>`+items.map(([p,t])=>`<button data-go="${p}"${p===cur?' class="on" aria-current="page"':""}>${e(t)}${ch.has(p)?'<span class="dot" title="Modificato"></span>':vis(p)===false?'<span class="off">nascosta</span>':""}</button>`).join("")).join("");
@@ -471,6 +472,7 @@ const special={
   </div>`},
  "@ordine":()=>ordPage("ordine_home"),
  "@ordine_chi":()=>ordPage("ordine_chi"),
+ "@ordine_contatti":()=>ordPage("ordine_contatti"),
  "@aspetto":()=>`<div class="f"><div class="grp"><h3>Logo</h3><div class="up"><img class="thumb" src="${e(previews[data.generale.logo]||data.generale.logo)}" alt="Logo attuale"><div style="display:grid;gap:8px"><button class="btn r" data-up="generale.logo" type="button">Carica un nuovo logo…</button><span class="hint">JPG o PNG, meglio quadrato. Aggiorna anche le icone del sito.</span></div></div></div><div class="grp"><h3>Colori</h3>${obj(data.tema,"tema")}<div><button class="btn s" type="button" data-reset-col="1">Ripristina rosso e giallo originali</button></div></div></div>`,
  "@cronologia":()=>{setTimeout(loadHist,0);return`<p class="hint">Ogni pubblicazione crea una versione. Puoi caricarne una precedente nell'editor, controllarla e ripubblicarla.</p><div class="hist" id="hist">${demo?'<p class="notice">Disponibile solo dopo l\'accesso.</p>':"Caricamento…"}</div>`},
  "@backup":()=>`<div class="f"><div class="grp"><h3>Scarica una copia</h3><p class="hint" style="margin:0">Conserva tutti i contenuti del sito in un file.</p><div class="up"><a class="btn s r" download="mps-contenuti-${new Date().toISOString().slice(0,10)}.json" href="data:application/json;charset=utf-8,${encodeURIComponent(JSON.stringify(data,null,2))}">Scarica il backup</a><button class="btn s" type="button" id="bkCopy">Copia come testo</button></div></div><div class="grp"><h3>Ripristina da una copia</h3><label>File di backup<input type="file" id="bkFile" accept=".json,application/json"></label><span class="hint">I contenuti caricati diventano modifiche da pubblicare: prima di pubblicare vedrai l'elenco di tutto ciò che cambia.</span></div></div>`,

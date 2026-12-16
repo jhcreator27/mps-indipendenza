@@ -535,7 +535,8 @@
         "Trapani",
         "Fuori dalla Sicilia"
       ],
-      "consenso": "Ho letto l'informativa sulla privacy e acconsento al trattamento dei miei dati per le sole finalità associative del movimento."
+      "consenso": "Ho letto l'informativa sulla privacy e acconsento al trattamento dei miei dati per le sole finalità associative del movimento.",
+      "testo": "Scegli il motivo e scrivi il messaggio: lo prepariamo nella tua app di posta, pronto da inviare."
     },
     "sedi": {
       "visibile": true,
@@ -544,11 +545,14 @@
         {
           "titolo": "Palermo · sede principale",
           "indirizzo": "Via Giuseppe Crispi, 49 · 90100 Palermo",
-          "testo": "Sede del movimento, dello sportello legale e delle attività sportive e ricreative."
+          "testo": "Sede del movimento, dello sportello legale e delle attività sportive e ricreative.",
+          "orari": ""
         }
       ],
       "titolo_nota": "Centri di Ascolto nelle province",
-      "nota": "Il movimento intende aprire al più presto Centri di Ascolto in tutte le altre province siciliane, gestiti da avvocati del territorio, come primo punto di contatto per orientamento e consulenza. Fino alla loro apertura il riferimento è la sede di Palermo."
+      "nota": "Il movimento intende aprire al più presto Centri di Ascolto in tutte le altre province siciliane, gestiti da avvocati del territorio, come primo punto di contatto per orientamento e consulenza. Fino alla loro apertura il riferimento è la sede di Palermo.",
+      "mostra_mappa": true,
+      "testo_mappa": "La mappa viene caricata da Google Maps solo quando la apri."
     },
     "adesione": {
       "visibile": true,
@@ -567,9 +571,15 @@
       "pulsante": "Compila la richiesta di adesione",
       "link_pulsante": "https://mpsindipendente.blogspot.com/p/dati.html",
       "titolo_privacy": "Informativa sulla privacy",
-      "privacy": "I dati personali sono trattati nel rispetto della normativa vigente, esclusivamente per le finalità associative del movimento, e non sono comunicati a soggetti terzi."
+      "privacy": "I dati personali sono trattati nel rispetto della normativa vigente, esclusivamente per le finalità associative del movimento, e non sono comunicati a soggetti terzi.",
+      "conferma_impegni": true
     }
   },
+  "ordine_contatti": [
+    "recapiti",
+    "sedi",
+    "adesione"
+  ],
   "sezioni_aggiuntive": [],
   "footer": {
     "testo": "Nato dal basso a Palermo, apartitico e indipendente. Per una Sicilia più giusta, libera e solidale.",

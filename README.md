@@ -21,7 +21,8 @@ Dal pannello si può:
 - mostrare o nascondere qualsiasi sezione;
 - aggiungere, riordinare, duplicare ed eliminare notizie, documenti, iniziative, recapiti, sedi, persone e impegni;
 - gestire l'agenda eventi (con conto alla rovescia e «Aggiungi al calendario»), i numeri in evidenza e l'obiettivo adesioni;
-- cambiare l'ordine delle sezioni della Home e di Chi siamo;
+- cambiare l'ordine delle sezioni di Home, Chi siamo e Contatti;
+- gestire sedi con orari e mappa, e la conferma degli impegni prima dell'adesione;
 - gestire domande frequenti, stato degli obiettivi, foto delle persone e immagine dell'organigramma;
 - creare nuove sezioni (campagne, raccolte firme…) su qualsiasi pagina;
 - cambiare logo e colori;
