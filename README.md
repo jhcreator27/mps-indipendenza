@@ -2,10 +2,11 @@
 
 Sito ufficiale del **M.P.S. – Movimento del Popolo Siciliano per l'Indipendenza**.
 
-Sito statico in una sola pagina (HTML, CSS e JavaScript, senza dipendenze), responsive per computer, tablet e smartphone, con tre sezioni navigabili:
+Sito statico in una sola pagina (HTML, CSS e JavaScript, senza dipendenze), responsive per computer, tablet e smartphone, con tre sezioni navigabili (più la pagina Notizie):
 
 - **Home** – presentazione, priorità, iniziative sul territorio, notizie e comunicati, documenti
 - **Chi siamo** – storia, organizzazione, principi e valori, Piano di Rinascita, obiettivi
+- **Notizie** – archivio di notizie e comunicati con ricerca, filtri per categoria, notizia in evidenza e una pagina per ogni articolo
 - **Contatti** – recapiti, social, modulo di contatto, sedi, adesione e privacy
 
 ## Aggiornare i contenuti

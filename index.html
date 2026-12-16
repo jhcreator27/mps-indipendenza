@@ -285,6 +285,36 @@ input[aria-invalid=true],textarea[aria-invalid=true]{border-color:var(--red2)}
 .adcard{background:var(--soft);border-radius:20px;padding:clamp(20px,3vw,28px);position:sticky;top:90px}
 @media(max-width:760px){.adcard{position:static}}
 .btn[aria-disabled=true]{opacity:.45;pointer-events:none}
+/* pagina notizie */
+.nband .search{max-width:560px;margin-top:22px}.nband .search input{min-height:54px;font-size:17px;border:0}
+.feat{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 18px 44px #3a0a0a14;margin-bottom:34px}
+.feat .ph{background:linear-gradient(135deg,var(--red),var(--red2));min-height:260px;display:grid;place-items:center;position:relative;overflow:hidden}
+.feat .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.feat .ph b{font:800 clamp(40px,6vw,80px) "Roboto Slab",serif;color:var(--yel);opacity:.9;padding:20px;text-align:center;line-height:1}
+.feat .tx{padding:clamp(22px,3vw,36px);display:flex;flex-direction:column;gap:10px}
+.feat h2{font-size:clamp(26px,3vw,36px);margin:0}.feat h2 a{color:inherit;text-decoration:none}.feat h2 a:hover{text-decoration:underline}
+@media(max-width:760px){.feat{grid-template-columns:1fr}.feat .ph{min-height:160px}}
+.lbl2{font-size:13px;font-weight:800;color:var(--red2)}
+.tbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:18px}
+.tbar .chips{margin:0;flex:1 1 400px}
+.tbar select{width:auto;min-height:42px;border-radius:999px;padding:0 14px}
+.chips button small{font-weight:600;opacity:.75;margin-left:4px}
+.news h3 a{color:inherit;text-decoration:none}.news h3 a:hover{text-decoration:underline;text-decoration-color:var(--yel);text-decoration-thickness:3px}
+.news .thumb{margin:-24px -24px 14px;height:160px;object-fit:cover;width:calc(100% + 48px);border-radius:14px 14px 0 0}
+.art{max-width:760px;margin:auto}
+.crumbs{display:flex;flex-wrap:wrap;gap:6px;font-size:15px;color:var(--mut);margin-bottom:18px}.crumbs a{color:var(--red2);font-weight:700}
+.art h1{font-size:clamp(32px,4.6vw,52px);margin:10px 0 12px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;color:var(--mut);font-size:15px}
+.art .hero-img{width:100%;border-radius:18px;margin:22px 0 8px;max-height:460px;object-fit:cover}
+.art .body{font-size:19px;line-height:1.7;margin-top:22px}.art .body p{margin:0 0 1.1em}
+.art .body p:first-child::first-letter{float:left;font:800 64px/.8 "Roboto Slab",serif;color:var(--red);margin:8px 10px 0 0}
+.art .sharebox{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0;margin:28px 0;display:grid;gap:10px}
+.art .sharebox .sharerow a,.art .sharebox .sharerow button{background:var(--soft);color:var(--ink)}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pn a{display:block;border:1px solid var(--line);border-radius:14px;padding:14px 16px;text-decoration:none;color:var(--ink);background:var(--card)}
+.pn a small{display:block;color:var(--mut);font-weight:700}.pn a:last-child{text-align:right}
+.pn a:hover{border-color:var(--red)}
+@media(max-width:600px){.pn{grid-template-columns:1fr}.pn a:last-child{text-align:left}}
 /* footer */
 footer.site{background:#140708;color:#f3e7dc;padding-block:48px 24px;border-top:8px solid var(--yel)}
 footer.site .cols{display:grid;gap:28px;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr))}
@@ -307,6 +337,7 @@ footer.site .legal{margin-top:32px;padding-top:16px;border-top:1px solid #ffffff
  <div id="loading">Caricamento…</div>
  <div class="page" id="p-home" hidden></div>
  <div class="page" id="p-chi-siamo" hidden></div>
+ <div class="page" id="p-notizie" hidden></div>
  <div class="page" id="p-contatti" hidden></div>
 </main>
 <footer class="site" id="footer"></footer>
@@ -341,20 +372,20 @@ function render(){
   const logo=e(safe(G.logo)||"assets/logo.jpg");
   $("#logoTop").src=safe(G.logo)||"assets/logo.jpg";
   $("#bNome").textContent=G.nome||"";$("#bSub").textContent=G.sottotitolo||"";
-  $("#navList").innerHTML=`<li><a href="#home" data-p="home">${e(G.menu_home||"Home")}</a></li><li><a href="#chi-siamo" data-p="chi-siamo">${e(G.menu_chi||"Chi siamo")}</a></li><li><a href="#contatti" data-p="contatti">${e(G.menu_contatti||"Contatti")}</a></li>${G.menu_aderisci?`<li><a href="#adesione" class="btn y">${e(G.menu_aderisci)}</a></li>`:""}`;
+  $("#navList").innerHTML=`<li><a href="#home" data-p="home">${e(G.menu_home||"Home")}</a></li><li><a href="#chi-siamo" data-p="chi-siamo">${e(G.menu_chi||"Chi siamo")}</a></li>${on(C.notizie_pagina)?`<li><a href="#notizie" data-p="notizie">${e(G.menu_notizie||"Notizie")}</a></li>`:""}<li><a href="#contatti" data-p="contatti">${e(G.menu_contatti||"Contatti")}</a></li>${G.menu_aderisci?`<li><a href="#adesione" class="btn y">${e(G.menu_aderisci)}</a></li>`:""}`;
 
   /* HOME */
   const H=C.home||{},soc=arr(C.contatti&&C.contatti.recapiti&&C.contatti.recapiti.social);
   const MESI=d=>d.toLocaleDateString("it-IT",{month:"short"}).replace(".","");
-  const quick=[["numeri","I numeri"],["agenda","Agenda"],["iniziative","Iniziative"],["notizie","Notizie"],["programma","Il Piano"],["unisciti","Unisciti"]];
+  const quick=[["numeri","I numeri"],["agenda","Agenda"],["iniziative","Iniziative"],["ultime-notizie","Notizie"],["programma","Il Piano"],["unisciti","Unisciti"]];
   const HS={
-   apertura:a=>`<div class="hero"><div class="wrap"><div><span class="kick"><i></i>${e(G.nome||"")}</span><h1>${e(a.titolo)}</h1>${P(a.testo)}<div class="acts">${a.pulsante_1?`<a class="btn y" href="#adesione">${e(a.pulsante_1)}</a>`:""}${a.pulsante_2?`<a class="btn o" href="#programma">${e(a.pulsante_2)}</a>`:""}</div><div class="quick" role="navigation" aria-label="Accesso rapido">${quick.filter(([k])=>k==="programma"?on(C.chi_siamo&&C.chi_siamo.programma):on(H[{agenda:"eventi",unisciti:"condividi"}[k]||k])).map(([k,t])=>`<a href="#${k}">${t}</a>`).join("")}</div></div><figure><img alt="Logo del movimento" src="${logo}"></figure></div></div>`,
+   apertura:a=>`<div class="hero"><div class="wrap"><div><span class="kick"><i></i>${e(G.nome||"")}</span><h1>${e(a.titolo)}</h1>${P(a.testo)}<div class="acts">${a.pulsante_1?`<a class="btn y" href="#adesione">${e(a.pulsante_1)}</a>`:""}${a.pulsante_2?`<a class="btn o" href="#programma">${e(a.pulsante_2)}</a>`:""}</div><div class="quick" role="navigation" aria-label="Accesso rapido">${quick.filter(([k])=>k==="programma"?on(C.chi_siamo&&C.chi_siamo.programma):on(H[{agenda:"eventi",unisciti:"condividi","ultime-notizie":"notizie"}[k]||k])).map(([k,t])=>`<a href="#${k}">${t}</a>`).join("")}</div></div><figure><img alt="Logo del movimento" src="${logo}"></figure></div></div>`,
    numeri:n=>{const o=n.obiettivo,tg=Number(o&&o.traguardo)||0,at=Number(o&&o.attuali)||0;return `<section id="numeri" class="statsec"><div class="wrap">${n.titolo?`<h2 class="sr">${e(n.titolo)}</h2>`:""}${arr(n.voci).length?`<div class="statgrid">${n.voci.map(v=>`<div class="stat rv"><b>${e(v.prefisso)}<span class="cnt" data-to="${e(parseFloat(String(v.valore).replace(",","."))||0)}">${e(v.valore)}</span>${e(v.suffisso)}</b><span>${e(v.etichetta)}</span></div>`).join("")}</div>`:""}${on(o)&&tg>0?`<div class="goal rv"><div><h3>${e(o.titolo)}</h3><p>${e(o.testo)}</p></div><div class="num">${at.toLocaleString("it-IT")} / ${tg.toLocaleString("it-IT")}</div><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${tg}" aria-valuenow="${at}" aria-label="${e(o.titolo)}"><i data-w="${Math.min(100,at/tg*100).toFixed(1)}"></i></div></div>`:""}</div></section>`},
    eventi:v=>{const now=new Date();const evs=arr(v.voci).map((x,i)=>({...x,i,d:evDate(x)})).filter(x=>x.d&&x.d.getTime()+3*3600e3>=now.getTime()).sort((a,b)=>a.d-b.d);const nx=evs[0];
      return `<section id="agenda" class="alt"><div class="wrap"><div class="head"><div><h2 style="margin:0 0 6px">${e(v.titolo)}</h2>${v.testo?`<p class="mut" style="margin:0">${e(v.testo)}</p>`:""}</div></div>${nx?`<article class="next rv"><div class="cal"><small>${e(nx.d.toLocaleDateString("it-IT",{weekday:"long"}))}</small><b>${nx.d.getDate()}</b><span>${e(MESI(nx.d))} ${nx.d.getFullYear()}</span></div><div style="position:relative;z-index:1"><span class="lbl">Prossimo appuntamento</span><h3>${e(nx.titolo)}</h3><p>${e([nx.ora&&"Ore "+nx.ora,nx.luogo].filter(Boolean).join(" · "))}</p>${nx.descrizione?`<p style="margin-top:6px">${e(nx.descrizione)}</p>`:""}<div class="cd" id="cd" data-t="${nx.d.getTime()}" aria-live="off"></div><div class="acts2"><button class="btn y s" data-ics="${nx.i}">Aggiungi al calendario</button>${ext(nx.link,"Dettagli",'class="btn s w"')}<button class="btn s o" data-share-ev="${nx.i}">Condividi</button></div></div></article>${evs.length>1?`<div class="evl">${evs.slice(1).map(x=>`<article class="rv"><div class="cal"><small>${e(x.d.toLocaleDateString("it-IT",{weekday:"short"}).replace(".",""))}</small><b>${x.d.getDate()}</b><span>${e(MESI(x.d))}</span></div><div><h3>${e(x.titolo)}</h3><p>${e([x.ora&&"Ore "+x.ora,x.luogo].filter(Boolean).join(" · "))}</p></div><div class="acts2"><button class="btn s g" data-ics="${x.i}">Calendario</button><button class="icon" data-share-ev="${x.i}" aria-label="Condividi ${e(x.titolo)}">↗</button></div></article>`).join("")}</div>`:""}`:`<div class="empty"><p style="margin:0 0 14px">${e(v.testo_vuoto)}</p><div class="soc" style="justify-content:center">${soc.map(s=>ext(s.link,e(s.nome))).join("")}</div></div>`}</div></section>`},
    presentazione:pr=>`<section><div class="wrap mis"><div class="rv"><h2>${e(pr.titolo)}</h2>${L(pr.testo)}${pr.citazione?`<blockquote>«${e(pr.citazione)}»${pr.autore_citazione?`<cite>${e(pr.autore_citazione)}</cite>`:""}</blockquote>`:""}</div><div><h3 style="margin-bottom:16px">${e(pr.titolo_priorita)}</h3><div class="vals">${arr(pr.priorita).map(x=>`<div class="rv"><b>${e(x.titolo)}</b><p>${e(x.testo)}</p></div>`).join("")}</div></div></div></section>`,
    iniziative:iz=>`<section id="iniziative" class="alt"><div class="wrap"><div class="head"><h2 style="margin:0">${e(iz.titolo)}</h2></div><div class="serv">${arr(iz.voci).map(x=>`<div class="card rv"><h3>${e(x.titolo)}</h3>${P(x.testo)}${arr(x.etichette).length?`<div class="pills">${x.etichette.map(t=>`<span>${e(t)}</span>`).join("")}</div>`:""}${x.nota?P(x.nota):""}</div>`).join("")}</div></div></section>`,
-   notizie:nw=>{const cats=[...new Set(arr(nw.voci).map(n=>n.categoria).filter(Boolean))];return `<section id="notizie"><div class="wrap"><div class="nt"><h2 style="margin:0;flex:1 1 300px">${e(nw.titolo)}</h2><label class="search"><span class="sr">Cerca tra le notizie</span><input id="nq" type="search" placeholder="Cerca tra notizie e comunicati" autocomplete="off"></label></div>${cats.length>1?`<div class="chips" role="group" aria-label="Filtra per categoria"><button aria-pressed="true" data-cat="">Tutte</button>${cats.map(c=>`<button aria-pressed="false" data-cat="${e(c)}">${e(c)}</button>`).join("")}</div>`:""}<p class="count" id="ncount" aria-live="polite"></p><div class="grid news" id="ngrid"></div><div class="morewrap"><button class="btn g" id="nmore" hidden>Mostra altre notizie</button></div></div></section>`},
+   notizie:nw=>{const cats=[...new Set(arr(nw.voci).map(n=>n.categoria).filter(Boolean))];return `<section id="ultime-notizie"><div class="wrap"><div class="nt"><div style="flex:1 1 300px"><h2 style="margin:0">${e(nw.titolo)}</h2>${on(C.notizie_pagina)&&nw.testo_link?`<a class="more" href="#notizie">${e(nw.testo_link)} →</a>`:""}</div><label class="search"><span class="sr">Cerca tra le notizie</span><input id="nq" type="search" placeholder="Cerca tra notizie e comunicati" autocomplete="off"></label></div>${cats.length>1?`<div class="chips" role="group" aria-label="Filtra per categoria"><button aria-pressed="true" data-cat="">Tutte</button>${cats.map(c=>`<button aria-pressed="false" data-cat="${e(c)}">${e(c)}</button>`).join("")}</div>`:""}<p class="count" id="ncount" aria-live="polite"></p><div class="grid news" id="ngrid"></div><div class="morewrap"><button class="btn g" id="nmore" hidden>Mostra altre notizie</button></div></div></section>`},
    documenti:dc=>`<section id="documenti" class="alt"><div class="wrap"><h2>${e(dc.titolo)}</h2><p style="max-width:64ch;margin:0 0 26px">${e(dc.testo)}</p><div class="docs">${arr(dc.voci).map(d=>{const inner=`<b>${e(d.titolo)}</b><span>${e(d.testo)}</span>`;return ext(d.link,inner,'class="rv"')||`<div class="rv">${inner}</div>`}).join("")}</div></div></section>`,
    condividi:cv=>`<section id="unisciti" class="join"><div class="wrap"><div><h2>${e(cv.titolo)}</h2>${P(cv.testo)}${cv.pulsante?`<a class="btn y" href="#adesione" style="margin-top:8px">${e(cv.pulsante)}</a>`:""}</div><div class="joinbox">${soc.length?`<h3>${e(cv.titolo_social)}</h3><div class="sharerow">${soc.map(s=>ext(s.link,e(s.nome))||`<span class="btn s w">${e(s.nome)}</span>`).join("")}</div>`:""}<h3>${e(cv.titolo_condividi)}</h3><div class="sharerow" id="shareSiteRow"></div></div></div></section>`
   };
@@ -416,9 +447,13 @@ function render(){
   reveal("#p-contatti");
 
   $("#mAd").textContent=G.menu_aderisci||"Aderisci";$("#mAd").hidden=!on(ad);
+  /* NOTIZIE */
+  const NP=C.notizie_pagina||{};
+  $("#p-notizie").innerHTML=on(NP)?`<div class="cband nband"><div class="wrap"><div><h1>${e(NP.titolo)}</h1>${P(NP.testo)}<label class="search"><span class="sr">Cerca tra le notizie</span><input id="pq" type="search" placeholder="Cerca per parola, categoria o data" autocomplete="off" value="${e(pq)}"></label></div><img src="${logo}" alt=""></div></div><section><div class="wrap" id="nlist"></div></section><section id="nart" hidden><div class="wrap"></div></section>`:"";
+  drawPage();
   /* FOOTER */
   const F=C.footer||{};
-  $("#footer").innerHTML=`<div class="wrap"><div class="cols"><div><img alt="" src="${logo}"><p style="max-width:44ch"><b>${e(G.titolo_pagina)}</b><br>${e(F.testo)}</p></div><div><h3>Navigazione</h3><ul><li><a href="#home">${e(G.menu_home)}</a></li><li><a href="#chi-siamo">${e(G.menu_chi)}</a></li><li><a href="#contatti">${e(G.menu_contatti)}</a></li>${on(ad)?`<li><a href="#adesione">${e(G.menu_aderisci||"Aderisci")}</a></li><li><a href="#privacy">Privacy</a></li>`:""}</ul></div><div><h3>Recapiti</h3><ul>${arr(rc&&rc.voci).slice(0,3).map(r=>`<li>${val(r)}</li>`).join("")}</ul></div></div><div class="legal"><span>© ${new Date().getFullYear()} ${e(F.copyright)}</span><span>${e(F.indirizzo)}</span></div></div>`;
+  $("#footer").innerHTML=`<div class="wrap"><div class="cols"><div><img alt="" src="${logo}"><p style="max-width:44ch"><b>${e(G.titolo_pagina)}</b><br>${e(F.testo)}</p></div><div><h3>Navigazione</h3><ul><li><a href="#home">${e(G.menu_home)}</a></li><li><a href="#chi-siamo">${e(G.menu_chi)}</a></li>${on(NP)?`<li><a href="#notizie">${e(G.menu_notizie||"Notizie")}</a></li>`:""}<li><a href="#contatti">${e(G.menu_contatti)}</a></li>${on(ad)?`<li><a href="#adesione">${e(G.menu_aderisci||"Aderisci")}</a></li><li><a href="#privacy">Privacy</a></li>`:""}</ul></div><div><h3>Recapiti</h3><ul>${arr(rc&&rc.voci).slice(0,3).map(r=>`<li>${val(r)}</li>`).join("")}</ul></div></div><div class="legal"><span>© ${new Date().getFullYear()} ${e(F.copyright)}</span><span>${e(F.indirizzo)}</span></div></div>`;
 
   bindForm();
   $("#loading").hidden=true;
@@ -452,7 +487,7 @@ function initHome(){
 function drawNews(){
   const g=$("#ngrid");if(!g)return;const all=arr(C.home.notizie.voci).map((n,i)=>({...n,i}));
   const list=all.filter(n=>(!newsCat||n.categoria===newsCat)&&(!newsQ||[n.titolo,n.testo,n.categoria,n.data].join(" ").toLowerCase().includes(newsQ)));
-  g.innerHTML=list.slice(0,newsN).map(n=>`<article class="card"><div>${n.categoria?`<span class="tag">${e(n.categoria)}</span>`:""}<time>${e(n.data)}</time></div><h3>${e(n.titolo)}</h3>${P(n.testo)}<div class="foot">${ext(n.link,"Leggi tutto",'class="more"')||"<span></span>"}<button class="icon" data-share-news="${n.i}" aria-label="Condividi: ${e(n.titolo)}">↗</button></div></article>`).join("")||`<div class="empty" style="grid-column:1/-1">Nessuna notizia trovata. Prova con un'altra parola o categoria.</div>`;
+  const sl=slugs();g.innerHTML=list.slice(0,newsN).map(n=>newsCard(n,sl[n.i],n.i)).join("")||`<div class="empty" style="grid-column:1/-1">Nessuna notizia trovata. Prova con un'altra parola o categoria.</div>`;
   const c=$("#ncount");if(c)c.textContent=(newsQ||newsCat)?`${list.length} ${list.length===1?"risultato":"risultati"}`:"";
   const mo=$("#nmore");if(mo)mo.hidden=list.length<=newsN;
 }
@@ -474,7 +509,7 @@ function ics(x){
 }
 document.addEventListener("click",async ev=>{
   const b=ev.target.closest("[data-share-news],[data-share-ev],[data-ics],[data-copy],#mShare,#sheetX");if(!b||!C)return;
-  if(b.dataset.shareNews!=null){const n=C.home.notizie.voci[b.dataset.shareNews];share(n.titolo,n.titolo,safe(n.link)||siteLink()+"#notizie")}
+  if(b.dataset.shareNews!=null){const n=C.home.notizie.voci[b.dataset.shareNews];share(n.titolo,n.titolo,pageOn()?siteLink()+"#n-"+slugs()[b.dataset.shareNews]:safe(n.link)||siteLink()+"#ultime-notizie")}
   else if(b.dataset.shareEv!=null){const x=C.home.eventi.voci[b.dataset.shareEv],d=evDate(x);share(x.titolo,`${x.titolo} · ${d?d.toLocaleDateString("it-IT",{day:"numeric",month:"long"}):""}${x.ora?" ore "+x.ora:""}${x.luogo?" · "+x.luogo:""}`,safe(x.link)||siteLink()+"#agenda")}
   else if(b.dataset.ics!=null)ics(C.home.eventi.voci[b.dataset.ics]);
   else if(b.dataset.copy!=null){const t=b.textContent;try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent="Copiato ✓";setTimeout(()=>b.textContent=t,2000)}catch{b.textContent=b.dataset.copy}}
@@ -528,14 +563,73 @@ addEventListener("resize",()=>{if(C&&$("#ppanel"))showPt(ptIdx,false)});
 const progEl=$("#prog");
 addEventListener("scroll",()=>{const pg=$("#p-chi-siamo");if(!pg||pg.hidden){progEl.style.width=0;return}const h=document.documentElement.scrollHeight-innerHeight;progEl.style.width=(h>0?scrollY/h*100:0)+"%"},{passive:true});
 
+/* ---------- pagina Notizie ---------- */
+let pq="",pcat="",psort="new",pn=0;
+function slugs(){const seen={};return arr(C.home&&C.home.notizie&&C.home.notizie.voci).map(n=>{let s=String(n.titolo||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,60)||"notizia";const b=s;let k=2;while(seen[s])s=b+"-"+k++;seen[s]=1;return s})}
+const pageOn=()=>on(C.notizie_pagina);
+const newsHref=(n,sl)=>pageOn()?"#n-"+sl:safe(n.link);
+function newsCard(n,sl,i){
+  const h=newsHref(n,sl),t=e(n.titolo);
+  return `<article class="card">${safe(n.immagine)?`<img class="thumb" src="${e(safe(n.immagine))}" alt="" loading="lazy">`:""}<div>${n.categoria?`<span class="tag">${e(n.categoria)}</span>`:""}<time>${e(n.data)}</time></div><h3>${h?`<a href="${e(h)}"${/^https?:/.test(h)?' target="_blank" rel="noopener"':""}>${t}</a>`:t}</h3>${P(n.testo)}<div class="foot">${h?`<a class="more" href="${e(h)}"${/^https?:/.test(h)?' target="_blank" rel="noopener"':""}>Leggi tutto</a>`:"<span></span>"}<button class="icon" data-share-news="${i}" aria-label="Condividi: ${t}">↗</button></div></article>`;
+}
+function drawPage(){
+  const box=$("#nlist");if(!box)return;const NP=C.notizie_pagina||{},per=Number(NP.per_pagina)||9,sl=slugs();
+  if(!pn)pn=per;
+  const all=arr(C.home.notizie.voci).map((n,i)=>({n,i,sl:sl[i]}));
+  const cats={};all.forEach(({n})=>{if(n.categoria)cats[n.categoria]=(cats[n.categoria]||0)+1});
+  const filt=!!(pq||pcat);
+  let list=all.filter(({n})=>(!pcat||n.categoria===pcat)&&(!pq||[n.titolo,n.testo,n.articolo,n.categoria,n.data].join(" ").toLowerCase().includes(pq)));
+  if(psort==="old")list=list.slice().reverse();
+  const feat=!filt&&psort==="new"?(all.find(x=>x.n.evidenza)||all[0]):null;
+  if(feat)list=list.filter(x=>x!==feat);
+  const fh=feat?(()=>{const{n,sl}=feat,h=newsHref(n,sl);return `<article class="feat rv"><div class="ph">${safe(n.immagine)?`<img src="${e(safe(n.immagine))}" alt="">`:`<b>${e(n.categoria||"M.P.S.")}</b>`}</div><div class="tx"><span class="lbl2">${n.evidenza?"In evidenza":"Ultima notizia"}</span><div class="meta">${n.categoria?`<span class="tag" style="background:var(--red);color:#fff;border-radius:6px;padding:2px 10px;font-weight:700;font-size:13px">${e(n.categoria)}</span>`:""}<span>${e(n.data)}</span></div><h2><a href="${e(h||"#notizie")}">${e(n.titolo)}</a></h2>${P(n.testo).replace(/<p>/g,'<p class="mut">')}<div class="acts2">${h?`<a class="btn r s" href="${e(h)}">Leggi tutto</a>`:""}<button class="btn g s" type="button" data-share-news="${feat.i}">Condividi</button></div></div></article>`})():"";
+  const cs=Object.keys(cats);
+  box.innerHTML=fh+`<div class="tbar">${cs.length>1?`<div class="chips" role="group" aria-label="Filtra per categoria"><button aria-pressed="${!pcat}" data-pcat="">Tutte<small>${all.length}</small></button>${cs.map(c=>`<button aria-pressed="${pcat===c}" data-pcat="${e(c)}">${e(c)}<small>${cats[c]}</small></button>`).join("")}</div>`:"<span></span>"}<label><span class="sr">Ordina</span><select id="psort"><option value="new"${psort==="new"?" selected":""}>Più recenti</option><option value="old"${psort==="old"?" selected":""}>Meno recenti</option></select></label></div>`+
+   `<p class="count" aria-live="polite">${filt?`${list.length} ${list.length===1?"risultato":"risultati"}${pq?` per «${e(pq)}»`:""}${pcat?` in ${e(pcat)}`:""} · <button class="btn g s" type="button" data-pclear>Azzera filtri</button>`:""}</p>`+
+   (list.length?`<div class="grid news">${list.slice(0,pn).map(x=>newsCard(x.n,x.sl,x.i)).join("")}</div>`:`<div class="empty">Nessuna notizia trovata. Prova con un'altra parola o categoria.<p style="margin:14px 0 0"><button class="btn g s" type="button" data-pclear>Azzera filtri</button></p></div>`)+
+   (list.length>pn?`<div class="morewrap"><button class="btn g" type="button" data-pmore>Mostra altre notizie (${list.length-pn})</button></div>`:"");
+  reveal("#p-notizie");
+}
+function setArticle(sl){
+  const band=$("#p-notizie .nband"),ls=$("#nlist"),ar=$("#nart");if(!ls)return;
+  const G=C.generale||{},v=arr(C.home.notizie.voci),S=slugs(),i=sl?S.indexOf(sl):-1,n=v[i];
+  if(!n){band.hidden=false;ls.closest("section").hidden=false;ar.hidden=true;document.title=G.titolo_pagina||document.title;return}
+  const NP=C.notizie_pagina||{},url=siteLink()+"#n-"+sl,words=[n.testo,n.articolo].join(" ").split(/\s+/).filter(Boolean).length;
+  const rel=v.map((x,j)=>({x,j})).filter(o=>o.j!==i&&n.categoria&&o.x.categoria===n.categoria).slice(0,3);
+  const pv=v[i-1],nx=v[i+1];
+  ar.querySelector(".wrap").innerHTML=`<article class="art"><div class="crumbs" role="navigation" aria-label="Percorso"><a href="#home">${e(G.menu_home||"Home")}</a><span>›</span><a href="#notizie">${e(G.menu_notizie||"Notizie")}</a></div>
+   <div class="meta">${n.categoria?`<span class="tag" style="background:var(--red);color:#fff;border-radius:6px;padding:2px 10px;font-weight:700;font-size:13px">${e(n.categoria)}</span>`:""}<span>${e(n.data)}</span><span>${Math.max(1,Math.ceil(words/200))} min di lettura</span></div>
+   <h1>${e(n.titolo)}</h1>${n.articolo&&n.testo?`<p class="lede" style="font-size:21px">${e(n.testo)}</p>`:""}
+   ${safe(n.immagine)?`<img class="hero-img" src="${e(safe(n.immagine))}" alt="">`:""}
+   <div class="body">${P(n.articolo||n.testo)}</div>
+   ${safe(n.link)?`<p>${ext(n.link,e(NP.testo_link_originale||"Leggi l'originale")+" ↗",'class="btn r"')}</p>`:""}
+   <div class="sharebox"><b>Condividi questa notizia</b><div class="sharerow">${shareLinks(url,n.titolo)}</div></div>
+   <div class="pn">${pv?`<a href="#n-${S[i-1]}"><small>← Più recente</small>${e(pv.titolo)}</a>`:"<span></span>"}${nx?`<a href="#n-${S[i+1]}"><small>Meno recente →</small>${e(nx.titolo)}</a>`:"<span></span>"}</div>
+  </article>${rel.length?`<div style="margin-top:48px"><h2>${e(NP.titolo_correlati||"Potrebbe interessarti anche")}</h2><div class="grid news">${rel.map(o=>newsCard(o.x,S[o.j],o.j)).join("")}</div></div>`:""}
+  <p style="text-align:center;margin-top:36px"><a class="btn g" href="#notizie">← Tutte le notizie</a></p>`;
+  band.hidden=true;ls.closest("section").hidden=true;ar.hidden=false;document.title=n.titolo+" · "+(G.titolo_pagina||"");
+}
+document.addEventListener("click",ev=>{
+  if(!C)return;const b=ev.target.closest("[data-pcat],[data-pmore],[data-pclear]");if(!b)return;const per=Number((C.notizie_pagina||{}).per_pagina)||9;
+  if(b.dataset.pcat!=null){pcat=b.dataset.pcat;pn=per}
+  else if(b.dataset.pmore!=null)pn+=per;
+  else{pcat="";pq="";pn=per;const q=$("#pq");if(q)q.value=""}
+  drawPage();
+});
+document.addEventListener("input",ev=>{if(ev.target.id==="pq"){pq=ev.target.value.trim().toLowerCase();pn=0;drawPage()}});
+document.addEventListener("change",ev=>{if(ev.target.id==="psort"){psort=ev.target.value;pn=0;drawPage()}});
+
 /* Navigazione */
-const pages=["home","chi-siamo","contatti"],nav=$("#nav"),menu=$("#menu");
+const pages=["home","chi-siamo","notizie","contatti"],nav=$("#nav"),menu=$("#menu");
 function show(keep){
-  let h=decodeURIComponent(location.hash.slice(1)),target=null;
+  let h=decodeURIComponent(location.hash.slice(1)),target=null,art=null;
+  if(/^n-/.test(h)){art=h.slice(2);h="notizie"}
+  if(h==="notizie"&&C&&!on(C.notizie_pagina))h="home";
   if(!pages.includes(h)){const el=h&&document.getElementById(h);const pg=el&&el.closest(".page");if(pg){target=el;h=pg.id.slice(2)}else h="home"}
   pages.forEach(p=>{document.getElementById("p-"+p).hidden=p!==h});
   document.querySelectorAll("nav a[data-p]").forEach(a=>a.dataset.p===h?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
   nav.classList.remove("open");menu.setAttribute("aria-expanded","false");
+  if(h==="notizie"&&C)setArticle(art);
   if(keep===true)return;
   if(target)requestAnimationFrame(()=>target.scrollIntoView());else window.scrollTo(0,0);
 }

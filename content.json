@@ -7,7 +7,8 @@
     "menu_home": "Home",
     "menu_chi": "Chi siamo",
     "menu_contatti": "Contatti",
-    "menu_aderisci": "Aderisci"
+    "menu_aderisci": "Aderisci",
+    "menu_notizie": "Notizie"
   },
   "tema": {
     "rosso": "#c8161e",
@@ -141,51 +142,73 @@
           "data": "Giugno 2026",
           "titolo": "Tempo d'Estate MPS 2026",
           "testo": "Iscrizioni in sede al corso di tennis da tavolo, attività settimanale per anziani, doposcuola gratuito e attività sportive gratuite da settembre.",
-          "link": "https://mpsindipendente.blogspot.com/2026/06/tempo-destate-mps-2026.html"
+          "link": "https://mpsindipendente.blogspot.com/2026/06/tempo-destate-mps-2026.html",
+          "immagine": "",
+          "articolo": "",
+          "evidenza": false
         },
         {
           "categoria": "Comunicato",
           "data": "Giugno 2026",
           "titolo": "Un nuovo punto di riferimento legale per i siciliani",
           "testo": "Nella sede di Palermo un team di avvocati offre assistenza, consulenza e tutela legale. In arrivo i Centri di Ascolto nelle altre province.",
-          "link": "https://mpsindipendente.blogspot.com/2026/06/un-nuovo-punto-di-riferimento-legale.html"
+          "link": "https://mpsindipendente.blogspot.com/2026/06/un-nuovo-punto-di-riferimento-legale.html",
+          "immagine": "",
+          "articolo": "",
+          "evidenza": false
         },
         {
           "categoria": "Iniziativa",
           "data": "Aprile 2026",
           "titolo": "MPS per il popolo siciliano",
           "testo": "Visite mediche gratuite con le associazioni del territorio palermitano. Circa 20 famiglie hanno già usufruito del servizio.",
-          "link": "https://mpsindipendente.blogspot.com/2026/04/mps-per-il-popolo-siciliano.html"
+          "link": "https://mpsindipendente.blogspot.com/2026/04/mps-per-il-popolo-siciliano.html",
+          "immagine": "",
+          "articolo": "",
+          "evidenza": false
         },
         {
           "categoria": "Programma",
           "data": "Aprile 2026",
           "titolo": "Piano di Rinascita",
           "testo": "Le riforme proposte dal movimento per cambiare il destino della Sicilia in 100 giorni, a partire dall'indipendenza fiscale.",
-          "link": "https://mpsindipendente.blogspot.com/2026/04/piano-di-rinascita.html"
+          "link": "https://mpsindipendente.blogspot.com/2026/04/piano-di-rinascita.html",
+          "immagine": "",
+          "articolo": "",
+          "evidenza": false
         },
         {
           "categoria": "Memoria",
           "data": "Aprile 2026",
           "titolo": "Salvatore Giuliano – Antonio Canepa",
           "testo": "Una riflessione sulle figure storiche dell'indipendentismo siciliano, con un omaggio ad Antonio Canepa.",
-          "link": "https://mpsindipendente.blogspot.com/2026/04/salvatore-giuliano.html"
+          "link": "https://mpsindipendente.blogspot.com/2026/04/salvatore-giuliano.html",
+          "immagine": "",
+          "articolo": "",
+          "evidenza": false
         },
         {
           "categoria": "Appello",
           "data": "Aprile 2026",
           "titolo": "Sicilia unisciti alla Lotta",
           "testo": "L'invito ai siciliani a unirsi al movimento.",
-          "link": "https://mpsindipendente.blogspot.com/2026/04/blog-post.html"
+          "link": "https://mpsindipendente.blogspot.com/2026/04/blog-post.html",
+          "immagine": "",
+          "articolo": "",
+          "evidenza": false
         },
         {
           "categoria": "Comunicato",
           "data": "Presentazione",
           "titolo": "Nasce il Movimento del Popolo Siciliano",
           "testo": "Un movimento dal basso, apartitico e indipendente, guidato da Tony Guarino, che invita i cittadini alle assemblee pubbliche e alle iniziative sul territorio.",
-          "link": "https://mpsindipendente.blogspot.com/p/news.html"
+          "link": "https://mpsindipendente.blogspot.com/p/news.html",
+          "immagine": "",
+          "articolo": "",
+          "evidenza": false
         }
-      ]
+      ],
+      "testo_link": "Tutte le notizie e i comunicati"
     },
     "documenti": {
       "visibile": true,
@@ -580,6 +603,14 @@
     "sedi",
     "adesione"
   ],
+  "notizie_pagina": {
+    "visibile": true,
+    "titolo": "Notizie e comunicati",
+    "testo": "Tutti i comunicati ufficiali, le iniziative e gli appuntamenti del movimento, in un unico archivio.",
+    "per_pagina": 9,
+    "titolo_correlati": "Potrebbe interessarti anche",
+    "testo_link_originale": "Leggi sul blog originale"
+  },
   "sezioni_aggiuntive": [],
   "footer": {
     "testo": "Nato dal basso a Palermo, apartitico e indipendente. Per una Sicilia più giusta, libera e solidale.",
