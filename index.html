@@ -226,7 +226,7 @@ blockquote cite{display:block;font:600 15px "Source Sans 3",sans-serif;font-styl
 .cta h2{margin:0 0 6px}.cta p{margin:0;color:var(--mut)}
 @media(max-width:700px){.cta{grid-template-columns:1fr}}
 .printonly{display:none}
-@media print{header,footer,#mbar,#totop,#prog,.subnav,.page:not(#p-chi-siamo),#p-chi-siamo>*:not(#programma),.plan,.pbar{display:none!important}.printonly{display:block}body{padding:0;font-size:12pt}#programma{background:#fff!important;padding:0}.printonly li{margin-bottom:10pt}}
+@media print{header,footer,#mbar,#totop,#prog,.subnav,#sheet,.plan,.pbar{display:none!important}body.pr-plan .page:not(#p-chi-siamo),body.pr-plan #p-chi-siamo>*:not(#programma){display:none!important}body.pr-ade .page:not(#p-contatti),body.pr-ade #p-contatti>*:not(#adesione),body.pr-ade #adesione .two>*:not(:first-child),body.pr-ade #adesione .two>div:first-child>*:not(.wz),body.pr-ade #wz>*:not(.wz-print){display:none!important}body.pr-ade .wz-print{display:block!important}body.pr-ade .wz{border:0;padding:0}.wz-print table{border-collapse:collapse;width:100%}.wz-print th,.wz-print td{border:1px solid #999;padding:6px 8px;text-align:left}.printonly{display:block}body{padding:0;font-size:12pt}#programma{background:#fff!important;padding:0}.printonly li{margin-bottom:10pt}}
 /* contatti */
 .ct{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,60px)}
 @media(max-width:860px){.ct{grid-template-columns:1fr}}
@@ -315,6 +315,28 @@ input[aria-invalid=true],textarea[aria-invalid=true]{border-color:var(--red2)}
 .pn a small{display:block;color:var(--mut);font-weight:700}.pn a:last-child{text-align:right}
 .pn a:hover{border-color:var(--red)}
 @media(max-width:600px){.pn{grid-template-columns:1fr}.pn a:last-child{text-align:left}}
+/* adesione a passi */
+.wz{padding:clamp(20px,3vw,30px)}
+@media(min-width:761px){.two.wide{grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr)}}
+.wsteps{list-style:none;margin:0 0 22px;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;counter-reset:none}
+.wsteps li{display:grid;justify-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--mut);text-align:center;position:relative}
+.wsteps li::before{content:"";position:absolute;top:17px;right:50%;width:100%;height:3px;background:var(--line);z-index:0}
+.wsteps li:first-child::before{display:none}
+.wsteps li.past::before,.wsteps li.cur::before{background:var(--red)}
+.wsteps b{position:relative;z-index:1;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:2px solid var(--line);font:800 15px "Roboto Slab",serif;color:var(--mut)}
+.wsteps li.cur{color:var(--ink)}.wsteps li.cur b{border-color:var(--red);background:var(--red);color:#fff;box-shadow:0 0 0 5px color-mix(in srgb,var(--red) 18%,transparent)}
+.wsteps li.past b{border-color:var(--red);background:color-mix(in srgb,var(--red) 10%,var(--card));color:var(--red2)}
+.wgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
+.wgrid .full{grid-column:1/-1}
+.wnav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.photo{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:start}
+.photo .ph{width:120px;height:150px;border-radius:14px;background:var(--soft);border:2px dashed var(--line);display:grid;place-items:center;color:var(--mut);overflow:hidden}
+.photo .ph img{width:100%;height:100%;object-fit:cover}
+@media(max-width:520px){.photo{grid-template-columns:1fr}.wsteps span{font-size:11px}}
+.sum{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:6px 14px;margin:0 0 12px;padding:16px;background:var(--soft);border-radius:14px}
+.sum dt{color:var(--mut);font-size:15px}.sum dd{margin:0;font-weight:700;overflow-wrap:anywhere}
+.wz-print{display:none}.wz [hidden]{display:none!important}
+@media(max-width:520px){#wpos{display:none}}
 /* footer */
 footer.site{background:#140708;color:#f3e7dc;padding-block:48px 24px;border-top:8px solid var(--yel)}
 footer.site .cols{display:grid;gap:28px;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr))}
@@ -438,6 +460,7 @@ function render(){
     `</div></section>`:"",
    sedi:()=>on(sd)?`<section id="sedi" class="alt"><div class="wrap two"><div><h2>${e(sd.titolo)}</h2><div style="display:grid;gap:14px">${arr(sd.voci).map((s,i)=>`<div class="card sede rv"><h3 style="margin:0">${e(s.titolo)}</h3><p class="mut" style="margin:0">${e(s.indirizzo)}</p>${s.orari?`<p style="margin:0"><b>Orari:</b> ${e(s.orari)}</p>`:""}${s.testo?`<p class="mut" style="margin:0">${e(s.testo)}</p>`:""}${s.indirizzo?`<div class="acts2">${sd.mostra_mappa!==false?`<button class="btn s r" type="button" data-map="${i}">Mostra la mappa</button>`:""}<a class="btn s g" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(s.indirizzo)}" target="_blank" rel="noopener">Indicazioni</a><button class="btn s g" type="button" data-copy="${e(s.indirizzo)}">Copia indirizzo</button></div><div id="map${i}"></div>${sd.mostra_mappa!==false&&sd.testo_mappa?`<p class="draft" style="margin:0">${e(sd.testo_mappa)}</p>`:""}`:""}</div>`).join("")}</div></div><div>${sd.titolo_nota?`<h3 style="margin-top:8px">${e(sd.titolo_nota)}</h3>`:""}${P(sd.nota).replace(/<p>/g,'<p class="mut">')}</div></div></section>`:"",
    adesione:()=>{if(!on(ad))return"";const imp=arr(ad.impegni),chk=ad.conferma_impegni!==false&&imp.length;
+    if(on(ad.modulo_online))return `<section id="adesione"><div class="wrap two wide"><div><h2>${e(ad.titolo)}</h2>${L(ad.testo)}${wzHtml(ad)}</div><div><div class="adcard"><h3>${e(ad.titolo_modalita)}</h3>${P(ad.testo_modalita).replace(/<p>/g,'<p class="mut">')}${on(md)?`<p><a class="more" href="#form-box">Hai domande? Scrivici</a></p>`:""}${ad.pulsante&&safe(ad.link_pulsante)?`<p style="font-size:15px">${ext(ad.link_pulsante,"Preferisci il modulo del vecchio blog?",'class="more"')}</p>`:""}<h3 id="privacy" style="margin-top:28px">${e(ad.titolo_privacy)}</h3>${P(ad.privacy).replace(/<p>/g,'<p class="mut">')}</div></div></div></section>`;
     return `<section id="adesione"><div class="wrap two"><div><h2>${e(ad.titolo)}</h2>${L(ad.testo)}${chk?`<div class="steps2" id="pledge">${imp.map((p,i)=>`<label><input type="checkbox" data-pl="${i}"><span>${e(p)}</span></label>`).join("")}</div>`:`<ol class="pledge">${imp.map(p=>`<li><span>${e(p)}</span></li>`).join("")}</ol>`}</div><div><div class="adcard">${chk?`<div class="pgr"><span id="plN">0 / ${imp.length}</span><div class="bar"><i id="plBar" style="width:0"></i></div></div><p class="mut" id="plMsg" style="font-size:15px">Spunta tutti gli impegni per continuare.</p>`:""}<h3>${e(ad.titolo_modalita)}</h3>${P(ad.testo_modalita).replace(/<p>/g,'<p class="mut">')}${ad.pulsante?`<p>${ext(ad.link_pulsante,e(ad.pulsante),`class="btn r" id="plGo"${chk?' aria-disabled="true" tabindex="-1"':""}`)}</p>`:""}${on(md)?`<p><a class="more" href="#form-box">Oppure scrivici per informazioni</a></p>`:""}<h3 id="privacy" style="margin-top:28px">${e(ad.titolo_privacy)}</h3>${P(ad.privacy).replace(/<p>/g,'<p class="mut">')}</div></div></div></section>`}
   };
   const ordK=[...arr(C.ordine_contatti).filter(k=>CC[k]),...Object.keys(CC).filter(k=>!arr(C.ordine_contatti).includes(k))];
@@ -549,7 +572,7 @@ document.addEventListener("click",ev=>{
   if(t.dataset.pt!=null)showPt(+t.dataset.pt,false);
   else if(t.dataset.ptgo!=null){showPt(+t.dataset.ptgo,false);if(matchMedia("(max-width:860px)").matches)$("#pt"+ptIdx).scrollIntoView({block:"start"})}
   else if(t.dataset.sharePt!=null){const x=C.chi_siamo.programma.voci[t.dataset.sharePt];share(x.titolo,`${x.titolo}: ${x.testo}`,siteLink()+"#programma")}
-  else if(t.id==="printPlan")window.print();
+  else if(t.id==="printPlan"){document.body.classList.add("pr-plan");addEventListener("afterprint",()=>document.body.classList.remove("pr-plan"),{once:true});window.print();setTimeout(()=>document.body.classList.remove("pr-plan"),1500)}
   else if(t.id==="sharePlan"){const pg=C.chi_siamo.programma;share(pg.titolo,pg.titolo,siteLink()+"#programma")}
   else if(t.dataset.zoom){$("#lb img").src=t.dataset.zoom;$("#lb").classList.add("open")}
   else if(t.id==="lb")$("#lb").classList.remove("open");
@@ -619,6 +642,76 @@ document.addEventListener("click",ev=>{
 document.addEventListener("input",ev=>{if(ev.target.id==="pq"){pq=ev.target.value.trim().toLowerCase();pn=0;drawPage()}});
 document.addEventListener("change",ev=>{if(ev.target.id==="psort"){psort=ev.target.value;pn=0;drawPage()}});
 
+/* ---------- modulo di adesione a passi ---------- */
+let wzStep=1,wzDone=false;
+const WZK="mps-adesione";
+const wzCfg=()=>((C.contatti||{}).adesione||{}).modulo_online||{};
+const wzLoad=()=>{try{return JSON.parse(sessionStorage.getItem(WZK)||"{}")}catch{return{}}};
+const wzSave=d=>{try{sessionStorage.setItem(WZK,JSON.stringify(d))}catch{}};
+function wzHtml(ad){
+  const M=wzCfg(),imp=arr(ad.impegni),F=arr(M.campi),prov=arr((C.contatti.modulo||{}).province),d=wzLoad();
+  const steps=["Impegni","I tuoi dati","Foto","Conferma"];
+  const inp=(f,i)=>{const id="wf"+i,v=e((d.f||{})[i]||""),rq=f.obbligatorio?" required":"",lab=`<span>${e(f.etichetta)}${f.obbligatorio?"":' <span class="mut" style="font-weight:400">(facoltativo)</span>'}</span>`;
+    const ctl=f.formato==="provincia"?`<select id="${id}"${rq}><option value="">Seleziona</option>${prov.map(p=>`<option${(d.f||{})[i]===p?" selected":""}>${e(p)}</option>`).join("")}</select>`
+     :f.formato==="testo_lungo"?`<textarea id="${id}" rows="3"${rq}>${v}</textarea>`
+     :`<input id="${id}" value="${v}"${rq} ${f.formato==="email"?'type="email" autocomplete="email" inputmode="email"':f.formato==="telefono"?'type="tel" autocomplete="tel" inputmode="tel"':f.formato==="data"?'type="date"':/^nome$/i.test(f.etichetta)?'autocomplete="given-name"':/^cognome$/i.test(f.etichetta)?'autocomplete="family-name"':""}>`;
+    return`<label class="${f.formato==="testo_lungo"?"full":""}">${lab}${ctl}<span class="fe" id="${id}e"></span></label>`};
+  return `<div class="card wz" id="wz"><h3 style="margin:0 0 4px">${e(M.titolo)}</h3>${M.testo?`<p class="mut" style="margin:0 0 18px">${e(M.testo)}</p>`:""}
+  <ol class="wsteps noprint" aria-label="Passaggi">${steps.map((s,i)=>`<li data-ws="${i+1}"><b>${i+1}</b><span>${s}</span></li>`).join("")}</ol>
+  <div class="wp" data-wp="1"><p class="mut" style="margin-top:0">Leggi e spunta ogni impegno della dichiarazione.</p><div class="steps2">${imp.map((p,i)=>`<label><input type="checkbox" data-wi="${i}"${(d.i||[])[i]?" checked":""}><span>${e(p)}</span></label>`).join("")}</div><span class="fe" id="wie"></span></div>
+  <div class="wp" data-wp="2" hidden><div class="wgrid">${F.map(inp).join("")}</div></div>
+  <div class="wp" data-wp="3" hidden><div class="photo"><div class="ph" id="wph" aria-hidden="true"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="9" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div><div><p style="margin-top:0">${e(M.testo_foto)}</p><label class="btn g s" style="display:inline-flex;font-weight:700">Scegli la foto per controllarla<input type="file" accept="image/*" id="wfoto" class="sr"></label><p class="mut" style="font-size:14px">La foto resta sul tuo dispositivo: non viene caricata sul sito. La allegherai tu all'email.</p></div></div></div>
+  <div class="wp" data-wp="4" hidden><div id="wsum"></div><label class="chk" style="margin-top:16px"><input type="checkbox" id="wpriv"${d.p?" checked":""}><span><b>${e(M.consenso)}</b> · <a href="#privacy">Leggi l'informativa</a></span></label><span class="fe" id="wprive"></span></div>
+  <div class="wnav noprint"><button class="btn g" type="button" id="wback">← Indietro</button><span class="mut" id="wpos" style="font-size:14px"></span><button class="btn r" type="button" id="wnext">Continua →</button></div>
+  <div class="wp" data-wp="5" hidden></div>
+  <div class="wz-print" id="wprint"></div></div>`;
+}
+function wzVals(){const F=arr(wzCfg().campi);return F.map((f,i)=>{const el=$("#wf"+i);return el?el.value.trim():""})}
+function wzCheck(step){
+  let ok=true,first=null;const bad=(el,m)=>{ok=false;if(!first)first=el;$("#"+el.id+"e").textContent=m;el.setAttribute("aria-invalid","true")};
+  if(step===1){const all=[...document.querySelectorAll("[data-wi]")];const n=all.filter(x=>!x.checked).length;$("#wie").textContent=n?`Mancano ${n} ${n===1?"impegno":"impegni"} da spuntare.`:"";if(n){ok=false;first=all.find(x=>!x.checked)}}
+  if(step===2){arr(wzCfg().campi).forEach((f,i)=>{const el=$("#wf"+i);if(!el)return;const v=el.value.trim();$("#wf"+i+"e").textContent="";el.removeAttribute("aria-invalid");
+    if(f.obbligatorio&&!v)return bad(el,`Inserisci: ${f.etichetta.toLowerCase()}.`);
+    if(v&&f.formato==="email"&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v))return bad(el,"Controlla l'email, ad esempio nome@esempio.it.");
+    if(v&&f.formato==="telefono"&&v.replace(/\D/g,"").length<6)return bad(el,"Controlla il numero di telefono.");
+    if(v&&f.formato==="data"){const t=new Date(v+"T00:00");if(isNaN(t)||t>new Date()||t.getFullYear()<1900)return bad(el,"Controlla la data.")}})}
+  if(step===4){const p=$("#wpriv").checked;$("#wprive").textContent=p?"":"Per aderire serve il tuo consenso.";if(!p){ok=false;first=$("#wpriv")}}
+  if(first)first.focus();return ok;
+}
+function wzText(){
+  const M=wzCfg(),ad=C.contatti.adesione,F=arr(M.campi),v=wzVals();
+  const rows=F.map((f,i)=>[f.etichetta,f.formato==="data"&&v[i]?new Date(v[i]+"T00:00").toLocaleDateString("it-IT"):v[i]]).filter(r=>r[1]);
+  return{rows,body:`RICHIESTA DI ADESIONE\n${(C.generale||{}).titolo_pagina||""}\n\nDATI\n${rows.map(r=>`${r[0]}: ${r[1]}`).join("\n")}\n\nDICHIARAZIONE\n${arr(ad.impegni).map(p=>"✓ "+p).join("\n")}\n\n${M.consenso} — ${new Date().toLocaleDateString("it-IT")}\n\nFOTO: allegata a questa email.`};
+}
+function wzGo(n){
+  wzStep=Math.max(1,Math.min(4,n));
+  document.querySelectorAll("#wz .wp").forEach(p=>p.hidden=+p.dataset.wp!==wzStep);
+  document.querySelectorAll("#wz [data-ws]").forEach(li=>{const s=+li.dataset.ws;li.className=s<wzStep?"past":s===wzStep?"cur":"";s===wzStep?li.setAttribute("aria-current","step"):li.removeAttribute("aria-current")});
+  $("#wback").style.visibility=wzStep>1?"visible":"hidden";$("#wnext").textContent=wzStep<4?"Continua →":"Prepara la richiesta";$("#wpos").textContent=`Passo ${wzStep} di 4`;
+  if(wzStep===4){const{rows}=wzText();$("#wsum").innerHTML=`<p class="mut" style="margin-top:0">Controlla i tuoi dati prima di continuare.</p><dl class="sum">${rows.map(r=>`<dt>${e(r[0])}</dt><dd>${e(r[1])}</dd>`).join("")}</dl><button class="btn g s" type="button" data-wedit>Modifica i dati</button>`}
+}
+function wzInit(){
+  const wz=$("#wz");if(!wz)return;wzDone=false;wzGo(Math.min(wzStep,4));
+  wz.addEventListener("input",ev=>{const d={i:[...document.querySelectorAll("[data-wi]")].map(x=>x.checked),f:wzVals(),p:$("#wpriv").checked};wzSave(d);const t=ev.target;if(t&&t.getAttribute("aria-invalid")==="true"&&t.value.trim()){t.removeAttribute("aria-invalid");const m=$("#"+t.id+"e");if(m)m.textContent=""}});
+  wz.addEventListener("change",ev=>{if(ev.target.dataset.wi!=null&&!document.querySelector("[data-wi]:not(:checked)"))$("#wie").textContent="";if(ev.target.id==="wfoto"){const f=ev.target.files[0];if(f){$("#wph").innerHTML=`<img src="${URL.createObjectURL(f)}" alt="Anteprima della foto">`}}wz.dispatchEvent(new Event("input"))});
+}
+document.addEventListener("click",ev=>{
+  const b=ev.target.closest("#wnext,#wback,[data-wedit],#wprintBtn,#wagain");if(!b||!C)return;
+  if(b.id==="wback")wzGo(wzStep-1);
+  else if(b.dataset.wedit!=null)wzGo(2);
+  else if(b.id==="wnext"){if(!wzCheck(wzStep))return;if(wzStep<4){wzGo(wzStep+1);$("#wz").scrollIntoView({block:"start"});return}
+    const M=wzCfg(),{rows,body}=wzText(),nome=rows.filter(r=>/^(nome|cognome)$/i.test(r[0])).map(r=>r[1]).join(" ");
+    const href=`mailto:${M.email_destinatario||""}?subject=${encodeURIComponent("Richiesta di adesione – "+(nome||"nuovo aderente"))}&body=${encodeURIComponent(body)}`;
+    $("#wprint").innerHTML=`<h2>${e(M.titolo)}</h2><p>${e((C.generale||{}).titolo_pagina||"")}</p><table>${rows.map(r=>`<tr><th>${e(r[0])}</th><td>${e(r[1])}</td></tr>`).join("")}</table><h3>Dichiarazione</h3><ol>${arr(C.contatti.adesione.impegni).map(p=>`<li>${e(p)}</li>`).join("")}</ol><p><b>${e(M.consenso)}</b></p><p style="margin-top:40px">Data ____________________ &nbsp;&nbsp; Firma ______________________________</p>`;
+    document.querySelectorAll("#wz .wp,#wz .wsteps,#wz .wnav").forEach(x=>x.hidden=true);
+    const dn=$('#wz [data-wp="5"]');dn.hidden=false;
+    dn.innerHTML=`<div class="done"><div class="ok" aria-hidden="true">✓</div><h3 style="margin:0">Quasi fatto${nome?", "+e(nome.split(" ")[0]):""}!</h3><p class="mut" style="margin:0;max-width:46ch">${e(M.testo_conferma)}</p><div class="acts2" style="justify-content:center"><a class="btn r" href="${e(href)}">Apri la richiesta nella posta</a><button class="btn g" type="button" data-copy="${e("A: "+(M.email_destinatario||"")+"\n\n"+body)}">Copia i dati</button><button class="btn g" type="button" id="wprintBtn">Stampa o salva in PDF</button></div><p class="mut" style="font-size:14px;margin:0">Destinatario: <b>${e(M.email_destinatario||"")}</b> · Ricordati di allegare la foto.</p><button class="btn g s" type="button" id="wagain">Ricomincia</button></div>`;
+    wzDone=true;dn.querySelector("a").focus();
+  }
+  else if(b.id==="wprintBtn"){document.body.classList.add("pr-ade");addEventListener("afterprint",()=>document.body.classList.remove("pr-ade"),{once:true});print();setTimeout(()=>document.body.classList.remove("pr-ade"),1500)}
+  else if(b.id==="wagain"){try{sessionStorage.removeItem(WZK)}catch{}wzStep=1;render();location.hash="adesione"}
+});
+
 /* Navigazione */
 const pages=["home","chi-siamo","notizie","contatti"],nav=$("#nav"),menu=$("#menu");
 function show(keep){
@@ -643,6 +736,7 @@ addEventListener("hashchange",()=>show());
 
 /* Modulo di contatto: prepara l'email */
 function bindForm(){
+  wzInit();
   /* adesione: impegni da spuntare */
   const pls=[...document.querySelectorAll("[data-pl]")],go=$("#plGo");
   const upd=()=>{const n=pls.filter(x=>x.checked).length,all=n===pls.length;$("#plN").textContent=`${n} / ${pls.length}`;$("#plBar").style.width=(n/pls.length*100)+"%";$("#plMsg").textContent=all?"Grazie! Ora puoi compilare la richiesta di adesione.":"Spunta tutti gli impegni per continuare.";if(go){go.setAttribute("aria-disabled",!all);go.tabIndex=all?0:-1}};

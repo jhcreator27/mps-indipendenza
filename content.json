@@ -595,7 +595,73 @@
       "link_pulsante": "https://mpsindipendente.blogspot.com/p/dati.html",
       "titolo_privacy": "Informativa sulla privacy",
       "privacy": "I dati personali sono trattati nel rispetto della normativa vigente, esclusivamente per le finalità associative del movimento, e non sono comunicati a soggetti terzi.",
-      "conferma_impegni": true
+      "conferma_impegni": true,
+      "modulo_online": {
+        "visibile": true,
+        "titolo": "Richiesta di adesione",
+        "testo": "Quattro passi, pochi minuti. Al termine la richiesta viene preparata nella tua app di posta, pronta da inviare.",
+        "email_destinatario": "associazionelasiciliaperisiciliani@gmail.com",
+        "campi": [
+          {
+            "etichetta": "Nome",
+            "formato": "testo",
+            "obbligatorio": true
+          },
+          {
+            "etichetta": "Cognome",
+            "formato": "testo",
+            "obbligatorio": true
+          },
+          {
+            "etichetta": "Data di nascita",
+            "formato": "data",
+            "obbligatorio": true
+          },
+          {
+            "etichetta": "Luogo di nascita",
+            "formato": "testo",
+            "obbligatorio": true
+          },
+          {
+            "etichetta": "Indirizzo di residenza",
+            "formato": "testo",
+            "obbligatorio": true
+          },
+          {
+            "etichetta": "Comune di residenza",
+            "formato": "testo",
+            "obbligatorio": true
+          },
+          {
+            "etichetta": "Provincia",
+            "formato": "provincia",
+            "obbligatorio": true
+          },
+          {
+            "etichetta": "Telefono",
+            "formato": "telefono",
+            "obbligatorio": true
+          },
+          {
+            "etichetta": "Email",
+            "formato": "email",
+            "obbligatorio": true
+          },
+          {
+            "etichetta": "Professione",
+            "formato": "testo",
+            "obbligatorio": false
+          },
+          {
+            "etichetta": "Come vorresti contribuire?",
+            "formato": "testo_lungo",
+            "obbligatorio": false
+          }
+        ],
+        "testo_foto": "Allega una tua foto all'email di adesione. La foto non viene stampata sulla tessera: è conservata in formato digitale solo per riconoscere il titolare in caso di smarrimento o duplicazione della tessera.",
+        "consenso": "Ho letto, accetto la privacy e aderisco",
+        "testo_conferma": "La tua richiesta è pronta. Aprila nella tua app di posta, allega la foto e premi invia: la segreteria la riceverà per il tesseramento."
+      }
     }
   },
   "ordine_contatti": [
