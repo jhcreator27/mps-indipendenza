@@ -20,6 +20,10 @@
     "rosso": "#c8161e",
     "giallo": "#f7b931"
   },
+  "app": {
+    "invito_visibile": true,
+    "testo_invito": "Installa l'app del movimento: notizie, eventi e adesione sempre a portata di mano, anche senza rete."
+  },
   "home": {
     "apertura": {
       "visibile": true,

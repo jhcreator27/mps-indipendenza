@@ -10,6 +10,11 @@
 <meta property="og:title" content="Movimento del Popolo Siciliano per l'Indipendenza">
 <meta property="og:image" content="assets/logo.jpg">
 <meta name="theme-color" content="#c8161e">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="M.P.S.">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@600;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -337,6 +342,14 @@ input[aria-invalid=true],textarea[aria-invalid=true]{border-color:var(--red2)}
 .sum dt{color:var(--mut);font-size:15px}.sum dd{margin:0;font-weight:700;overflow-wrap:anywhere}
 .wz-print{display:none}.hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}.notice2{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:15px;margin:0 0 12px}.wz [hidden]{display:none!important}
 @media(max-width:520px){#wpos{display:none}}
+/* app installabile */
+#appbar{position:fixed;left:12px;right:12px;bottom:16px;z-index:65;display:none;grid-template-columns:44px minmax(0,1fr) auto auto;gap:12px;align-items:center;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:10px 10px 10px 12px;box-shadow:0 14px 40px #0003;max-width:560px;margin:auto}
+#appbar.on{display:grid}#appbar img{width:44px;height:44px;border-radius:12px}#appbar p{margin:0;font-size:14px;line-height:1.35}
+@media(max-width:760px){#appbar{bottom:calc(84px + env(safe-area-inset-bottom))}}
+#netbar{position:fixed;top:68px;left:50%;transform:translateX(-50%);z-index:66;background:#1d1414;color:#fff;border-radius:999px;padding:8px 16px;font-size:14px;font-weight:700;display:none;box-shadow:0 8px 20px #0004}
+#netbar.on{display:block}
+.ios-steps{margin:0;padding-left:20px;display:grid;gap:8px}
+@media(display-mode:standalone){.only-browser{display:none!important}}
 /* footer */
 footer.site{background:#140708;color:#f3e7dc;padding-block:48px 24px;border-top:8px solid var(--yel)}
 footer.site .cols{display:grid;gap:28px;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr))}
@@ -367,6 +380,8 @@ footer.site .legal{margin-top:32px;padding-top:16px;border-top:1px solid #ffffff
 <div id="mbar"><a class="btn y" href="#adesione" id="mAd">Aderisci</a><a class="btn g" href="#contatti">Contatti</a><button class="icon" id="mShare" type="button" aria-label="Condividi il sito">↗</button></div>
 <div id="prog" aria-hidden="true"></div>
 <div id="lb" role="dialog" aria-label="Immagine ingrandita"><img alt="Organigramma ingrandito"></div>
+<div id="appbar" role="region" aria-label="Installa l'app"><img src="assets/icon-192.png" alt=""><p id="appTxt"></p><button class="btn r s" type="button" id="appGo">Installa</button><button class="icon" type="button" id="appNo" aria-label="Non ora">✕</button></div>
+<div id="netbar" role="status" aria-live="polite">Sei offline: stai vedendo l'ultima versione salvata</div>
 <button id="totop" type="button" aria-label="Torna su">↑</button>
 
 <script>
@@ -476,9 +491,10 @@ function render(){
   drawPage();
   /* FOOTER */
   const F=C.footer||{};
-  $("#footer").innerHTML=`<div class="wrap"><div class="cols"><div><img alt="" src="${logo}"><p style="max-width:44ch"><b>${e(G.titolo_pagina)}</b><br>${e(F.testo)}</p></div><div><h3>Navigazione</h3><ul><li><a href="#home">${e(G.menu_home)}</a></li><li><a href="#chi-siamo">${e(G.menu_chi)}</a></li>${on(NP)?`<li><a href="#notizie">${e(G.menu_notizie||"Notizie")}</a></li>`:""}<li><a href="#contatti">${e(G.menu_contatti)}</a></li>${on(ad)?`<li><a href="#adesione">${e(G.menu_aderisci||"Aderisci")}</a></li><li><a href="#privacy">Privacy</a></li>`:""}</ul></div><div><h3>Recapiti</h3><ul>${arr(rc&&rc.voci).slice(0,3).map(r=>`<li>${val(r)}</li>`).join("")}</ul></div></div><div class="legal"><span>© ${new Date().getFullYear()} ${e(F.copyright)}</span><span>${e(F.indirizzo)}</span></div></div>`;
+  $("#footer").innerHTML=`<div class="wrap"><div class="cols"><div><img alt="" src="${logo}"><p style="max-width:44ch"><b>${e(G.titolo_pagina)}</b><br>${e(F.testo)}</p></div><div><h3>Navigazione</h3><ul><li><a href="#home">${e(G.menu_home)}</a></li><li><a href="#chi-siamo">${e(G.menu_chi)}</a></li>${on(NP)?`<li><a href="#notizie">${e(G.menu_notizie||"Notizie")}</a></li>`:""}<li><a href="#contatti">${e(G.menu_contatti)}</a></li>${on(ad)?`<li><a href="#adesione">${e(G.menu_aderisci||"Aderisci")}</a></li><li><a href="#privacy">Privacy</a></li>`:""}</ul></div><div><h3>Recapiti</h3><p class="only-browser" style="margin:0 0 12px"><button class="btn y s" type="button" id="appFoot">Installa l'app</button></p><ul>${arr(rc&&rc.voci).slice(0,3).map(r=>`<li>${val(r)}</li>`).join("")}</ul></div></div><div class="legal"><span>© ${new Date().getFullYear()} ${e(F.copyright)}</span><span>${e(F.indirizzo)}</span></div></div>`;
 
   bindForm();
+  appInvito();
   $("#loading").hidden=true;
   show(first?undefined:true);first=false;
 }
@@ -737,6 +753,33 @@ document.addEventListener("click",ev=>{
   else if(b.id==="wprintBtn"){document.body.classList.add("pr-ade");addEventListener("afterprint",()=>document.body.classList.remove("pr-ade"),{once:true});print();setTimeout(()=>document.body.classList.remove("pr-ade"),1500)}
   else if(b.id==="wagain"){try{sessionStorage.removeItem(WZK)}catch{}wzStep=1;render();location.hash="adesione"}
 });
+
+/* ---------- app installabile e funzionamento offline ---------- */
+let appEvt=null;
+const standalone=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+const iOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+function appInvito(){
+  const A=(C&&C.app)||{},bar=$("#appbar");if(!bar)return;
+  let no=0;try{no=+localStorage.getItem("mps-app-no")||0}catch{}
+  const puo=appEvt||iOS;
+  $("#appTxt").textContent=A.testo_invito||"Installa l'app del movimento.";
+  bar.classList.toggle("on",!!(A.invito_visibile!==false&&puo&&!standalone()&&!preview&&Date.now()-no>30*864e5&&matchMedia("(max-width:900px)").matches));
+}
+async function installa(){
+  if(appEvt){appEvt.prompt();const r=await appEvt.userChoice.catch(()=>({}));appEvt=null;$("#appbar").classList.remove("on");return}
+  $("#sheetT").textContent="Installa l'app sul telefono";
+  $("#sheetL").innerHTML=iOS?`<ol class="ios-steps"><li>In Safari tocca il pulsante <b>Condividi</b> (il quadrato con la freccia in su).</li><li>Scorri e scegli <b>Aggiungi alla schermata Home</b>.</li><li>Tocca <b>Aggiungi</b>: l'icona del movimento comparirà tra le tue app.</li></ol>`:`<ol class="ios-steps"><li>Apri il menu del browser (i tre puntini).</li><li>Scegli <b>Installa app</b> oppure <b>Aggiungi a schermata Home</b>.</li></ol>`;
+  $("#sheet").classList.add("open");
+}
+addEventListener("beforeinstallprompt",ev=>{ev.preventDefault();appEvt=ev;appInvito()});
+addEventListener("appinstalled",()=>{appEvt=null;$("#appbar").classList.remove("on")});
+document.addEventListener("click",ev=>{
+  if(ev.target.closest("#appGo,#appFoot"))installa();
+  else if(ev.target.closest("#appNo")){$("#appbar").classList.remove("on");try{localStorage.setItem("mps-app-no",Date.now())}catch{}}
+});
+const net=()=>$("#netbar").classList.toggle("on",!navigator.onLine);
+addEventListener("online",net);addEventListener("offline",net);net();
+if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost")&&window.parent===window)navigator.serviceWorker.register("sw.js").catch(()=>{});
 
 /* Navigazione */
 const pages=["home","chi-siamo","notizie","contatti"],nav=$("#nav"),menu=$("#menu");
