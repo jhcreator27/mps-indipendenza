@@ -10,6 +10,12 @@
     "menu_aderisci": "Aderisci",
     "menu_notizie": "Notizie"
   },
+  "raccolta_moduli": {
+    "indirizzo_script": "",
+    "usa_email_se_non_disponibile": true,
+    "testo_inviato_contatto": "Grazie! Il tuo messaggio è arrivato alla segreteria: ti risponderemo il prima possibile.",
+    "testo_inviato_adesione": "Grazie! La tua richiesta di adesione è arrivata alla segreteria, che ti contatterà per il tesseramento."
+  },
   "tema": {
     "rosso": "#c8161e",
     "giallo": "#f7b931"
@@ -56,7 +62,8 @@
         "titolo": "Obiettivo adesioni",
         "attuali": 0,
         "traguardo": 0,
-        "testo": "Ogni nuova adesione rende il movimento più forte."
+        "testo": "Ogni nuova adesione rende il movimento più forte.",
+        "conteggio_automatico": true
       }
     },
     "eventi": {
@@ -559,7 +566,8 @@
         "Fuori dalla Sicilia"
       ],
       "consenso": "Ho letto l'informativa sulla privacy e acconsento al trattamento dei miei dati per le sole finalità associative del movimento.",
-      "testo": "Scegli il motivo e scrivi il messaggio: lo prepariamo nella tua app di posta, pronto da inviare."
+      "testo": "Scegli il motivo e scrivi il messaggio: lo prepariamo nella tua app di posta, pronto da inviare.",
+      "testo_diretto": "Scegli il motivo e scrivi il messaggio: arriva direttamente alla segreteria del movimento."
     },
     "sedi": {
       "visibile": true,
@@ -660,7 +668,9 @@
         ],
         "testo_foto": "Allega una tua foto all'email di adesione. La foto non viene stampata sulla tessera: è conservata in formato digitale solo per riconoscere il titolare in caso di smarrimento o duplicazione della tessera.",
         "consenso": "Ho letto, accetto la privacy e aderisco",
-        "testo_conferma": "La tua richiesta è pronta. Aprila nella tua app di posta, allega la foto e premi invia: la segreteria la riceverà per il tesseramento."
+        "testo_conferma": "La tua richiesta è pronta. Aprila nella tua app di posta, allega la foto e premi invia: la segreteria la riceverà per il tesseramento.",
+        "testo_foto_diretto": "Scegli una tua foto: verrà inviata insieme alla richiesta. La foto non viene stampata sulla tessera: è conservata in formato digitale solo per riconoscere il titolare in caso di smarrimento o duplicazione della tessera.",
+        "testo_diretto": "Quattro passi, pochi minuti. La richiesta arriva direttamente alla segreteria, che ti contatterà per il tesseramento."
       }
     }
   },

@@ -53,3 +53,9 @@ Prima di pubblicare, il pannello scarica sempre la versione online e ci unisce l
 Il sito è pubblicato con GitHub Pages dal ramo `main`.
 
 Fonte dei contenuti: il blog originale https://mpsindipendente.blogspot.com
+
+## Raccolta moduli nel Foglio Google
+
+Contatti e adesioni possono arrivare direttamente in un Foglio Google tramite lo script `apps-script/Codice.gs`.
+La guida passo passo è nel pannello, alla voce **Raccolta moduli (Foglio Google)**. Finché il collegamento non è attivo,
+o se non risponde, il sito propone l'invio dalla posta del visitatore.

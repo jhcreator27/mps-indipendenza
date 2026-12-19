@@ -335,7 +335,7 @@ input[aria-invalid=true],textarea[aria-invalid=true]{border-color:var(--red2)}
 @media(max-width:520px){.photo{grid-template-columns:1fr}.wsteps span{font-size:11px}}
 .sum{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:6px 14px;margin:0 0 12px;padding:16px;background:var(--soft);border-radius:14px}
 .sum dt{color:var(--mut);font-size:15px}.sum dd{margin:0;font-weight:700;overflow-wrap:anywhere}
-.wz-print{display:none}.wz [hidden]{display:none!important}
+.wz-print{display:none}.hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}.notice2{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:15px;margin:0 0 12px}.wz [hidden]{display:none!important}
 @media(max-width:520px){#wpos{display:none}}
 /* footer */
 footer.site{background:#140708;color:#f3e7dc;padding-block:48px 24px;border-top:8px solid var(--yel)}
@@ -449,13 +449,13 @@ function render(){
   const CC={
    recapiti:()=>(on(rc)||on(md))?`<section id="recapiti"><div class="wrap ct">`+
     (on(rc)?`<div><h2>${e(rc.titolo)}</h2><div class="rgrid">${arr(rc.voci).map(r=>`<div class="rc rv"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">${isTel(r)?IC.telefono:IC[r.tipo]||IC.testo}</svg></span><small>${e(r.etichetta)}</small><b>${e(r.valore)}</b><div class="acts2">${act(r)}</div></div>`).join("")}</div>${arr(rc.social).length?`<h3 style="margin-top:30px">${e(rc.titolo_social)}</h3><div class="socg">${rc.social.map(s=>ext(s.link,e(s.nome)+" ↗")||`<span>${e(s.nome)}</span>`).join("")}</div>`:""}</div>`:"<div></div>")+
-    (on(md)?`<div class="fwrap"><div class="card" id="form-box"><h2 style="font-size:28px">${e(md.titolo)}</h2>${md.testo?`<p class="mut" style="margin-top:0">${e(md.testo)}</p>`:""}<div id="fbody"><form id="form" novalidate>
+    (on(md)?`<div class="fwrap"><div class="card" id="form-box"><h2 style="font-size:28px">${e(md.titolo)}</h2>${(endpoint()&&md.testo_diretto||md.testo)?`<p class="mut" style="margin-top:0">${e(endpoint()&&md.testo_diretto||md.testo)}</p>`:""}<div id="fbody"><form id="form" novalidate>
       <fieldset class="motivi"><legend>Motivo del contatto</legend>${arr(md.motivi).map((m,i)=>`<label><input type="radio" name="motivo" value="${e(m)}"${i?"":" checked"}><span>${e(m)}</span></label>`).join("")}</fieldset>
       <div class="row2"><label>Nome e cognome<input id="f-nome" autocomplete="name" required aria-describedby="e-nome"><span class="fe" id="e-nome"></span></label><label>Email<input id="f-email" type="email" autocomplete="email" required aria-describedby="e-email"><span class="fe" id="e-email"></span></label></div>
       <div class="row2"><label>Telefono (facoltativo)<input id="f-tel" type="tel" autocomplete="tel"></label><label>Provincia<select id="f-prov"><option value="">Seleziona</option>${arr(md.province).map(p=>`<option>${e(p)}</option>`).join("")}</select></label></div>
       <label>Messaggio<textarea id="f-msg" required maxlength="2000" aria-describedby="e-msg"></textarea><span class="fe" id="e-msg"></span></label><div class="cnt2" id="f-cnt" aria-live="polite">0 / 2000</div>
       <label class="chk"><input id="f-priv" type="checkbox" required><span>${e(md.consenso)}${on(ad)?` <a href="#privacy">Leggi l'informativa</a>`:""}</span></label><span class="fe" id="e-priv"></span>
-      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><button class="btn r" type="submit">Prepara il messaggio</button><span class="draft" id="f-draft"></span></div>
+      <label class="hp" aria-hidden="true">Sito web<input id="f-web" tabindex="-1" autocomplete="off"></label><div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><button class="btn r" type="submit">${endpoint()?"Invia il messaggio":"Prepara il messaggio"}</button><span class="draft" id="f-draft"></span></div>
      </form></div></div></div>`:"")+
     `</div></section>`:"",
    sedi:()=>on(sd)?`<section id="sedi" class="alt"><div class="wrap two"><div><h2>${e(sd.titolo)}</h2><div style="display:grid;gap:14px">${arr(sd.voci).map((s,i)=>`<div class="card sede rv"><h3 style="margin:0">${e(s.titolo)}</h3><p class="mut" style="margin:0">${e(s.indirizzo)}</p>${s.orari?`<p style="margin:0"><b>Orari:</b> ${e(s.orari)}</p>`:""}${s.testo?`<p class="mut" style="margin:0">${e(s.testo)}</p>`:""}${s.indirizzo?`<div class="acts2">${sd.mostra_mappa!==false?`<button class="btn s r" type="button" data-map="${i}">Mostra la mappa</button>`:""}<a class="btn s g" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(s.indirizzo)}" target="_blank" rel="noopener">Indicazioni</a><button class="btn s g" type="button" data-copy="${e(s.indirizzo)}">Copia indirizzo</button></div><div id="map${i}"></div>${sd.mostra_mappa!==false&&sd.testo_mappa?`<p class="draft" style="margin:0">${e(sd.testo_mappa)}</p>`:""}`:""}</div>`).join("")}</div></div><div>${sd.titolo_nota?`<h3 style="margin-top:8px">${e(sd.titolo_nota)}</h3>`:""}${P(sd.nota).replace(/<p>/g,'<p class="mut">')}</div></div></section>`:"",
@@ -505,6 +505,7 @@ function initHome(){
   document.querySelectorAll("#p-home .chips button").forEach(b=>b.addEventListener("click",()=>{newsCat=b.dataset.cat;newsN=6;document.querySelectorAll("#p-home .chips button").forEach(x=>x.setAttribute("aria-pressed",x===b));drawNews()}));
   const mo=$("#nmore");if(mo)mo.addEventListener("click",()=>{newsN+=6;drawNews()});
   /* condivisione del sito */
+  aggiornaConteggio();
   const row=$("#shareSiteRow");if(row){const cv=C.home.condividi||{};row.innerHTML=shareLinks(siteLink(),(cv.messaggio_condivisione||document.title))}
 }
 function drawNews(){
@@ -642,6 +643,25 @@ document.addEventListener("click",ev=>{
 document.addEventListener("input",ev=>{if(ev.target.id==="pq"){pq=ev.target.value.trim().toLowerCase();pn=0;drawPage()}});
 document.addEventListener("change",ev=>{if(ev.target.id==="psort"){psort=ev.target.value;pn=0;drawPage()}});
 
+/* ---------- invio diretto al Foglio Google ---------- */
+const RM=()=>C.raccolta_moduli||{};
+const endpoint=()=>{const u=String(RM().indirizzo_script||"").trim();return /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(u)?u:""};
+async function invia(dati){
+  const ac=new AbortController(),t=setTimeout(()=>ac.abort(),25000);
+  try{const r=await fetch(endpoint(),{method:"POST",body:JSON.stringify(dati),signal:ac.signal});const j=await r.json().catch(()=>({ok:false,errore:"il servizio non è disponibile"}));if(!j.ok)throw new Error(j.errore||"invio non riuscito");return j}
+  catch(er){throw new Error(er.name==="AbortError"?"il server non risponde":er.message==="Failed to fetch"?"connessione assente":er.message)}
+  finally{clearTimeout(t)}
+}
+function aggiornaConteggio(){
+  const o=((C.home||{}).numeri||{}).obiettivo||{},tg=Number(o.traguardo)||0,num=$("#p-home .goal .num"),bar=$("#p-home .goal .bar");
+  if(!endpoint()||o.conteggio_automatico===false||!tg||!num||preview)return;
+  const show=n=>{num.textContent=`${n.toLocaleString("it-IT")} / ${tg.toLocaleString("it-IT")}`;const w=Math.min(100,n/tg*100).toFixed(1);const i=bar.querySelector("i");i.dataset.w=w;if(i.style.width)i.style.width=w+"%";bar.setAttribute("aria-valuenow",n)};
+  try{const c=JSON.parse(sessionStorage.getItem("mps-conteggio")||"null");if(c&&Date.now()-c.t<300000)return show(c.n)}catch{}
+  fetch(endpoint()+"?azione=conteggio").then(r=>r.json()).then(j=>{if(j.ok&&typeof j.aderenti==="number"){show(j.aderenti);try{sessionStorage.setItem("mps-conteggio",JSON.stringify({n:j.aderenti,t:Date.now()}))}catch{}}}).catch(()=>{});
+}
+let wzFile=null;
+function fotoDati(){return new Promise(res=>{if(!wzFile)return res("");const img=new Image();img.onload=()=>{const k=Math.min(1,900/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement("canvas");c.width=Math.round(img.naturalWidth*k);c.height=Math.round(img.naturalHeight*k);const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);res(c.toDataURL("image/jpeg",.85))};img.onerror=()=>res("");img.src=URL.createObjectURL(wzFile)})}
+
 /* ---------- modulo di adesione a passi ---------- */
 let wzStep=1,wzDone=false;
 const WZK="mps-adesione";
@@ -656,11 +676,11 @@ function wzHtml(ad){
      :f.formato==="testo_lungo"?`<textarea id="${id}" rows="3"${rq}>${v}</textarea>`
      :`<input id="${id}" value="${v}"${rq} ${f.formato==="email"?'type="email" autocomplete="email" inputmode="email"':f.formato==="telefono"?'type="tel" autocomplete="tel" inputmode="tel"':f.formato==="data"?'type="date"':/^nome$/i.test(f.etichetta)?'autocomplete="given-name"':/^cognome$/i.test(f.etichetta)?'autocomplete="family-name"':""}>`;
     return`<label class="${f.formato==="testo_lungo"?"full":""}">${lab}${ctl}<span class="fe" id="${id}e"></span></label>`};
-  return `<div class="card wz" id="wz"><h3 style="margin:0 0 4px">${e(M.titolo)}</h3>${M.testo?`<p class="mut" style="margin:0 0 18px">${e(M.testo)}</p>`:""}
+  return `<div class="card wz" id="wz"><h3 style="margin:0 0 4px">${e(M.titolo)}</h3>${(endpoint()&&M.testo_diretto||M.testo)?`<p class="mut" style="margin:0 0 18px">${e(endpoint()&&M.testo_diretto||M.testo)}</p>`:""}
   <ol class="wsteps noprint" aria-label="Passaggi">${steps.map((s,i)=>`<li data-ws="${i+1}"><b>${i+1}</b><span>${s}</span></li>`).join("")}</ol>
   <div class="wp" data-wp="1"><p class="mut" style="margin-top:0">Leggi e spunta ogni impegno della dichiarazione.</p><div class="steps2">${imp.map((p,i)=>`<label><input type="checkbox" data-wi="${i}"${(d.i||[])[i]?" checked":""}><span>${e(p)}</span></label>`).join("")}</div><span class="fe" id="wie"></span></div>
-  <div class="wp" data-wp="2" hidden><div class="wgrid">${F.map(inp).join("")}</div></div>
-  <div class="wp" data-wp="3" hidden><div class="photo"><div class="ph" id="wph" aria-hidden="true"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="9" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div><div><p style="margin-top:0">${e(M.testo_foto)}</p><label class="btn g s" style="display:inline-flex;font-weight:700">Scegli la foto per controllarla<input type="file" accept="image/*" id="wfoto" class="sr"></label><p class="mut" style="font-size:14px">La foto resta sul tuo dispositivo: non viene caricata sul sito. La allegherai tu all'email.</p></div></div></div>
+  <div class="wp" data-wp="2" hidden><label class="hp" aria-hidden="true">Sito web<input id="wweb" tabindex="-1" autocomplete="off"></label><div class="wgrid">${F.map(inp).join("")}</div></div>
+  <div class="wp" data-wp="3" hidden><div class="photo"><div class="ph" id="wph" aria-hidden="true"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="9" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div><div><p style="margin-top:0">${e(endpoint()&&M.testo_foto_diretto?M.testo_foto_diretto:M.testo_foto)}</p><label class="btn g s" style="display:inline-flex;font-weight:700">${endpoint()?"Scegli la foto":"Scegli la foto per controllarla"}<input type="file" accept="image/*" id="wfoto" class="sr"></label><p class="mut" style="font-size:14px">${endpoint()?"La foto viene inviata solo insieme alla tua richiesta, quando premi «Invia».":"La foto resta sul tuo dispositivo: non viene caricata sul sito. La allegherai tu all'email."}</p></div></div></div>
   <div class="wp" data-wp="4" hidden><div id="wsum"></div><label class="chk" style="margin-top:16px"><input type="checkbox" id="wpriv"${d.p?" checked":""}><span><b>${e(M.consenso)}</b> · <a href="#privacy">Leggi l'informativa</a></span></label><span class="fe" id="wprive"></span></div>
   <div class="wnav noprint"><button class="btn g" type="button" id="wback">← Indietro</button><span class="mut" id="wpos" style="font-size:14px"></span><button class="btn r" type="button" id="wnext">Continua →</button></div>
   <div class="wp" data-wp="5" hidden></div>
@@ -687,13 +707,13 @@ function wzGo(n){
   wzStep=Math.max(1,Math.min(4,n));
   document.querySelectorAll("#wz .wp").forEach(p=>p.hidden=+p.dataset.wp!==wzStep);
   document.querySelectorAll("#wz [data-ws]").forEach(li=>{const s=+li.dataset.ws;li.className=s<wzStep?"past":s===wzStep?"cur":"";s===wzStep?li.setAttribute("aria-current","step"):li.removeAttribute("aria-current")});
-  $("#wback").style.visibility=wzStep>1?"visible":"hidden";$("#wnext").textContent=wzStep<4?"Continua →":"Prepara la richiesta";$("#wpos").textContent=`Passo ${wzStep} di 4`;
+  $("#wback").style.visibility=wzStep>1?"visible":"hidden";$("#wnext").textContent=wzStep<4?"Continua →":endpoint()?"Invia la richiesta":"Prepara la richiesta";$("#wpos").textContent=`Passo ${wzStep} di 4`;
   if(wzStep===4){const{rows}=wzText();$("#wsum").innerHTML=`<p class="mut" style="margin-top:0">Controlla i tuoi dati prima di continuare.</p><dl class="sum">${rows.map(r=>`<dt>${e(r[0])}</dt><dd>${e(r[1])}</dd>`).join("")}</dl><button class="btn g s" type="button" data-wedit>Modifica i dati</button>`}
 }
 function wzInit(){
   const wz=$("#wz");if(!wz)return;wzDone=false;wzGo(Math.min(wzStep,4));
   wz.addEventListener("input",ev=>{const d={i:[...document.querySelectorAll("[data-wi]")].map(x=>x.checked),f:wzVals(),p:$("#wpriv").checked};wzSave(d);const t=ev.target;if(t&&t.getAttribute("aria-invalid")==="true"&&t.value.trim()){t.removeAttribute("aria-invalid");const m=$("#"+t.id+"e");if(m)m.textContent=""}});
-  wz.addEventListener("change",ev=>{if(ev.target.dataset.wi!=null&&!document.querySelector("[data-wi]:not(:checked)"))$("#wie").textContent="";if(ev.target.id==="wfoto"){const f=ev.target.files[0];if(f){$("#wph").innerHTML=`<img src="${URL.createObjectURL(f)}" alt="Anteprima della foto">`}}wz.dispatchEvent(new Event("input"))});
+  wz.addEventListener("change",ev=>{if(ev.target.dataset.wi!=null&&!document.querySelector("[data-wi]:not(:checked)"))$("#wie").textContent="";if(ev.target.id==="wfoto"){const f=ev.target.files[0];wzFile=f||null;if(f){$("#wph").innerHTML=`<img src="${URL.createObjectURL(f)}" alt="Anteprima della foto">`}}wz.dispatchEvent(new Event("input"))});
 }
 document.addEventListener("click",ev=>{
   const b=ev.target.closest("#wnext,#wback,[data-wedit],#wprintBtn,#wagain");if(!b||!C)return;
@@ -703,10 +723,16 @@ document.addEventListener("click",ev=>{
     const M=wzCfg(),{rows,body}=wzText(),nome=rows.filter(r=>/^(nome|cognome)$/i.test(r[0])).map(r=>r[1]).join(" ");
     const href=`mailto:${M.email_destinatario||""}?subject=${encodeURIComponent("Richiesta di adesione – "+(nome||"nuovo aderente"))}&body=${encodeURIComponent(body)}`;
     $("#wprint").innerHTML=`<h2>${e(M.titolo)}</h2><p>${e((C.generale||{}).titolo_pagina||"")}</p><table>${rows.map(r=>`<tr><th>${e(r[0])}</th><td>${e(r[1])}</td></tr>`).join("")}</table><h3>Dichiarazione</h3><ol>${arr(C.contatti.adesione.impegni).map(p=>`<li>${e(p)}</li>`).join("")}</ol><p><b>${e(M.consenso)}</b></p><p style="margin-top:40px">Data ____________________ &nbsp;&nbsp; Firma ______________________________</p>`;
-    document.querySelectorAll("#wz .wp,#wz .wsteps,#wz .wnav").forEach(x=>x.hidden=true);
-    const dn=$('#wz [data-wp="5"]');dn.hidden=false;
-    dn.innerHTML=`<div class="done"><div class="ok" aria-hidden="true">✓</div><h3 style="margin:0">Quasi fatto${nome?", "+e(nome.split(" ")[0]):""}!</h3><p class="mut" style="margin:0;max-width:46ch">${e(M.testo_conferma)}</p><div class="acts2" style="justify-content:center"><a class="btn r" href="${e(href)}">Apri la richiesta nella posta</a><button class="btn g" type="button" data-copy="${e("A: "+(M.email_destinatario||"")+"\n\n"+body)}">Copia i dati</button><button class="btn g" type="button" id="wprintBtn">Stampa o salva in PDF</button></div><p class="mut" style="font-size:14px;margin:0">Destinatario: <b>${e(M.email_destinatario||"")}</b> · Ricordati di allegare la foto.</p><button class="btn g s" type="button" id="wagain">Ricomincia</button></div>`;
-    wzDone=true;dn.querySelector("a").focus();
+    const dn=$('#wz [data-wp="5"]');
+    const fine=html=>{document.querySelectorAll("#wz .wp,#wz .wsteps,#wz .wnav").forEach(x=>x.hidden=true);dn.hidden=false;dn.innerHTML=html;wzDone=true;const f=dn.querySelector("a,button");if(f)f.focus();$("#wz").scrollIntoView({block:"start"})};
+    const mail=nota=>fine((nota?`<p class="notice2">${e(nota)}</p>`:"")+`<div class="done"><div class="ok" aria-hidden="true">✓</div><h3 style="margin:0">Quasi fatto${nome?", "+e(nome.split(" ")[0]):""}!</h3><p class="mut" style="margin:0;max-width:46ch">${e(M.testo_conferma)}</p><div class="acts2" style="justify-content:center"><a class="btn r" href="${e(href)}">Apri la richiesta nella posta</a><button class="btn g" type="button" data-copy="${e("A: "+(M.email_destinatario||"")+"\n\n"+body)}">Copia i dati</button><button class="btn g" type="button" id="wprintBtn">Stampa o salva in PDF</button></div><p class="mut" style="font-size:14px;margin:0">Destinatario: <b>${e(M.email_destinatario||"")}</b> · Ricordati di allegare la foto.</p><button class="btn g s" type="button" id="wagain">Ricomincia</button></div>`);
+    if(endpoint()){
+      const btn=$("#wnext");btn.disabled=true;btn.textContent="Invio in corso…";
+      const F=arr(M.campi),vv=wzVals();
+      fotoDati().then(foto=>invia({tipo:"adesione",campi:F.map((f,i)=>({etichetta:f.etichetta,valore:f.formato==="data"&&vv[i]?new Date(vv[i]+"T00:00").toLocaleDateString("it-IT"):vv[i]})),impegni:arr(C.contatti.adesione.impegni),consenso:true,testo_consenso:M.consenso,foto,sito_web:($("#wweb")||{}).value||""}))
+       .then(()=>{try{sessionStorage.removeItem(WZK);sessionStorage.removeItem("mps-conteggio")}catch{}wzFile=null;fine(`<div class="done"><div class="ok" aria-hidden="true">✓</div><h3 style="margin:0">Richiesta inviata${nome?", "+e(nome.split(" ")[0]):""}!</h3><p class="mut" style="margin:0;max-width:46ch">${e(RM().testo_inviato_adesione||"")}</p><div class="acts2" style="justify-content:center"><button class="btn g" type="button" id="wprintBtn">Stampa o salva una copia in PDF</button></div><button class="btn g s" type="button" id="wagain">Torna al modulo</button></div>`)})
+       .catch(er=>{btn.disabled=false;btn.textContent="Invia la richiesta";if(RM().usa_email_se_non_disponibile!==false)mail(`Non siamo riusciti a inviare la richiesta direttamente (${er.message}). Puoi inviarla dalla tua posta:`);else $("#wprive").textContent="Invio non riuscito ("+er.message+"). Riprova tra poco."});
+    }else mail("");
   }
   else if(b.id==="wprintBtn"){document.body.classList.add("pr-ade");addEventListener("afterprint",()=>document.body.classList.remove("pr-ade"),{once:true});print();setTimeout(()=>document.body.classList.remove("pr-ade"),1500)}
   else if(b.id==="wagain"){try{sessionStorage.removeItem(WZK)}catch{}wzStep=1;render();location.hash="adesione"}
@@ -759,9 +785,14 @@ function bindForm(){
     const v=id=>F(id).value.trim(),to=(C.contatti.modulo||{}).email_destinatario||"",mot=(f.querySelector("[name=motivo]:checked")||{}).value||"Contatto";
     const body=`Nome: ${v("f-nome")}\nEmail: ${v("f-email")}\nTelefono: ${v("f-tel")||"-"}\nProvincia: ${v("f-prov")||"-"}\n\n${v("f-msg")}`;
     const href=`mailto:${to}?subject=${encodeURIComponent("[Sito M.P.S.] "+mot)}&body=${encodeURIComponent(body)}`;
-    $("#fbody").innerHTML=`<div class="done"><div class="ok" aria-hidden="true">✓</div><h3 style="margin:0">Messaggio pronto</h3><p class="mut" style="margin:0">Aprilo nella tua app di posta e premi invia. Destinatario: <b>${e(to)}</b></p><div class="acts2" style="justify-content:center"><a class="btn r" href="${e(href)}">Apri nella posta</a><button class="btn g" type="button" data-copy="${e("A: "+to+"\nOggetto: [Sito M.P.S.] "+mot+"\n\n"+body)}">Copia il messaggio</button></div><button class="btn g s" type="button" id="fAgain">Scrivi un altro messaggio</button></div>`;
-    try{localStorage.removeItem(KEY)}catch{}
-    $("#fbody").querySelector("a").focus();
+    const fine=html=>{$("#fbody").innerHTML=html;const x=$("#fbody").querySelector("a,button");if(x)x.focus()};
+    const mail=nota=>{fine((nota?`<p class="notice2">${e(nota)}</p>`:"")+`<div class="done"><div class="ok" aria-hidden="true">✓</div><h3 style="margin:0">Messaggio pronto</h3><p class="mut" style="margin:0">Aprilo nella tua app di posta e premi invia. Destinatario: <b>${e(to)}</b></p><div class="acts2" style="justify-content:center"><a class="btn r" href="${e(href)}">Apri nella posta</a><button class="btn g" type="button" data-copy="${e("A: "+to+"\nOggetto: [Sito M.P.S.] "+mot+"\n\n"+body)}">Copia il messaggio</button></div><button class="btn g s" type="button" id="fAgain">Scrivi un altro messaggio</button></div>`);try{localStorage.removeItem(KEY)}catch{}};
+    if(endpoint()){
+      const btn=f.querySelector("[type=submit]");btn.disabled=true;btn.textContent="Invio in corso…";
+      invia({tipo:"contatto",motivo:mot,nome:v("f-nome"),email:v("f-email"),telefono:v("f-tel"),provincia:v("f-prov"),messaggio:v("f-msg"),sito_web:v("f-web")})
+       .then(()=>{try{localStorage.removeItem(KEY)}catch{}fine(`<div class="done"><div class="ok" aria-hidden="true">✓</div><h3 style="margin:0">Messaggio inviato</h3><p class="mut" style="margin:0">${e(RM().testo_inviato_contatto||"")}</p><button class="btn g s" type="button" id="fAgain">Scrivi un altro messaggio</button></div>`)})
+       .catch(er=>{btn.disabled=false;btn.textContent="Invia il messaggio";if(RM().usa_email_se_non_disponibile!==false)mail(`Non siamo riusciti a inviare il messaggio direttamente (${er.message}). Puoi inviarlo dalla tua posta:`);else F("e-priv").textContent="Invio non riuscito ("+er.message+"). Riprova tra poco."});
+    }else mail("");
   });
 }
 document.addEventListener("click",ev=>{
