@@ -65,3 +65,9 @@ o se non risponde, il sito propone l'invio dalla posta del visitatore.
 Il sito si può installare sul telefono («Aggiungi alla schermata Home») e funziona anche senza rete per le pagine già viste
 (`manifest.webmanifest`, `sw.js`, icone in `assets/`). L'invito a installare si gestisce dal pannello, alla voce **App sul telefono**.
 Quando cambi `sw.js`, aumenta `VERSIONE` per far aggiornare le copie salvate sui telefoni.
+
+## Tessera digitale
+
+Quando nella scheda «Adesioni» del Foglio lo Stato diventa **Tesserato**, lo script assegna il numero di tessera e invia
+all'aderente il link alla sua tessera (`…/#tessera-<codice>`). Il codice QR della tessera apre la pagina di verifica
+(`…/#verifica-<codice>`). La libreria per i QR è in `assets/qrcode.js` (MIT, Kazuhiko Arase).

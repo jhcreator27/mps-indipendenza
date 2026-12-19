@@ -12,7 +12,11 @@
  *    alla voce "Raccolta moduli".
  *
  * Se in futuro cambi questo codice: Esegui il deployment › Gestisci deployment › modifica (matita)
- * › Versione: Nuova versione. Così l'indirizzo resta lo stesso.
+ * › Versione: Nuova versione. Così l'indirizzo resta lo stesso. Poi esegui di nuovo "prepara".
+ *
+ * TESSERE DIGITALI: nella scheda "Adesioni" imposta lo Stato di una riga su "Tesserato".
+ * Lo script assegna il numero di tessera, crea un codice segreto e invia all'aderente il link
+ * alla sua tessera digitale. Puoi anche usare il menu M.P.S. › Rilascia le tessere.
  */
 
 const IMPOSTAZIONI = {
@@ -23,8 +27,13 @@ const IMPOSTAZIONI = {
   // Cartella di Google Drive in cui salvare le foto delle adesioni.
   CARTELLA_FOTO: "Foto adesioni M.P.S.",
   // Stati che NON vengono contati come aderenti nel contatore del sito.
-  STATI_ESCLUSI_DAL_CONTEGGIO: ["Respinta", "Duplicato"]
+  STATI_ESCLUSI_DAL_CONTEGGIO: ["Respinta", "Duplicato"],
+  // Indirizzo del sito: serve per il link alla tessera digitale inviato via email.
+  SITO_WEB: "https://jhcreator27.github.io/mps-indipendenza/",
+  // Prefisso del numero di tessera, es. MPS-2026-0001
+  PREFISSO_TESSERA: "MPS"
 };
+const COL_TESSERA = ["Numero tessera", "Codice tessera", "Tessera rilasciata il"];
 
 const STATI = ["Nuova", "In verifica", "Tesserato", "Respinta", "Duplicato"];
 const BASE = {
@@ -37,7 +46,12 @@ const MAX_TESTO = 3000;
 function prepara() {
   const ss = SpreadsheetApp.getActive();
   Object.keys(BASE).forEach(nome => foglio_(ss, nome));
+  const sh = ss.getSheetByName("Adesioni");
+  COL_TESSERA.forEach(c => colonna_(sh, c));
   cartellaFoto_();
+  // rilascio automatico delle tessere quando lo Stato diventa "Tesserato"
+  if (!ScriptApp.getProjectTriggers().some(t => t.getHandlerFunction() === "suModifica"))
+    ScriptApp.newTrigger("suModifica").forSpreadsheet(ss).onEdit().create();
   Logger.log("Fogli pronti. Ora pubblica lo script come App web.");
 }
 
@@ -58,9 +72,83 @@ function doPost(e) {
   }
 }
 
-/* ---------- conteggio per il contatore del sito ---------- */
+/* ---------- menu nel Foglio ---------- */
+function onOpen() {
+  SpreadsheetApp.getUi().createMenu("M.P.S.")
+    .addItem("Rilascia le tessere", "rilasciaTessere")
+    .addItem("Invia di nuovo il link della tessera (riga selezionata)", "reinviaTessera")
+    .addToUi();
+}
+function suModifica(e) {
+  try {
+    if (e && e.range && e.range.getSheet().getName() === "Adesioni" && e.range.getColumn() === 2 && String(e.value) === "Tesserato") rilasciaTessere();
+  } catch (x) {}
+}
+
+/* ---------- tessere digitali ---------- */
+function rilasciaTessere() {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const sh = SpreadsheetApp.getActive().getSheetByName("Adesioni");
+    if (!sh || sh.getLastRow() < 2) return 0;
+    const cN = colonna_(sh, "Numero tessera"), cC = colonna_(sh, "Codice tessera"), cD = colonna_(sh, "Tessera rilasciata il");
+    const head = sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0];
+    const dati = sh.getRange(2, 1, sh.getLastRow() - 1, head.length).getValues();
+    const anno = new Date().getFullYear(), pre = IMPOSTAZIONI.PREFISSO_TESSERA + "-" + anno + "-";
+    let n = dati.filter(r => String(r[cN - 1]).indexOf(pre) === 0).length, fatte = 0;
+    dati.forEach((r, i) => {
+      if (String(r[1]) !== "Tesserato" || r[cN - 1]) return;
+      n++;
+      const numero = pre + ("000" + n).slice(-4), codice = Utilities.getUuid().replace(/-/g, "");
+      sh.getRange(i + 2, cN).setValue(numero);
+      sh.getRange(i + 2, cC).setValue(codice);
+      sh.getRange(i + 2, cD).setValue(new Date());
+      inviaTessera_(head, r, numero, codice);
+      fatte++;
+    });
+    try { SpreadsheetApp.getActive().toast(fatte ? fatte + " tessere rilasciate e inviate." : "Nessuna nuova tessera da rilasciare."); } catch (x) {}
+    return fatte;
+  } finally { lock.releaseLock(); }
+}
+function reinviaTessera() {
+  const sh = SpreadsheetApp.getActive().getActiveSheet(), riga = sh.getActiveRange().getRow();
+  if (sh.getName() !== "Adesioni" || riga < 2) return SpreadsheetApp.getUi().alert("Seleziona una riga della scheda Adesioni.");
+  const head = sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0], r = sh.getRange(riga, 1, 1, head.length).getValues()[0];
+  const numero = r[head.indexOf("Numero tessera")], codice = r[head.indexOf("Codice tessera")];
+  if (!codice) return SpreadsheetApp.getUi().alert("Questa riga non ha ancora una tessera: imposta lo Stato su Tesserato.");
+  inviaTessera_(head, r, numero, codice);
+  SpreadsheetApp.getActive().toast("Link della tessera inviato di nuovo.");
+}
+function inviaTessera_(head, r, numero, codice) {
+  const val = k => { const i = head.indexOf(k); return i < 0 ? "" : String(r[i]); };
+  const email = head.map((h, i) => String(r[i])).find(emailValida_);
+  if (!email) return;
+  try {
+    MailApp.sendEmail({ to: email, subject: "La tua tessera digitale del Movimento del Popolo Siciliano",
+      body: "Ciao " + val("Nome") + ",\n\nbenvenuto nel Movimento del Popolo Siciliano per l'Indipendenza.\nLa tua tessera n. " + numero + " è pronta.\n\nAprila dal telefono con questo link e salvala:\n" + IMPOSTAZIONI.SITO_WEB + "#tessera-" + codice + "\n\nNon condividere il link: è personale." });
+  } catch (x) {}
+}
+function tessera_(codice) {
+  const sh = SpreadsheetApp.getActive().getSheetByName("Adesioni");
+  if (!sh || !/^[a-f0-9]{32}$/.test(codice) || sh.getLastRow() < 2) return { ok: false };
+  const head = sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0], cC = head.indexOf("Codice tessera");
+  if (cC < 0) return { ok: false };
+  const r = sh.getRange(2, 1, sh.getLastRow() - 1, head.length).getValues().find(x => String(x[cC]) === codice);
+  if (!r) return { ok: false };
+  const val = k => { const i = head.indexOf(k); return i < 0 ? "" : r[i]; };
+  const ril = val("Tessera rilasciata il");
+  const out = { ok: true, valida: String(r[1]) === "Tesserato", nome: String(val("Nome")), cognome: String(val("Cognome")), numero: String(val("Numero tessera")),
+    anno: ril instanceof Date ? ril.getFullYear() : new Date().getFullYear(), rilasciata: ril instanceof Date ? Utilities.formatDate(ril, "Europe/Rome", "dd/MM/yyyy") : "" };
+  const f = String(val("Foto")), id = (f.match(/[-\w]{25,}/) || [])[0];
+  if (id) { try { const b = DriveApp.getFileById(id).getBlob(); if (b.getBytes().length < 400000) out.foto = "data:" + b.getContentType() + ";base64," + Utilities.base64Encode(b.getBytes()); } catch (x) {} }
+  return out;
+}
+
+/* ---------- conteggio per il contatore del sito e tessere ---------- */
 function doGet(e) {
   if (e && e.parameter && e.parameter.azione === "conteggio") return risposta_({ ok: true, aderenti: conta_() });
+  if (e && e.parameter && e.parameter.azione === "tessera") return risposta_(tessera_(String(e.parameter.codice || "")));
   return risposta_({ ok: true, servizio: "Raccolta moduli M.P.S.", versione: 1 });
 }
 
@@ -129,6 +217,12 @@ function foglio_(ss, nome) {
     sh.getRange(2, 1, 1000, 1).setNumberFormat("dd/MM/yyyy HH:mm");
   }
   return sh;
+}
+function colonna_(sh, nome) {
+  const head = sh.getRange(1, 1, 1, Math.max(1, sh.getLastColumn())).getValues()[0], i = head.indexOf(nome);
+  if (i >= 0) return i + 1;
+  sh.getRange(1, head.length + 1).setValue(nome).setFontWeight("bold");
+  return head.length + 1;
 }
 function cartellaFoto_() {
   const it = DriveApp.getFoldersByName(IMPOSTAZIONI.CARTELLA_FOTO);

@@ -691,6 +691,12 @@
     "titolo_correlati": "Potrebbe interessarti anche",
     "testo_link_originale": "Leggi sul blog originale"
   },
+  "tessera": {
+    "visibile": true,
+    "titolo": "La mia tessera",
+    "testo": "La tessera digitale del movimento: mostrala dal telefono quando serve. Il codice QR permette a chiunque di verificarla.",
+    "testo_senza_codice": "Dopo il tesseramento ricevi via email il link alla tua tessera digitale. Aprilo dal telefono e salvala: la ritroverai qui, anche senza rete."
+  },
   "sezioni_aggiuntive": [],
   "footer": {
     "testo": "Nato dal basso a Palermo, apartitico e indipendente. Per una Sicilia più giusta, libera e solidale.",
