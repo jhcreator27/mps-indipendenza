@@ -71,3 +71,9 @@ Quando cambi `sw.js`, aumenta `VERSIONE` per far aggiornare le copie salvate sui
 Quando nella scheda «Adesioni» del Foglio lo Stato diventa **Tesserato**, lo script assegna il numero di tessera e invia
 all'aderente il link alla sua tessera (`…/#tessera-<codice>`). Il codice QR della tessera apre la pagina di verifica
 (`…/#verifica-<codice>`). La libreria per i QR è in `assets/qrcode.js` (MIT, Kazuhiko Arase).
+
+## Raccolta firme
+
+Petizioni e proposte di legge popolare si creano dal pannello (**Firme › Raccolte firme**). Le firme arrivano nella scheda
+«Firme» del Foglio Google; ogni email può firmare una volta per raccolta. Le firme del sito sono di sostegno e non hanno
+valore legale: per quelle valide si collega la piattaforma pubblica con SPID/CIE nel campo apposito.

@@ -36,16 +36,18 @@ const IMPOSTAZIONI = {
 const COL_TESSERA = ["Numero tessera", "Codice tessera", "Tessera rilasciata il"];
 
 const STATI = ["Nuova", "In verifica", "Tesserato", "Respinta", "Duplicato"];
+const STATI_FIRME = ["Valida", "Duplicata", "Respinta"];
 const BASE = {
   Adesioni: ["Ricevuta il", "Stato", "Foto", "Impegni accettati", "Consenso privacy", "Note della segreteria"],
-  Contatti: ["Ricevuto il", "Stato", "Motivo", "Nome e cognome", "Email", "Telefono", "Provincia", "Messaggio"]
+  Contatti: ["Ricevuto il", "Stato", "Motivo", "Nome e cognome", "Email", "Telefono", "Provincia", "Messaggio"],
+  Firme: ["Ricevuta il", "Stato", "Raccolta", "Nome", "Cognome", "Email", "Comune", "Provincia", "Nome pubblico"]
 };
 const MAX_TESTO = 3000;
 
 /* ---------- da eseguire una volta ---------- */
 function prepara() {
   const ss = SpreadsheetApp.getActive();
-  Object.keys(BASE).forEach(nome => foglio_(ss, nome));
+  Object.keys(BASE).forEach(nome => foglio_(ss, nome)); // crea anche la scheda Firme se manca
   const sh = ss.getSheetByName("Adesioni");
   COL_TESSERA.forEach(c => colonna_(sh, c));
   cartellaFoto_();
@@ -64,6 +66,7 @@ function doPost(e) {
     if (d.sito_web) return risposta_({ ok: true }); // campo trappola compilato: è un robot, si ignora in silenzio
     if (d.tipo === "contatto") return risposta_(contatto_(d));
     if (d.tipo === "adesione") return risposta_(adesione_(d));
+    if (d.tipo === "firma") return risposta_(firma_(d));
     return risposta_({ ok: false, errore: "Tipo di modulo sconosciuto." });
   } catch (err) {
     return risposta_({ ok: false, errore: "Errore del server: " + err.message });
@@ -148,6 +151,7 @@ function tessera_(codice) {
 /* ---------- conteggio per il contatore del sito e tessere ---------- */
 function doGet(e) {
   if (e && e.parameter && e.parameter.azione === "conteggio") return risposta_({ ok: true, aderenti: conta_() });
+  if (e && e.parameter && e.parameter.azione === "firme") return risposta_(firme_());
   if (e && e.parameter && e.parameter.azione === "tessera") return risposta_(tessera_(String(e.parameter.codice || "")));
   return risposta_({ ok: true, servizio: "Raccolta moduli M.P.S.", versione: 1 });
 }
@@ -206,6 +210,37 @@ function adesione_(d) {
   return { ok: true, aderenti: conta_() };
 }
 
+/* ---------- raccolta firme ---------- */
+function firma_(d) {
+  const codice = pulisci_(d.raccolta).toLowerCase(), nome = pulisci_(d.nome).slice(0, 80), cognome = pulisci_(d.cognome).slice(0, 80), email = pulisci_(d.email).toLowerCase();
+  if (!/^[a-z0-9-]{3,60}$/.test(codice) || !nome || !cognome || !emailValida_(email)) return { ok: false, errore: "Dati mancanti o non validi." };
+  if (d.consenso !== true) return { ok: false, errore: "Manca il consenso alla privacy." };
+  const sh = foglio_(SpreadsheetApp.getActive(), "Firme");
+  const righe = sh.getLastRow() > 1 ? sh.getRange(2, 1, sh.getLastRow() - 1, 9).getValues() : [];
+  const valide = righe.filter(r => String(r[2]) === codice && String(r[1]) !== "Respinta");
+  if (valide.some(r => String(r[5]).toLowerCase() === email)) return { ok: true, gia: true, firme: valide.filter(r => String(r[1]) === "Valida").length };
+  if (troppiInvii_(email + "|" + codice)) return { ok: false, errore: "Riprova tra un minuto." };
+  sh.appendRow([new Date(), "Valida", codice, nome, cognome, email, pulisci_(d.comune).slice(0, 80), pulisci_(d.provincia).slice(0, 40), d.pubblico === true ? "Sì" : "No"].map(sicuro_));
+  CacheService.getScriptCache().remove("firme");
+  return { ok: true, firme: valide.filter(r => String(r[1]) === "Valida").length + 1 };
+}
+function firme_() {
+  const c = CacheService.getScriptCache(), salvato = c.get("firme");
+  if (salvato) return JSON.parse(salvato);
+  const sh = SpreadsheetApp.getActive().getSheetByName("Firme"), out = { ok: true, conteggi: {}, ultimi: {} };
+  if (sh && sh.getLastRow() > 1) {
+    sh.getRange(2, 1, sh.getLastRow() - 1, 9).getValues().forEach(r => {
+      if (String(r[1]) !== "Valida") return;
+      const k = String(r[2]);
+      out.conteggi[k] = (out.conteggi[k] || 0) + 1;
+      if (r[8] === "Sì") (out.ultimi[k] = out.ultimi[k] || []).push({ nome: String(r[3]) + " " + String(r[4]).charAt(0) + ".", comune: String(r[6]) });
+    });
+    Object.keys(out.ultimi).forEach(k => out.ultimi[k] = out.ultimi[k].slice(-5).reverse());
+  }
+  c.put("firme", JSON.stringify(out), 60);
+  return out;
+}
+
 /* ---------- utilità ---------- */
 function foglio_(ss, nome) {
   let sh = ss.getSheetByName(nome);
@@ -213,7 +248,7 @@ function foglio_(ss, nome) {
     sh = ss.insertSheet(nome);
     sh.getRange(1, 1, 1, BASE[nome].length).setValues([BASE[nome]]).setFontWeight("bold").setBackground("#c8161e").setFontColor("#ffffff");
     sh.setFrozenRows(1);
-    sh.getRange(2, 2, 1000, 1).setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(STATI, true).build());
+    sh.getRange(2, 2, 1000, 1).setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(nome === "Firme" ? STATI_FIRME : STATI, true).build());
     sh.getRange(2, 1, 1000, 1).setNumberFormat("dd/MM/yyyy HH:mm");
   }
   return sh;

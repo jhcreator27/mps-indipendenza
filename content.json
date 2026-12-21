@@ -8,7 +8,8 @@
     "menu_chi": "Chi siamo",
     "menu_contatti": "Contatti",
     "menu_aderisci": "Aderisci",
-    "menu_notizie": "Notizie"
+    "menu_notizie": "Notizie",
+    "menu_firme": "Firma"
   },
   "raccolta_moduli": {
     "indirizzo_script": "",
@@ -690,6 +691,14 @@
     "per_pagina": 9,
     "titolo_correlati": "Potrebbe interessarti anche",
     "testo_link_originale": "Leggi sul blog originale"
+  },
+  "firme": {
+    "visibile": true,
+    "titolo": "Firma e partecipa",
+    "testo": "Petizioni e proposte di legge popolare del movimento. Firma in un minuto e fai firmare chi conosci.",
+    "nota_legale": "La firma raccolta su questo sito è un'adesione di sostegno: serve a dimostrare quante persone condividono la proposta, ma non ha valore legale. Per le proposte di legge di iniziativa popolare e i referendum la firma valida si dà con SPID o carta d'identità elettronica sulla piattaforma pubblica del Ministero della Giustizia, oppure ai banchetti con autenticazione.",
+    "testo_grazie": "Grazie per aver firmato! Ora fai firmare almeno tre persone: ogni firma conta.",
+    "voci": []
   },
   "tessera": {
     "visibile": true,

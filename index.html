@@ -373,6 +373,25 @@ input[aria-invalid=true],textarea[aria-invalid=true]{border-color:var(--red2)}
 .verd{text-align:center;padding:clamp(24px,5vw,40px);border-radius:22px;background:var(--card);border:1px solid var(--line);box-shadow:0 18px 40px #3a0a0a14}
 .verd .big{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;margin:0 auto 14px;font-size:42px;color:#fff;background:#1d7a3e}.verd.no .big{background:var(--red2)}
 .qrbig{background:#fff;padding:16px;border-radius:16px;width:min(80vw,360px);margin:auto}.qrbig svg{display:block;width:100%;height:auto}
+/* raccolta firme */
+.pgrid{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+.pcard{display:flex;flex-direction:column;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 10px 30px #3a0a0a0f}
+.pcard img{width:100%;height:170px;object-fit:cover}
+.pcard .in{padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.pcard h3{margin:0;font-size:22px}.pcard h3 a{color:inherit;text-decoration:none}
+.ptype{align-self:flex-start;font-size:13px;font-weight:800;border-radius:999px;padding:3px 12px;background:var(--yel);color:#2a1300}
+.ptype.law{background:var(--red);color:#fff}
+.pprog{display:grid;gap:6px}.pprog .bar{height:12px}.pprog b{font:800 22px "Roboto Slab",serif;color:var(--red2)}
+.pprog .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:14px;color:var(--mut)}
+.pclosed{font-weight:800;color:var(--mut)}
+.pdet{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(24px,4vw,48px);align-items:start}
+@media(max-width:860px){.pdet{grid-template-columns:1fr}}
+.psign{position:sticky;top:90px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,26px);box-shadow:0 18px 44px #3a0a0a14;display:grid;gap:14px}
+@media(max-width:860px){.psign{position:static}}
+.psign form{display:grid;gap:12px}
+.legal{background:var(--soft);border-left:5px solid var(--yel);border-radius:0 14px 14px 0;padding:14px 16px;font-size:15px;color:var(--ink)}
+.signers{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:14px;color:var(--mut)}
+.signers li::before{content:"✓ ";color:var(--red2);font-weight:800}
 /* footer */
 footer.site{background:#140708;color:#f3e7dc;padding-block:48px 24px;border-top:8px solid var(--yel)}
 footer.site .cols{display:grid;gap:28px;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr))}
@@ -397,6 +416,7 @@ footer.site .legal{margin-top:32px;padding-top:16px;border-top:1px solid #ffffff
  <div class="page" id="p-chi-siamo" hidden></div>
  <div class="page" id="p-notizie" hidden></div>
  <div class="page" id="p-contatti" hidden></div>
+ <div class="page" id="p-firme" hidden></div>
  <div class="page" id="p-tessera" hidden></div>
 </main>
 <footer class="site" id="footer"></footer>
@@ -433,7 +453,7 @@ function render(){
   const logo=e(safe(G.logo)||"assets/logo.jpg");
   $("#logoTop").src=safe(G.logo)||"assets/logo.jpg";
   $("#bNome").textContent=G.nome||"";$("#bSub").textContent=G.sottotitolo||"";
-  $("#navList").innerHTML=`<li><a href="#home" data-p="home">${e(G.menu_home||"Home")}</a></li><li><a href="#chi-siamo" data-p="chi-siamo">${e(G.menu_chi||"Chi siamo")}</a></li>${on(C.notizie_pagina)?`<li><a href="#notizie" data-p="notizie">${e(G.menu_notizie||"Notizie")}</a></li>`:""}<li><a href="#contatti" data-p="contatti">${e(G.menu_contatti||"Contatti")}</a></li>${G.menu_aderisci?`<li><a href="#adesione" class="btn y">${e(G.menu_aderisci)}</a></li>`:""}`;
+  $("#navList").innerHTML=`<li><a href="#home" data-p="home">${e(G.menu_home||"Home")}</a></li><li><a href="#chi-siamo" data-p="chi-siamo">${e(G.menu_chi||"Chi siamo")}</a></li>${on(C.notizie_pagina)?`<li><a href="#notizie" data-p="notizie">${e(G.menu_notizie||"Notizie")}</a></li>`:""}${firmeOn()?`<li><a href="#firme" data-p="firme">${e(G.menu_firme||"Firma")}</a></li>`:""}<li><a href="#contatti" data-p="contatti">${e(G.menu_contatti||"Contatti")}</a></li>${G.menu_aderisci?`<li><a href="#adesione" class="btn y">${e(G.menu_aderisci)}</a></li>`:""}`;
 
   /* HOME */
   const H=C.home||{},soc=arr(C.contatti&&C.contatti.recapiti&&C.contatti.recapiti.social);
@@ -515,7 +535,7 @@ function render(){
   drawPage();
   /* FOOTER */
   const F=C.footer||{};
-  $("#footer").innerHTML=`<div class="wrap"><div class="cols"><div><img alt="" src="${logo}"><p style="max-width:44ch"><b>${e(G.titolo_pagina)}</b><br>${e(F.testo)}</p></div><div><h3>Navigazione</h3><ul><li><a href="#home">${e(G.menu_home)}</a></li><li><a href="#chi-siamo">${e(G.menu_chi)}</a></li>${on(NP)?`<li><a href="#notizie">${e(G.menu_notizie||"Notizie")}</a></li>`:""}<li><a href="#contatti">${e(G.menu_contatti)}</a></li>${on(ad)?`<li><a href="#adesione">${e(G.menu_aderisci||"Aderisci")}</a></li><li><a href="#privacy">Privacy</a></li>`:""}${on(C.tessera)?`<li><a href="#tessera">${e((C.tessera||{}).titolo||"La mia tessera")}</a></li>`:""}</ul></div><div><h3>Recapiti</h3><p class="only-browser" style="margin:0 0 12px"><button class="btn y s" type="button" id="appFoot">Installa l'app</button></p><ul>${arr(rc&&rc.voci).slice(0,3).map(r=>`<li>${val(r)}</li>`).join("")}</ul></div></div><div class="legal"><span>© ${new Date().getFullYear()} ${e(F.copyright)}</span><span>${e(F.indirizzo)}</span></div></div>`;
+  $("#footer").innerHTML=`<div class="wrap"><div class="cols"><div><img alt="" src="${logo}"><p style="max-width:44ch"><b>${e(G.titolo_pagina)}</b><br>${e(F.testo)}</p></div><div><h3>Navigazione</h3><ul><li><a href="#home">${e(G.menu_home)}</a></li><li><a href="#chi-siamo">${e(G.menu_chi)}</a></li>${on(NP)?`<li><a href="#notizie">${e(G.menu_notizie||"Notizie")}</a></li>`:""}${firmeOn()?`<li><a href="#firme">${e(G.menu_firme||"Firma")}</a></li>`:""}<li><a href="#contatti">${e(G.menu_contatti)}</a></li>${on(ad)?`<li><a href="#adesione">${e(G.menu_aderisci||"Aderisci")}</a></li><li><a href="#privacy">Privacy</a></li>`:""}${on(C.tessera)?`<li><a href="#tessera">${e((C.tessera||{}).titolo||"La mia tessera")}</a></li>`:""}</ul></div><div><h3>Recapiti</h3><p class="only-browser" style="margin:0 0 12px"><button class="btn y s" type="button" id="appFoot">Installa l'app</button></p><ul>${arr(rc&&rc.voci).slice(0,3).map(r=>`<li>${val(r)}</li>`).join("")}</ul></div></div><div class="legal"><span>© ${new Date().getFullYear()} ${e(F.copyright)}</span><span>${e(F.indirizzo)}</span></div></div>`;
 
   bindForm();
   appInvito();
@@ -849,11 +869,62 @@ document.addEventListener("click",ev=>{
   else{caricaQR().then(()=>{$("#sheetT").textContent="Mostra questo codice per la verifica";$("#sheetL").innerHTML=`<div class="qrbig">${qrSvg(siteLink()+"#verifica-"+b.dataset.qrbig)}</div>`;$("#sheet").classList.add("open")})}
 });
 
+/* ---------- raccolta firme ---------- */
+const firmeVoci=()=>arr((C.firme||{}).voci).filter(p=>p.visibile!==false&&/^[a-z0-9-]{3,60}$/.test(p.codice||""));
+const firmeOn=()=>on(C.firme)&&firmeVoci().length>0;
+let firmeDati=null;
+async function caricaFirme(forza){
+  if(!endpoint())return null;
+  try{const c=JSON.parse(sessionStorage.getItem("mps-firme-conti")||"null");if(!forza&&c&&Date.now()-c.t<60000)return firmeDati=c.d}catch{}
+  try{const d=await (await fetch(endpoint()+"?azione=firme",{cache:"no-store"})).json();if(d.ok){firmeDati=d;try{sessionStorage.setItem("mps-firme-conti",JSON.stringify({d,t:Date.now()}))}catch{}}}catch{}
+  return firmeDati;
+}
+const firmata=k=>{try{return !!JSON.parse(localStorage.getItem("mps-firmate")||"{}")[k]}catch{return false}};
+const chiusa=p=>p.chiusa===true||(/^\d{4}-\d{2}-\d{2}$/.test(p.scadenza||"")&&new Date(p.scadenza+"T23:59:59")<new Date());
+function progHtml(p){
+  const n=firmeDati&&firmeDati.conteggi?(firmeDati.conteggi[p.codice]||0):null,ob=Number(p.obiettivo_firme)||0;
+  const giorni=/^\d{4}-\d{2}-\d{2}$/.test(p.scadenza||"")?Math.ceil((new Date(p.scadenza+"T23:59:59")-new Date())/864e5):null;
+  return `<div class="pprog">${n!==null?`<div class="row"><span><b>${n.toLocaleString("it-IT")}</b> ${n===1?"firma":"firme"}</span>${ob?`<span>obiettivo ${ob.toLocaleString("it-IT")}</span>`:""}</div>${ob?`<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${ob}" aria-valuenow="${n}" aria-label="Firme raccolte"><i style="width:${Math.min(100,n/ob*100).toFixed(1)}%"></i></div>`:""}`:""}<div class="row"><span>${chiusa(p)?'<span class="pclosed">Raccolta chiusa</span>':giorni!==null?`${giorni} ${giorni===1?"giorno":"giorni"} alla chiusura`:"Raccolta aperta"}</span>${firmata(p.codice)?"<span>✓ Hai firmato</span>":""}</div></div>`;
+}
+const tipoHtml=p=>p.tipo_raccolta==="proposta_legge"?'<span class="ptype law">Proposta di legge popolare</span>':'<span class="ptype">Petizione</span>';
+async function setFirma(cod){
+  const FI=C.firme||{},box=$("#p-firme"),v=firmeVoci(),p=cod&&v.find(x=>x.codice===cod);
+  const lista=()=>`<div class="cband"><div class="wrap"><div><h1>${e(FI.titolo)}</h1>${P(FI.testo)}</div><img src="${logoSrc()}" alt=""></div></div><section><div class="wrap"><div class="pgrid">${v.map(p=>`<article class="pcard rv">${safe(p.immagine)?`<img src="${e(safe(p.immagine))}" alt="" loading="lazy">`:""}<div class="in">${tipoHtml(p)}<h3><a href="#f-${e(p.codice)}">${e(p.titolo)}</a></h3>${p.sommario?`<p class="mut" style="margin:0">${e(p.sommario)}</p>`:""}<div style="margin-top:auto;display:grid;gap:12px">${progHtml(p)}<a class="btn ${chiusa(p)||firmata(p.codice)?"g":"r"}" href="#f-${e(p.codice)}" style="justify-content:center">${chiusa(p)?"Leggi":firmata(p.codice)?"Condividi":"Firma ora"}</a></div></div></article>`).join("")}</div>${FI.nota_legale?`<p class="legal" style="margin-top:30px">${e(FI.nota_legale)}</p>`:""}</div></section>`;
+  if(!p){box.innerHTML=lista();reveal("#p-firme");caricaFirme().then(d=>{if(d&&!$("#p-firme").hidden&&!location.hash.startsWith("#f-")){box.innerHTML=lista();reveal("#p-firme")}});return}
+  const url=siteLink()+"#f-"+p.codice,prov=arr((C.contatti.modulo||{}).province);
+  const form=()=>{if(chiusa(p))return`<p class="pclosed" style="margin:0">Questa raccolta è chiusa. Grazie a chi ha firmato.</p>`;
+    if(firmata(p.codice))return`<div class="done"><div class="ok" aria-hidden="true">✓</div><h3 style="margin:0">Hai firmato</h3><p class="mut" style="margin:0">${e(FI.testo_grazie||"")}</p></div>`;
+    if(!endpoint())return`<p class="notice2" style="margin:0">La raccolta firme online sarà attiva a breve.</p>`;
+    return`<form id="pform" novalidate><div class="row2"><label>Nome<input id="pf-nome" autocomplete="given-name" required><span class="fe" id="pf-nomee"></span></label><label>Cognome<input id="pf-cognome" autocomplete="family-name" required><span class="fe" id="pf-cognomee"></span></label></div><label>Email<input id="pf-email" type="email" autocomplete="email" required><span class="fe" id="pf-emaile"></span></label><div class="row2"><label>Comune<input id="pf-comune" autocomplete="address-level2"></label><label>Provincia<select id="pf-prov"><option value="">Seleziona</option>${prov.map(x=>`<option>${e(x)}</option>`).join("")}</select></label></div><label class="hp" aria-hidden="true">Sito web<input id="pf-web" tabindex="-1" autocomplete="off"></label><label class="chk"><input id="pf-pub" type="checkbox"><span>Mostra il mio nome tra i firmatari (es. «Mario R.»)</span></label><label class="chk"><input id="pf-priv" type="checkbox"><span>${e((C.contatti.modulo||{}).consenso||"Acconsento al trattamento dei dati")} · <a href="#privacy">Informativa</a></span></label><span class="fe" id="pf-prive"></span><button class="btn r" type="submit" style="justify-content:center">Firma</button></form>`};
+  const ult=()=>{const u=firmeDati&&firmeDati.ultimi&&firmeDati.ultimi[p.codice];return u&&u.length?`<div><b style="font-size:15px">Hanno firmato da poco</b><ul class="signers" style="margin-top:6px">${u.map(x=>`<li>${e(x.nome)}${x.comune?` · ${e(x.comune)}`:""}</li>`).join("")}</ul></div>`:""};
+  const draw=()=>{box.innerHTML=`<section style="padding-top:clamp(28px,5vw,48px)"><div class="wrap"><div class="crumbs" role="navigation" aria-label="Percorso"><a href="#home">${e((C.generale||{}).menu_home||"Home")}</a><span>›</span><a href="#firme">${e(FI.titolo)}</a></div><div class="pdet"><article>${tipoHtml(p)}<h1 style="font-size:clamp(30px,4.4vw,48px);margin:12px 0">${e(p.titolo)}</h1>${p.destinatario?`<p class="mut" style="margin:0 0 14px"><b>Rivolta a:</b> ${e(p.destinatario)}</p>`:""}${p.sommario?`<p class="lede" style="font-size:20px">${e(p.sommario)}</p>`:""}${safe(p.immagine)?`<img src="${e(safe(p.immagine))}" alt="" style="width:100%;border-radius:18px;margin:10px 0 18px">`:""}<div class="art"><div class="body" style="font-size:18px">${P(p.testo)}</div></div>${safe(p.link_ufficiale)?`<div class="legal"><b>Firma con valore legale</b><p style="margin:6px 0 10px">${e(FI.nota_legale||"")}</p>${ext(p.link_ufficiale,e(p.testo_link_ufficiale||"Firma con SPID o CIE")+" ↗",'class="btn r s"')}</div>`:FI.nota_legale?`<p class="legal">${e(FI.nota_legale)}</p>`:""}</article><aside class="psign">${progHtml(p)}<div id="pbox">${form()}</div>${ult()}<div><b style="font-size:15px">Fai girare la raccolta</b><div class="sharerow" style="margin-top:8px">${shareLinks(url,"Firma anche tu: "+p.titolo)}</div></div></aside></div></div></section>`;
+    const f=$("#pform");if(f){f.addEventListener("submit",firmaInvia);f.addEventListener("input",ev=>{const t=ev.target;if(t.getAttribute("aria-invalid")==="true"){t.removeAttribute("aria-invalid");const m=$("#"+t.id+"e");if(m)m.textContent=""}if(t.id==="pf-priv"&&t.checked)$("#pf-prive").textContent=""})}
+    document.querySelectorAll("#p-firme .sharerow a,#p-firme .sharerow button").forEach(x=>{x.style.background="var(--soft)";x.style.color="var(--ink)"});
+  };
+  draw();caricaFirme().then(d=>{if(d&&location.hash==="#f-"+p.codice&&!$("#pform:focus-within")&&!($("#pf-nome")&&$("#pf-nome").value))draw()});
+  async function firmaInvia(ev){
+    ev.preventDefault();const F=id=>$("#"+id),v=id=>F(id).value.trim();let first=null;
+    const chk=(id,ok,msg)=>{F(id+"e").textContent=ok?"":msg;F(id).setAttribute("aria-invalid",!ok);if(!ok&&!first)first=F(id)};
+    chk("pf-nome",!!v("pf-nome"),"Scrivi il tuo nome.");chk("pf-cognome",!!v("pf-cognome"),"Scrivi il tuo cognome.");chk("pf-email",/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v("pf-email")),"Controlla l'email, ad esempio nome@esempio.it.");
+    const pr=F("pf-priv").checked;F("pf-prive").textContent=pr?"":"Per firmare serve il tuo consenso.";if(!pr&&!first)first=F("pf-priv");
+    if(first)return first.focus();
+    const b=$("#pform [type=submit]");b.disabled=true;b.textContent="Invio in corso…";
+    try{const r=await invia({tipo:"firma",raccolta:p.codice,nome:v("pf-nome"),cognome:v("pf-cognome"),email:v("pf-email"),comune:v("pf-comune"),provincia:v("pf-prov"),pubblico:F("pf-pub").checked,consenso:true,sito_web:v("pf-web")});
+      try{const m=JSON.parse(localStorage.getItem("mps-firmate")||"{}");m[p.codice]=1;localStorage.setItem("mps-firmate",JSON.stringify(m))}catch{}
+      if(firmeDati&&firmeDati.conteggi&&typeof r.firme==="number")firmeDati.conteggi[p.codice]=r.firme;try{sessionStorage.removeItem("mps-firme-conti")}catch{}
+      draw();const pb=$("#pbox");if(pb&&r.gia)pb.insertAdjacentHTML("afterbegin",'<p class="notice2">Avevi già firmato questa raccolta: la tua firma conta una volta sola.</p>');
+      const sr=$("#p-firme .psign .sharerow a");if(sr)sr.focus();
+    }catch(er){b.disabled=false;b.textContent="Firma";F("pf-prive").textContent="Invio non riuscito ("+er.message+"). Riprova tra poco."}
+  }
+}
+
 /* Navigazione */
-const pages=["home","chi-siamo","notizie","contatti","tessera"],nav=$("#nav"),menu=$("#menu");
+const pages=["home","chi-siamo","notizie","firme","contatti","tessera"],nav=$("#nav"),menu=$("#menu");
 function show(keep){
   let h=decodeURIComponent(location.hash.slice(1)),target=null,art=null;
   if(/^n-/.test(h)){art=h.slice(2);h="notizie"}
+  let pet=null;if(/^f-[a-z0-9-]{3,60}$/.test(h)){pet=h.slice(2);h="firme"}
+  if(h==="firme"&&C&&!firmeOn())h="home";
   let tes=null;if(/^(tessera|verifica)(-[a-f0-9]{32})?$/.test(h)){tes=h;h="tessera"}
   if(h==="notizie"&&C&&!on(C.notizie_pagina))h="home";
   if(h==="tessera"&&C&&!on(C.tessera))h="home";
@@ -863,6 +934,7 @@ function show(keep){
   nav.classList.remove("open");menu.setAttribute("aria-expanded","false");
   if(h==="notizie"&&C)setArticle(art);
   if(h==="tessera"&&C)setTessera(tes);
+  if(h==="firme"&&C)setFirma(pet);
   if(keep===true)return;
   if(target)requestAnimationFrame(()=>target.scrollIntoView());else window.scrollTo(0,0);
 }

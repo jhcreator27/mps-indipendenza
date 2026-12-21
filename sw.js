@@ -1,5 +1,5 @@
 /* Service worker del sito M.P.S.: rende il sito installabile e consultabile senza rete. */
-const VERSIONE = "mps-v2";
+const VERSIONE = "mps-v3";
 const BASE = ["./", "index.html", "content.json", "manifest.webmanifest", "assets/logo.jpg", "assets/favicon.png", "assets/icon-192.png", "assets/icon-512.png", "assets/qrcode.js"];
 
 self.addEventListener("install", e => {
