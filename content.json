@@ -44,6 +44,12 @@
           "etichetta": "famiglie già assistite con le visite mediche gratuite"
         },
         {
+          "prefisso": "~",
+          "valore": "20",
+          "suffisso": "",
+          "etichetta": "famiglie già assistite con le visite mediche gratuite"
+        },
+        {
           "prefisso": "",
           "valore": "15",
           "suffisso": "",
@@ -54,12 +60,6 @@
           "valore": "7",
           "suffisso": "",
           "etichetta": "punti del Piano di Rinascita"
-        },
-        {
-          "prefisso": "",
-          "valore": "100",
-          "suffisso": "",
-          "etichetta": "giorni per cambiare il destino dell'isola"
         }
       ],
       "obiettivo": {
